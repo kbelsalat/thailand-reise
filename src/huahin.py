@@ -1,5 +1,6 @@
 from lib import *
 H="Maven Stylish Hotel Hua Hin"; B=H
+CALIGO="Caligo Resort Ban Ta Khun Surat Thani"
 P=dict(hpt="Hua Hin Night Market",beach="Hua Hin Beach",station="Hua Hin Railway Station",cicada="Cicada Market Hua Hin",
   bangpu="Bang Pu Beach Sam Roi Yot",cave="Phraya Nakhon Cave",yoksod="Yok Sod Seafood Sam Roi Yot",kd="Khao Daeng Viewpoint Sam Roi Yot",
   watkd="Wat Khao Daeng Sam Roi Yot",sst="Surat Thani Railway Station Phun Phin",dam="Ratchaprapha Dam Khao Sok")
@@ -26,22 +27,22 @@ days=[
    ("Maven → Bang Pu","Fahrer, ca. 1 Stunde",H,P["bangpu"],"d"),("Bang Pu → Höhle","zu Fuß",P["bangpu"],P["cave"],"w"),
    ("Bang Pu → Yok Sod Seafood","Fahrer",P["bangpu"],P["yoksod"],"d"),("Yok Sod → Khao Daeng","Fahrer",P["yoksod"],P["kd"],"d"),
    ("Khao Daeng → Wat Khao Daeng","Fahrer",P["kd"],P["watkd"],"d"),("Wat Khao Daeng → Maven","Fahrer",P["watkd"],H,"d")])),
- dict(id="h05",tab="Di 05.01.",date="2027-01-05",title="Di 05.01. · Mit dem Zug nach Khao Sok",intro="Mit dem Tageszug in den Süden, abends am Stausee in Khao Sok.",stations=[
+ dict(id="h05",tab="Di 05.01.",date="2027-01-05",title="Di 05.01. · Mit dem Zug nach Khao Sok",intro="Mit dem Tageszug in den Süden, abends ins Caligo Resort am Stausee.",stations=[
   ("09:30","Check-out Maven","Der Bahnhof liegt nur ein paar Hundert Meter entfernt, mit Gepäck geht auch ein Grab.",[],H),
   ("10:00","Bahnhof Hua Hin","30 Minuten vor Abfahrt da sein.",[],P["station"]),
   ("10:36","Zug SP43 nach Surat Thani","Knapp 6 Stunden, nur Sitzplätze 2. Klasse mit Klimaanlage.",[("ok","Gebucht"),("info","Essen und Wasser mitnehmen"),("info","Pulli einpacken, die Klimaanlage ist oft kühl")],P["station"]),
   ("16:20","Bahnhof Surat Thani","Liegt in Phun Phin, etwa 14 km außerhalb der Stadt.",[],P["sst"]),
-  ("16:45","Taxi nach Khao Sok","Privattaxi zur Unterkunft an der Ostseite am Stausee. Nach dem Zug fahren keine Linienbusse mehr.",[("res","Taxi buchen, sobald die Unterkunft feststeht"),("info","Zugnummer SP43 angeben, falls er Verspätung hat")],P["dam"]),
-  ("ca. 18:00","Ankunft Khao Sok","Unterkunft an der Ostseite, nah an den Floßhäusern. Weiter geht es in Teil 3.",[("res","Unterkunft 05.–07.01. buchen")],P["dam"]),
- ],route=([H,P["station"],P["sst"],P["dam"]],[
-   ("Maven → Bahnhof Hua Hin","zu Fuß, ca. 5 Minuten",H,P["station"],"w"),("Bahnhof Surat Thani → Khao Sok Ostseite","Taxi",P["sst"],P["dam"],"d")],
-   "Vom Maven über die Zugstrecke bis Khao Sok. Ziel ist vorerst der Ratchaprapha-Damm, bis die Unterkunft feststeht")),
+  ("16:45","Taxi zum Caligo Resort","Privattaxi direkt vom Bahnhof zum Hotel, ca. 55 Minuten. Nach dem Zug fährt kein passender Van mehr.",[("res","Taxi buchen: auf 12Go ab ca. 38 € pro Auto"),("info","Zugnummer SP43 angeben, falls er Verspätung hat")],CALIGO),
+  ("ca. 17:45","Caligo Resort","Villa mit Jacuzzi und Blick in die Berge, ca. 10 Minuten vom Bootspier. Morgens liegt oft Nebel im Tal, daher der Name. Weiter geht es in Teil 3.",[("ok","Gebucht 05.–06.01."),("info","Ankunft gegen 18 Uhr ans Resort melden"),("info","Fahrt zum Pier am 06.01. gleich mit anfragen")],CALIGO),
+ ],route=([H,P["station"],P["sst"],CALIGO],[
+   ("Maven → Bahnhof Hua Hin","zu Fuß, ca. 5 Minuten",H,P["station"],"w"),("Bahnhof Surat Thani → Caligo Resort","Taxi",P["sst"],CALIGO,"d")],
+   "Vom Maven über die Zugstrecke bis zum Caligo Resort am Stausee")),
 ]
 
 SLL = "12.5684,99.9577"
 C = {H: (12.56641, 99.95811), P["hpt"]: (12.57102, 99.95525), P["beach"]: (12.56900, 99.96150, "ca."), P["station"]: (12.56462, 99.95517),
      P["cicada"]: (12.53435, 99.96621), P["bangpu"]: (12.21019, 100.00561), P["cave"]: (12.19761, 100.01140),
-     P["kd"]: (12.13308, 99.96043), P["watkd"]: (12.13531, 99.96013), P["sst"]: (9.10397, 99.23058), P["dam"]: (8.97213, 98.80578, "ca.")}
+     P["kd"]: (12.13308, 99.96043), P["watkd"]: (12.13531, 99.96013), P["sst"]: (9.10397, 99.23058), P["dam"]: (8.97213, 98.80578, "ca."), CALIGO: (8.97667, 98.82879)}
 ASK = ("info", "Hafermilch: vorher fragen")
 JEKPIA = ("food", "Jek Pia Kaffeehaus", "Über 70 Jahre altes Kaffeehaus in einem Holzhaus, Ecke Soi 57. Reissuppe, frittierte Pa Tong Ko, Thai-Kaffee aus dem Stofffilter. Abends gibt es Seafood und Thai-Hotpot.",
           [("info", "Täglich 6:30–12:30 und 17–19:30"), ("info", "Thai-Kaffee mit Kondensmilch, schwarz heißt kafae dam"), ("info", "Gegenüber frittiert Somchai Pa Tong Ko, 5:30–9:30")],
@@ -64,6 +65,7 @@ food = {
  "h05": [
   VELO[:2] + ("Frühstück und Kaffee für unterwegs, bevor es zum Zug geht.",) + VELO[3:],
   CHATCHAI[:2] + ("Proviant für 6 Stunden Zug: Klebreis, Grillhähnchen, geschnittenes Obst.",) + CHATCHAI[3:],
+  ("food", "Abendessen im Caligo", "Restaurant mit Blick ins Tal: Thai-Gerichte, Pizza, Lachs. Oder Shabu-Hotpot auf der eigenen Terrasse. Ringsum gibt es kaum Lokale.", [("info", "Extras vor Ort laut Portalen nur bar")], CALIGO, (8.97667, 98.82879)),
  ],
 }
 # Etappen: (name, kurz, von, nach, modus, empfehlung, so geht's)
@@ -86,7 +88,7 @@ LEGS = {
  ],
  "h05": [
   ("Maven → Bahnhof Hua Hin", "zu Fuß, ca. 5 Minuten", H, P["station"], "w", "fuss", "Ca. 5 Min zu Fuß, mit Gepäck geht auch ein Tuk-Tuk."),
-  ("Bahnhof Surat Thani → Khao Sok Ostseite", "Taxi", P["sst"], P["dam"], "d", "grab", "Öffis nicht empfohlen: Nach 16:20 fährt kein passender Bus mehr Richtung Stausee. Vorgebuchtes Taxi, ca. 1–1,5 Std. bis zur Unterkunft."),
+  ("Bahnhof Surat Thani → Caligo Resort", "Taxi", P["sst"], CALIGO, "d", "grab", "Öffis nicht empfohlen: Der einzige Sammel-Van fährt morgens um 7 Uhr. Bus bis Ban Ta Khun und dann Taxi spart wenig, und abends steht man dort mit Gepäck. Vorgebuchtes Taxi ab Bahnhof, auf 12Go ab ca. 38 € pro Auto, ca. 55 Minuten bis vor die Tür."),
  ],
 }
 for d in days:
@@ -103,6 +105,6 @@ out = page(dict(title="Thailand Teil 2 – Hua Hin",
     nav="hh", part="Teil 2 von unserer Thailand-Reise", h1="Hua Hin & Sam Roi Yot",
     sub="03.01. bis 05.01.2027 · Jeder Ort und jede Etappe öffnet direkt in Google Maps oder Apple Maps.",
     sll=SLL, hotel=H, days=days, C=C, tip=TIP, extra=todosec, extra_tabs=[("todo", "Reservierungen")],
-    footer="Teil 3 (Khao Sok) folgt."))
+    footer='<a class="big" href="khao-sok.html">Weiter mit Teil 3: Khao Sok →</a>'))
 open("../hua-hin.html", "w").write(out)
 print("hua-hin.html", len(out))

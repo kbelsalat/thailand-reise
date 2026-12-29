@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thailand Teil 3 – Khao Sok</title>
+<meta name="claude:search" content="Tagesplan für den Cheow-Lan-Stausee in Khao Sok und die Fahrt nach Ao Nang: Stationen mit Kurzinfos und Hinweisen, Karte mit nummerierten Orten, Café und Essen, Gesamtroute und Etappen mit Empfehlung, jeweils mit Knöpfen für Google Maps und Apple Maps. Sieht aus wie ein Reise-Spickzettel fürs Handy.">
+<meta name="description" content="Tagesplan 06.01.: Bootstour auf dem Cheow-Lan-See ab dem Caligo Resort und Weiterfahrt nach Ao Nang.">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;else document.documentElement.dataset.theme='light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{color-scheme:light;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#23201d);--ink:light-dark(#141210,#f1ede7);--mute:light-dark(#5d5750,#b3aca3);--acc:#c8371e;--ok:light-dark(#2e7d32,#7bc47f);--line:light-dark(#d6d1ca,#3a3531);--cafe:#7a4a24;--food:#1d6a86}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:16px 16px 56px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:0 0 8px;font-size:14px}.top a{color:var(--mute);text-decoration:none;font-weight:700}.top a[aria-current]{color:var(--ink)}
+.theme{margin-left:auto;font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer}
+header p.part{margin:4px 0 0;font-size:14px;color:var(--acc);font-weight:700}
+header h1{font-size:clamp(32px,8vw,48px);line-height:1.05;margin:4px 0 6px}
+header p.sub{color:var(--mute);margin:0 0 14px}
+.tip{background:var(--panel);border-radius:14px;padding:12px 16px;margin:0 0 4px;font-size:15px}.tip b{display:block}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:8px 0;position:sticky;top:0;background:var(--bg);z-index:1000}
+.tabs a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 14px;font-size:14px}
+.tabs a[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day{background:var(--panel);border-radius:14px;padding:6px 16px 12px;margin:14px 0}
+h2{font-size:21px;margin:12px 0 2px}
+h3{font-size:17px;margin:18px 0 0;padding-top:12px;border-top:2px solid var(--ink)}
+.intro{color:var(--mute);margin:0 0 6px;font-size:15px}
+ul{list-style:none;margin:0;padding:0}
+.st>li{padding:12px 0;border-top:1px solid var(--line)}
+h3+.st>li:first-child{border-top:0}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.tx{flex:1}.row b{display:block}.row span,.t{display:block;color:var(--mute);font-size:14px}
+.row .nr{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;line-height:1;color:#fff;background:var(--acc);align-self:flex-start;margin-top:2px}
+.row .nr.h{background:var(--ink);color:var(--bg)}.row .nr.c{background:var(--cafe)}.row .nr.f{background:var(--food)}
+time{color:var(--acc);font-variant-numeric:tabular-nums}
+nav{display:flex;gap:6px;flex:none}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;background:var(--ink);color:var(--bg)}
+nav a+a{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+a:focus-visible,input:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.c{font-size:13px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.c.ok{color:var(--ok);border-color:var(--ok)}.c.res{color:var(--acc);border-color:var(--acc);font-weight:700}
+.c.oat{color:var(--cafe);border-color:var(--cafe);font-weight:700}
+:root[data-theme=dark] .c.oat{color:#d9a679;border-color:#d9a679}
+.route{border:1.5px solid var(--acc);border-radius:12px;padding:10px 12px;margin:8px 0 6px}
+.route .row b{color:var(--acc)}
+.route li .tx b{color:var(--ink)}
+.tx .rec{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;border:1.5px solid var(--line);color:var(--mute)}
+.tx .rec.oeffi,.tx .rec.boot{color:var(--ok);border-color:var(--ok)}.tx .rec.grab,.tx .rec.fahrer{color:var(--acc);border-color:var(--acc)}.tx .rec.beides,.tx .rec.van{color:var(--food);border-color:var(--food)}
+:root[data-theme=dark] .tx .rec.beides,:root[data-theme=dark] .tx .rec.van{color:#7fc3dc;border-color:#7fc3dc}
+.how{margin:6px 0 0;font-size:14px;color:var(--ink)}
+details{margin-top:8px;border-top:1px solid var(--line)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:15px}
+details li{padding:10px 0;border-top:1px solid var(--line)}
+.map{height:min(62vw,340px);border-radius:12px;margin:10px 0 4px;background:var(--line);z-index:0}
+.map.notiles{background:repeating-linear-gradient(45deg,var(--line) 0 10px,transparent 10px 20px)}
+.maphint{color:var(--mute);font-size:13px;margin:0 0 4px}
+.pin{border-radius:50%;display:grid;place-items:center;font:700 13px/1 "Schibsted Grotesk",system-ui,sans-serif;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.pin-s{background:#c8371e}.pin-h{background:#141210}.pin-c{background:#7a4a24}.pin-f{background:#1d6a86}.pin.approx{border-style:dashed}
+.leaflet-popup-content{font:14px/1.4 "Schibsted Grotesk",system-ui,sans-serif}.leaflet-popup-content a{font-weight:700;color:#c8371e}
+:root[data-theme=dark] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}
+footer{color:var(--mute);font-size:13px;margin-top:24px}
+a.big{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:12px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700}
+</style>
+<p class="top"><a href="index.html">Teil 1 · Bangkok</a><a href="hua-hin.html">Teil 2 · Hua Hin</a><a href="khao-sok.html" aria-current="page">Teil 3 · Khao Sok</a><a href="reservierungen.html">Reservierungen</a><button type="button" id="theme" class="theme">Dunkel</button></p><header><p class="part">Teil 3 von unserer Thailand-Reise</p><h1>Khao Sok &amp; Cheow-Lan-See</h1><p class="sub">06.01.2027 · Jeder Ort und jede Etappe öffnet direkt in Google Maps oder Apple Maps.</p></header>
+<p class="tip"><b>Gut zu wissen am Stausee</b>Bargeld schon in Surat Thani holen: Am Damm gibt es kaum Geldautomaten, und Nationalparkgebühr, Floßhaus und Extras im Caligo zahlt ihr bar. Für das Boot: Badesachen, Sonnencreme, Mückenschutz, Jacke für den Morgen und ein wasserdichter Beutel. Rund um Neujahr laufen Transfers oft verspätet, also mit Puffer planen.</p><p class="tip"><b>Was sich am Plan geändert hat</b>Khao Sok hat nur noch eine Nacht (05.–06.01. im Caligo). Ao Nang beginnt dadurch schon am 06.01., das Hotel dort braucht eine Nacht mehr.</p>
+<div class="tabs" role="navigation"><a href="#alle" data-tab="alle">Alle</a><a href="#k06" data-tab="k06">Mi 06.01.</a><a href="#todo" data-tab="todo">Reservierungen</a></div>
+<section id="k06" class="day"><h2>Mi 06.01. · Cheow-Lan-See &amp; weiter nach Ao Nang</h2><p class="intro">Morgens mit dem eigenen Longtail-Boot auf den Stausee, mittags packen und am frühen Nachmittag nach Ao Nang.</p><div class="map" data-pts="[{&quot;t&quot;: &quot;h&quot;, &quot;l&quot;: &quot;H&quot;, &quot;n&quot;: &quot;Frühstück im Caligo&quot;, &quot;la&quot;: 8.97667, &quot;lo&quot;: 98.82879, &quot;g&quot;: &quot;https://www.google.com/maps/search/?api=1&amp;query=Caligo+Resort+Ban+Ta+Khun+Surat+Thani&quot;, &quot;a&quot;: &quot;https://maps.apple.com/?q=Caligo+Resort+Ban+Ta+Khun+Surat+Thani&amp;sll=8.9767%2C98.8288&quot;, &quot;x&quot;: false}, {&quot;t&quot;: &quot;s&quot;, &quot;l&quot;: &quot;1&quot;, &quot;n&quot;: &quot;Cheow Lan Pier&quot;, &quot;la&quot;: 8.97304, &quot;lo&quot;: 98.81214, &quot;g&quot;: &quot;https://www.google.com/maps/search/?api=1&amp;query=Cheow+Lan+Lake+Pier+Ratchaprapha+Ban+Ta+Khun&quot;, &quot;a&quot;: &quot;https://maps.apple.com/?q=Cheow+Lan+Lake+Pier+Ratchaprapha+Ban+Ta+Khun&amp;sll=8.9767%2C98.8288&quot;, &quot;x&quot;: true}, {&quot;t&quot;: &quot;s&quot;, &quot;l&quot;: &quot;3&quot;, &quot;n&quot;: &quot;Khao Sam Kloe (Three Brothers)&quot;, &quot;la&quot;: 8.99704, &quot;lo&quot;: 98.70885, &quot;g&quot;: &quot;https://www.google.com/maps/search/?api=1&amp;query=Khao+Sam+Kloe+Cheow+Lan+Lake&quot;, &quot;a&quot;: &quot;https://maps.apple.com/?q=Khao+Sam+Kloe+Cheow+Lan+Lake&amp;sll=8.9767%2C98.8288&quot;, &quot;x&quot;: true}, {&quot;t&quot;: &quot;s&quot;, &quot;l&quot;: &quot;6&quot;, &quot;n&quot;: &quot;Abfahrt nach Ao Nang&quot;, &quot;la&quot;: 8.0321, &quot;lo&quot;: 98.82255, &quot;g&quot;: &quot;https://www.google.com/maps/search/?api=1&amp;query=Ao+Nang+Beach+Krabi&quot;, &quot;a&quot;: &quot;https://maps.apple.com/?q=Ao+Nang+Beach+Krabi&amp;sll=8.9767%2C98.8288&quot;, &quot;x&quot;: true}, {&quot;t&quot;: &quot;c&quot;, &quot;l&quot;: &quot;&lt;svg viewBox=\&quot;0 0 24 24\&quot; width=\&quot;15\&quot; height=\&quot;15\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-width=\&quot;2.4\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;path d=\&quot;M4 9h12v4a6 6 0 0 1-6 6h0a6 6 0 0 1-6-6z\&quot;/&gt;&lt;path d=\&quot;M16 10h1.5a2.5 2.5 0 0 1 0 5H16\&quot;/&gt;&lt;path d=\&quot;M8 3.5v2.5M12 3.5v2.5\&quot;/&gt;&lt;/svg&gt;&quot;, &quot;n&quot;: &quot;Kaffee im Caligo&quot;, &quot;la&quot;: 8.97667, &quot;lo&quot;: 98.82879, &quot;g&quot;: &quot;https://www.google.com/maps/search/?api=1&amp;query=Caligo+Resort+Ban+Ta+Khun+Surat+Thani&quot;, &quot;a&quot;: &quot;https://maps.apple.com/?q=Caligo+Resort+Ban+Ta+Khun+Surat+Thani&amp;sll=8.9767%2C98.8288&quot;, &quot;x&quot;: false}]" role="img" aria-label="Karte mit den Orten dieses Tages"></div><p class="maphint">Rot: Stationen · H: Hotel · braun: Café · blau: Essen. Gestrichelt heißt Lage ungefähr. Navigieren über die Knöpfe.</p><div class="route"><div class="row"><div class="tx"><b>Gesamtroute des Tages</b><span>Vom Caligo zum Pier und zurück, dann nach Ao Nang. Die Bootstour selbst ist nicht Teil der Route</span></div><nav><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Caligo+Resort+Ban+Ta+Khun+Surat+Thani&amp;destination=Ao+Nang+Beach+Krabi&amp;waypoints=Cheow+Lan+Lake+Pier+Ratchaprapha+Ban+Ta+Khun%7CCaligo+Resort+Ban+Ta+Khun+Surat+Thani">Google</a><a href="https://maps.apple.com/?saddr=Caligo+Resort+Ban+Ta+Khun+Surat+Thani&amp;daddr=Cheow+Lan+Lake+Pier+Ratchaprapha+Ban+Ta+Khun&amp;daddr=Caligo+Resort+Ban+Ta+Khun+Surat+Thani&amp;daddr=Ao+Nang+Beach+Krabi&amp;dirflg=d">Apple</a></nav></div><details><summary>Etappen: Öffis, zu Fuß oder Grab? (3)</summary><ul><li><div class="row"><div class="tx"><b>Caligo → Cheow Lan Pier</b><span class="rec grab">Grab / Taxi</span></div><nav><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Caligo+Resort+Ban+Ta+Khun+Surat+Thani&amp;destination=Cheow+Lan+Lake+Pier+Ratchaprapha+Ban+Ta+Khun&amp;travelmode=driving">Google</a><a href="https://maps.apple.com/?saddr=Caligo+Resort+Ban+Ta+Khun+Surat+Thani&amp;daddr=Cheow+Lan+Lake+Pier+Ratchaprapha+Ban+Ta+Khun&amp;dirflg=d">Apple</a></nav></div><p class=how>Öffis gibt es hier nicht. Ca. 2 km, 5–10 Minuten. Gäste berichten, dass das Caligo sie zum Pier fährt, sonst organisiert es ein Taxi.</p></li><li><div class="row"><div class="tx"><b>Cheow Lan Pier → Caligo</b><span class="rec grab">Grab / Taxi</span></div><nav><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cheow+Lan+Lake+Pier+Ratchaprapha+Ban+Ta+Khun&amp;destination=Caligo+Resort+Ban+Ta+Khun+Surat+Thani&amp;travelmode=driving">Google</a><a href="https://maps.apple.com/?saddr=Cheow+Lan+Lake+Pier+Ratchaprapha+Ban+Ta+Khun&amp;daddr=Caligo+Resort+Ban+Ta+Khun+Surat+Thani&amp;dirflg=d">Apple</a></nav></div><p class=how>Wie auf dem Hinweg. Abholzeit vorher mit dem Hotel ausmachen, z. B. 11:30.</p></li><li><div class="row"><div class="tx"><b>Caligo → Ao Nang</b><span class="rec van">Taxi oder Minivan</span></div><nav><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Caligo+Resort+Ban+Ta+Khun+Surat+Thani&amp;destination=Ao+Nang+Beach+Krabi&amp;travelmode=driving">Google</a><a href="https://maps.apple.com/?saddr=Caligo+Resort+Ban+Ta+Khun+Surat+Thani&amp;daddr=Ao+Nang+Beach+Krabi&amp;dirflg=d">Apple</a></nav></div><p class=how>Bus mit Umsteigen lohnt sich nicht. Am bequemsten ist ein Privattaxi ab Hotel: auf 12Go ab ca. 73 € pro Auto, ca. 1:45 bis 2 Stunden, Abfahrt frei wählbar. Günstiger ist der Minivan um 12:15 oder 13:00 für ca. 19–22 € pro Person, er bringt euch bis zum Hotel in Ao Nang. Er startet am Pier bzw. an einem Büro in der Nähe und lässt laut Bewertungen manchmal in Krabi umsteigen.</p></li></ul></details></div><ul class="st"><li><div class="row"><span class="nr h" aria-hidden="true">H</span><div class="tx"><b><time>07:00</time> Frühstück im Caligo</b><span>Frühstück gibt es ab 7 Uhr. Für die Abfahrt um 7:30 am Vorabend Frühstück aufs Zimmer oder Kaffee to go bestellen.</span></div><nav><a href="https://www.google.com/maps/search/?api=1&amp;query=Caligo+Resort+Ban+Ta+Khun+Surat+Thani">Google</a><a href="https://maps.apple.com/?q=Caligo+Resort+Ban+Ta+Khun+Surat+Thani&amp;sll=8.9767%2C98.8288">Apple</a></nav></div><p class="chips"><span class="c info">Frühstück 7–10 Uhr, inklusive? Beim Check-in fragen</span></p></li><li><div class="row"><span class="nr" aria-hidden="true">1</span><div class="tx"><b><time>07:20</time> Cheow Lan Pier</b><span>Ca. 2 km vom Caligo, 5–10 Minuten mit dem Auto. Hier legen alle Longtail-Boote auf den See ab.</span></div><nav><a href="https://www.google.com/maps/search/?api=1&amp;query=Cheow+Lan+Lake+Pier+Ratchaprapha+Ban+Ta+Khun">Google</a><a href="https://maps.apple.com/?q=Cheow+Lan+Lake+Pier+Ratchaprapha+Ban+Ta+Khun&amp;sll=8.9767%2C98.8288">Apple</a></nav></div><p class="chips"><span class="c res">! Fahrt zum Pier beim Caligo anfragen</span><span class="c info">Nationalparkgebühr bar bereithalten</span></p></li><li><div class="row"><span class="nr" aria-hidden="true">2</span><div class="tx"><b><time>07:30</time> Bootstour mit privatem Longtail</b><span>Ca. 4 Stunden, nur ihr zwei mit Bootsführer. Früh los lohnt sich: Morgennebel zwischen den Felsen, die Gruppen aus dem Dorf sind erst gegen 9 Uhr am See.</span></div><nav><a href="https://www.google.com/maps/search/?api=1&amp;query=Cheow+Lan+Lake+Pier+Ratchaprapha+Ban+Ta+Khun">Google</a><a href="https://maps.apple.com/?q=Cheow+Lan+Lake+Pier+Ratchaprapha+Ban+Ta+Khun&amp;sll=8.9767%2C98.8288">Apple</a></nav></div><p class="chips"><span class="c res">! Privates Longtail buchen, über das Caligo oder online</span><span class="c info">Morgens auf dem Boot kühl: Jacke mitnehmen</span></p></li><li><div class="row"><span class="nr" aria-hidden="true">3</span><div class="tx"><b><time>ca. 8:15</time> Khao Sam Kloe (Three Brothers)</b><span>Drei Kalkfelsen, die mitten im See aus dem grünen Wasser ragen. Das bekannteste Fotomotiv des Sees.</span></div><nav><a href="https://www.google.com/maps/search/?api=1&amp;query=Khao+Sam+Kloe+Cheow+Lan+Lake">Google</a><a href="https://maps.apple.com/?q=Khao+Sam+Kloe+Cheow+Lan+Lake&amp;sll=8.9767%2C98.8288">Apple</a></nav></div><p class="chips"><span class="c info">Mit etwas Glück Affen und Nashornvögel am Ufer</span></p></li><li><div class="row"><span class="nr" aria-hidden="true">4</span><div class="tx"><b><time>ca. 9:30</time> Pause am Floßhaus</b><span>Vom Steg ins Wasser springen, Kajak fahren, Kaffee oder ein frühes Mittagessen auf dem Floß.</span></div><nav><a href="https://www.google.com/maps/search/?api=1&amp;query=Cheow+Lan+Lake+floating+raft+house">Google</a><a href="https://maps.apple.com/?q=Cheow+Lan+Lake+floating+raft+house&amp;sll=8.9767%2C98.8288">Apple</a></nav></div><p class="chips"><span class="c info">Badesachen und Handtuch</span><span class="c info">Wasserdichter Beutel fürs Handy</span></p></li><li><div class="row"><span class="nr" aria-hidden="true">5</span><div class="tx"><b><time>11:30</time> Zurück am Pier</b><span>Abholung durch das Caligo oder ein vorbestelltes Taxi.</span></div><nav><a href="https://www.google.com/maps/search/?api=1&amp;query=Cheow+Lan+Lake+Pier+Ratchaprapha+Ban+Ta+Khun">Google</a><a href="https://maps.apple.com/?q=Cheow+Lan+Lake+Pier+Ratchaprapha+Ban+Ta+Khun&amp;sll=8.9767%2C98.8288">Apple</a></nav></div><p class="chips"><span class="c info">Abholzeit vorher ausmachen</span></p></li><li><div class="row"><span class="nr h" aria-hidden="true">H</span><div class="tx"><b><time>12:00</time> Check-out Caligo</b><span>Gepäck holen. Check-out ist bis 12 Uhr, das Gepäck bleibt während der Tour im Hotel.</span></div><nav><a href="https://www.google.com/maps/search/?api=1&amp;query=Caligo+Resort+Ban+Ta+Khun+Surat+Thani">Google</a><a href="https://maps.apple.com/?q=Caligo+Resort+Ban+Ta+Khun+Surat+Thani&amp;sll=8.9767%2C98.8288">Apple</a></nav></div><p class="chips"><span class="c info">Late Check-out bis 12:30 fragen, dann bleibt Zeit zum Duschen</span></p></li><li><div class="row"><span class="nr" aria-hidden="true">6</span><div class="tx"><b><time>12:30</time> Abfahrt nach Ao Nang</b><span>Mit dem Taxi ab Hotel ca. 1:45 bis 2 Stunden. Günstiger ist der Minivan um 13:00 ab einem Büro nahe dem Pier.</span></div><nav><a href="https://www.google.com/maps/search/?api=1&amp;query=Ao+Nang+Beach+Krabi">Google</a><a href="https://maps.apple.com/?q=Ao+Nang+Beach+Krabi&amp;sll=8.9767%2C98.8288">Apple</a></nav></div><p class="chips"><span class="c res">! Taxi oder Minivan buchen</span><span class="c info">Ankunft ca. 14:30–15:30</span></p></li><li><div class="row"><span class="nr" aria-hidden="true">7</span><div class="tx"><b><time>ca. 15:00</time> Ankunft Ao Nang</b><span>Einchecken, abends an die Strandpromenade. Die Unterkunft tragen wir ein, sobald sie gebucht ist.</span></div><nav><a href="https://www.google.com/maps/search/?api=1&amp;query=Ao+Nang+Beach+Krabi">Google</a><a href="https://maps.apple.com/?q=Ao+Nang+Beach+Krabi&amp;sll=8.9767%2C98.8288">Apple</a></nav></div><p class="chips"><span class="c res">! Hotel Ao Nang ab 06.01. buchen</span></p></li></ul><h3>Essen &amp; Kaffee</h3><ul class="st food"><li><div class="row"><span class="nr c" title="Café"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v4a6 6 0 0 1-6 6h0a6 6 0 0 1-6-6z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5v2.5M12 3.5v2.5"/></svg></span><div class="tx"><b>Kaffee im Caligo</b><span>Das Resort hat eine eigene Rösterei, die Caligo Coffee Factory, eine halbe Stunde entfernt im Tal. Im Restaurant gibt es diesen Kaffee mit Blick über die Berge.</span></div><nav><a href="https://www.google.com/maps/search/?api=1&amp;query=Caligo+Resort+Ban+Ta+Khun+Surat+Thani">Google</a><a href="https://maps.apple.com/?q=Caligo+Resort+Ban+Ta+Khun+Surat+Thani&amp;sll=8.9767%2C98.8288">Apple</a></nav></div><p class="chips"><span class="c info">Hafermilch: vorher fragen</span></p></li><li><div class="row"><span class="nr f" title="Essen"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M9 8l3-5M14 8l4-5"/></svg></span><div class="tx"><b>Mittag auf dem Floßhaus</b><span>Viele Floßhäuser kochen für Tagesgäste: Curry, gebratener Reis, Fisch aus dem See. Gut, wenn ihr erst gegen 13 Uhr losfahrt.</span></div><nav><a href="https://www.google.com/maps/search/?api=1&amp;query=Cheow+Lan+Lake+floating+raft+house">Google</a><a href="https://maps.apple.com/?q=Cheow+Lan+Lake+floating+raft+house&amp;sll=8.9767%2C98.8288">Apple</a></nav></div><p class="chips"><span class="c info">Bei privaten Touren meist nicht inklusive, bar zahlen</span></p></li></ul></section>
+<section id="todo" class="day"><h2>Reservierungen</h2><p class="intro">Was gebucht ist und was noch reserviert werden muss, für die ganze Reise.</p><p><a class="big" href="reservierungen.html">Zur Reservierungsliste →</a></p></section>
+<footer>Teil 4 (Ao Nang) folgt, sobald die Unterkunft feststeht.</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const b=document.getElementById('theme');
+const cur=()=>document.documentElement.dataset.theme==='dark'?'dark':'light';
+const lab=()=>{b.textContent=cur()==='dark'?'Hell':'Dunkel';b.setAttribute('aria-label',cur()==='dark'?'Zu hellem Design wechseln':'Zu dunklem Design wechseln')};
+b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){};lab()});
+lab();
+}
+{
+const dates={"k06": "2027-01-06"};
+const secs=[...document.querySelectorAll('.day')];
+const tabs=[...document.querySelectorAll('.tabs a')];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+function initMap(el){
+  if(el._m||typeof L==='undefined')return;
+  const pts=JSON.parse(el.dataset.pts);
+  const m=L.map(el,{scrollWheelZoom:false,zoomControl:false});L.control.zoom({position:'bottomright'}).addTo(m);
+  const tl=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(m);
+  tl.on('tileerror',()=>el.classList.add('notiles'));
+  const ll=pts.map(p=>{
+    const ic=L.divIcon({className:'pin pin-'+p.t+(p.x?' approx':''),html:p.l,iconSize:[28,28],iconAnchor:[14,14],popupAnchor:[0,-14]});
+    L.marker([p.la,p.lo],{icon:ic,title:p.n,zIndexOffset:p.t==='s'||p.t==='h'?500:0}).addTo(m)
+     .bindPopup('<b>'+esc(p.n)+'</b>'+(p.x?'<br><small>Lage ungefähr</small>':'')+'<br><a href="'+esc(p.g)+'">Google</a> · <a href="'+esc(p.a)+'">Apple</a>');
+    return [p.la,p.lo];
+  });
+  if(ll.length===1)m.setView(ll[0],15);else m.fitBounds(ll,{padding:[26,26],maxZoom:16});
+  el._m=m;
+}
+const maps=[...document.querySelectorAll('.map')];
+if(typeof L==='undefined')maps.forEach(e=>{e.hidden=true;if(e.nextElementSibling)e.nextElementSibling.hidden=true});
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)initMap(e.target)}),{rootMargin:'200px'}):null;
+maps.forEach(e=>io?io.observe(e):initMap(e));
+function show(id){
+  const all=!id||id==='alle'||!document.getElementById(id);
+  secs.forEach(s=>s.hidden=!all&&s.id!==id);
+  tabs.forEach(t=>t.setAttribute('aria-current',String(t.dataset.tab===(all?'alle':id))));
+  window.scrollTo(0,0);
+  setTimeout(()=>maps.forEach(e=>e._m&&e._m.invalidateSize()),50);
+}
+function today(){const d=new Date();const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return Object.keys(dates).find(i=>dates[i]===k)}
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1)||today()||'alle');
+}
+</script>
+</body></html>

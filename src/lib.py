@@ -38,7 +38,7 @@ def btns(gl, al):
 
 CUP = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v4a6 6 0 0 1-6 6h0a6 6 0 0 1-6-6z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5v2.5M12 3.5v2.5"/></svg>'
 BOWL = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M9 8l3-5M14 8l4-5"/></svg>'
-REC = {"oeffi": "Öffis empfohlen", "boot": "Boot / Fähre", "fuss": "Zu Fuß", "grab": "Grab / Taxi", "fahrer": "Mit Fahrer", "beides": "Öffis oder Grab"}
+REC = {"oeffi": "Öffis empfohlen", "boot": "Boot / Fähre", "fuss": "Zu Fuß", "grab": "Grab / Taxi", "fahrer": "Mit Fahrer", "beides": "Öffis oder Grab", "van": "Taxi oder Minivan"}
 KIND = {"cafe": ("c", CUP, "Café"), "food": ("f", BOWL, "Essen")}
 
 # Hell ist Standard. Dunkel nur per Schalter, gemerkt pro Gerät.
@@ -58,7 +58,7 @@ TOP_CSS = """.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin
 
 
 def topnav(cur):
-    items = [("bk", "index.html", "Teil 1 · Bangkok"), ("hh", "hua-hin.html", "Teil 2 · Hua Hin"), ("res", "reservierungen.html", "Reservierungen")]
+    items = [("bk", "index.html", "Teil 1 · Bangkok"), ("hh", "hua-hin.html", "Teil 2 · Hua Hin"), ("ks", "khao-sok.html", "Teil 3 · Khao Sok"), ("res", "reservierungen.html", "Reservierungen")]
     return '<p class="top">' + "".join(f'<a href="{h}"{" aria-current=\"page\"" if k == cur else ""}>{t}</a>' for k, h, t in items) + THEME_BTN + "</p>"
 
 
@@ -166,8 +166,8 @@ a:focus-visible,input:focus-visible,summary:focus-visible,button:focus-visible{{
 .route .row b{{color:var(--acc)}}
 .route li .tx b{{color:var(--ink)}}
 .tx .rec{{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;border:1.5px solid var(--line);color:var(--mute)}}
-.tx .rec.oeffi,.tx .rec.boot{{color:var(--ok);border-color:var(--ok)}}.tx .rec.grab,.tx .rec.fahrer{{color:var(--acc);border-color:var(--acc)}}.tx .rec.beides{{color:var(--food);border-color:var(--food)}}
-:root[data-theme=dark] .tx .rec.beides{{color:#7fc3dc;border-color:#7fc3dc}}
+.tx .rec.oeffi,.tx .rec.boot{{color:var(--ok);border-color:var(--ok)}}.tx .rec.grab,.tx .rec.fahrer{{color:var(--acc);border-color:var(--acc)}}.tx .rec.beides,.tx .rec.van{{color:var(--food);border-color:var(--food)}}
+:root[data-theme=dark] .tx .rec.beides,:root[data-theme=dark] .tx .rec.van{{color:#7fc3dc;border-color:#7fc3dc}}
 .how{{margin:6px 0 0;font-size:14px;color:var(--ink)}}
 details{{margin-top:8px;border-top:1px solid var(--line)}}
 summary{{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:15px}}

@@ -1,7 +1,7 @@
 import html, urllib.parse as u
 from lib import THEME_HEAD, THEME_JS, TOKENS, TOP_CSS, topnav
 E=html.escape
-taxi="https://12go.asia/en/travel/surat-thani-train-station/khao-sok?"+u.urlencode({"date":"2027-01-05","people":"2"})
+taxi="https://12go.asia/en/travel/surat-thani-train-station/cheow-lan-lake-pier?"+u.urlencode({"date":"2027-01-05","people":"2"})
 # (id, datum, was, hinweis, status, link, linktext)  status: ok / open / opt
 groups=[
  ("Schon gebucht",[
@@ -11,6 +11,7 @@ groups=[
   ("bus","So 03.01., 09:00","Bus Bangkok → Hua Hin (HPT)","Ab Südterminal Sai Tai Mai, an 12:00 HPT-Büro Hua Hin","ok",None,None),
   ("hh","03.–05.01.","Hotel Hua Hin: Maven Stylish Hotel","120/99 Petchkasem Rd","ok",None,None),
   ("zug","Di 05.01., 10:36","Zug SP43 Hua Hin → Surat Thani","Ankunft 16:20 am Bahnhof Surat Thani (Phun Phin)","ok",None,None),
+  ("cal","05.–06.01.","Hotel Khao Sok: Caligo Resort (1 Nacht)","299/7 Moo 5, Khao Phang, Ban Ta Khun · nah am Bootspier","ok",None,None),
  ]),
  ("Bald reservieren: Bangkok & Hua Hin",[
   ("sala","Fr 01.01., ca. 17:30","Sala Rattanakosin Rooftop: Tisch zum Sonnenuntergang","Zum Sonnenuntergang sind die Tische schnell weg","open",None,None),
@@ -18,13 +19,12 @@ groups=[
   ("drv","Mo 04.01.","Fahrer für Sam Roi Yot (ganzer Tag)","Am einfachsten über das Maven. Preis und Wartezeit vorher absprechen","open",None,None),
  ]),
  ("Bald reservieren: Khao Sok",[
-  ("ksu","05.–07.01.","Unterkunft Khao Sok, Ostseite am Stausee","Nah an den Floßhäusern, eine Nacht davon evtl. im Floßhaus","open",None,None),
-  ("taxi","Di 05.01., ca. 16:45","Taxi Bahnhof Surat Thani → Unterkunft","Nach dem Zug fahren keine Linienbusse mehr. Adresse der Unterkunft und Zugnummer SP43 angeben","open",taxi,"12Go für den 05.01."),
-  ("raft","06.–07.01.","Floßhaus-Tour auf dem Cheow-Lan-See","Optional, falls eine Nacht auf dem See","opt",None,None),
-  ("ksan","Do 07.01.","Transfer Khao Sok → Ao Nang","Rund 3 Stunden Minivan oder Privattaxi","open",None,None),
+  ("taxi","Di 05.01., ca. 16:45","Taxi Bahnhof Surat Thani → Caligo Resort","Auf 12Go ab ca. 38 € pro Auto, ca. 55 Min. Zugnummer SP43 angeben","open",taxi,"12Go für den 05.01."),
+  ("boat","Mi 06.01., 07:30","Privates Longtail auf dem Cheow-Lan-See (ca. 4 Std.)","Über das Caligo oder online. Fahrt zum Pier und zurück gleich mit anfragen","open",None,None),
+  ("ksan","Mi 06.01., ca. 12:30","Transfer Caligo → Ao Nang","Taxi ab Hotel ab ca. 73 € pro Auto oder Minivan 12:15/13:00 ab ca. 19 € pro Person","open","https://12go.asia/en/travel/cheow-lan-lake-pier/ao-nang?date=2027-01-06&people=2","12Go für den 06.01."),
  ]),
  ("Später: Krabi, Inseln, Rückreise",[
-  ("an","07.–11.01.","Hotel Ao Nang (4 Nächte)","Ca. 100 € pro Nacht","open",None,None),
+  ("an","06.–11.01.","Hotel Ao Nang (5 Nächte)","Ca. 100 € pro Nacht. Eine Nacht mehr, weil Khao Sok nur eine Nacht hat","open",None,None),
   ("hong","Fr 08.01. oder So 10.01.","Tagestour Koh Hong oder Phang Nga","Eins von beiden reicht, beide sind Kalkfelsen und Lagunen","opt",None,None),
   ("ferry1","Mo 11.01.","Fähre Ao Nang → Koh Phi Phi","","open",None,None),
   ("pp","11.–13.01.","Hotel Koh Phi Phi, Long Beach (2 Nächte)","Ruhig, aber zu Fuß ins Dorf","open",None,None),
