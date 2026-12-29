@@ -215,7 +215,8 @@ details li{{padding:10px 0;border-top:1px solid var(--line)}}
 .pin .lb.l{{left:auto;right:calc(100% + 5px)}}.pin .lb.off{{visibility:hidden}}.pin-c .lb,.pin-f .lb{{font-weight:400}}
 .pin-s{{background:#c8371e}}.pin-h{{background:#141210}}.pin-c{{background:#7a4a24}}.pin-f{{background:#1d6a86}}.pin.approx{{border-style:dashed}}
 .leaflet-popup-content{{font:14px/1.4 "Schibsted Grotesk",system-ui,sans-serif}}.leaflet-popup-content a{{font-weight:700;color:#c8371e}}
-:root[data-theme=dark] .leaflet-tile-pane{{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}}
+.leaflet-tile-pane{{filter:saturate(.55) contrast(.82) brightness(1.06)}}
+:root[data-theme=dark] .leaflet-tile-pane{{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6)}}
 footer{{color:var(--mute);font-size:13px;margin-top:24px}}
 a.big{{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:12px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700}}
 </style>
@@ -238,10 +239,9 @@ function initMap(el){{
   if(el._m||typeof L==='undefined')return;
   const pts=JSON.parse(el.dataset.pts);
   const m=L.map(el,{{scrollWheelZoom:false,zoomControl:false}});L.control.zoom({{position:'bottomright'}}).addTo(m);
-  // Ruhige Grundkarte: Straßen, Parks, Wasser, aber keine Symbole und keine Thai-Beschriftung. Fällt sie aus, Standard-OSM.
-  const tl=L.tileLayer('https://{{s}}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{{z}}/{{x}}/{{y}}{{r}}.png',{{subdomains:'abcd',maxZoom:20,attribution:'&copy; OpenStreetMap &copy; CARTO'}}).addTo(m);
-  let fb=false;
-  tl.on('tileerror',()=>{{if(fb)return;fb=true;m.removeLayer(tl);L.tileLayer('https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png',{{maxZoom:19,attribution:'&copy; OpenStreetMap'}}).on('tileerror',()=>el.classList.add('notiles')).addTo(m)}});
+  // Standard-OSM (CARTO verlangt inzwischen einen API-Key). Farben per CSS gedämpft, damit die Punkte hervortreten.
+  const tl=L.tileLayer('https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png',{{maxZoom:19,attribution:'&copy; OpenStreetMap'}}).addTo(m);
+  tl.on('tileerror',()=>el.classList.add('notiles'));
   el._mk=[];
   const ll=pts.map((p,i)=>{{
     const ic=L.divIcon({{className:'pin pin-'+p.t+(p.x?' approx':''),html:p.l+'<span class="lb">'+esc(p.b||p.n)+'</span>',iconSize:[28,28],iconAnchor:[14,14],popupAnchor:[0,-14]}});
