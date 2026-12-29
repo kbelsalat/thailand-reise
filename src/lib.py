@@ -58,7 +58,7 @@ TOP_CSS = """.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin
 
 
 def topnav(cur):
-    items = [("bk", "index.html", "Teil 1 · Bangkok"), ("hh", "hua-hin.html", "Teil 2 · Hua Hin"), ("ks", "khao-sok.html", "Teil 3 · Khao Sok"), ("res", "reservierungen.html", "Reservierungen")]
+    items = [("ov", "index.html", "Übersicht"), ("bk", "bangkok.html", "Teil 1 · Bangkok"), ("hh", "hua-hin.html", "Teil 2 · Hua Hin"), ("ks", "khao-sok.html", "Teil 3 · Khao Sok"), ("res", "reservierungen.html", "Reservierungen")]
     return '<p class="top">' + "".join(f'<a href="{h}"{" aria-current=\"page\"" if k == cur else ""}>{t}</a>' for k, h, t in items) + THEME_BTN + "</p>"
 
 

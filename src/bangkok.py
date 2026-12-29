@@ -146,5 +146,5 @@ out = page(dict(title="Thailand Teil 1 – Bangkok",
     sll=SLL, hotel=H, days=days, C=C, tip=TIP, extra=run + todosec,
     extra_tabs=[("run", "Joggen"), ("todo", "Reservierungen")],
     footer='<a class="big" href="hua-hin.html">Weiter mit Teil 2: Hua Hin →</a>'))
-open("../index.html", "w").write(out)
-print("index.html", len(out))
+open("../bangkok.html", "w").write(out)
+print("bangkok.html", len(out))
