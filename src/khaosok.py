@@ -30,7 +30,7 @@ days = [
    ("12:30", "Abfahrt nach Ao Nang", "Mit dem Taxi ab Hotel ca. 1:45 bis 2 Stunden. Günstiger ist der Minivan um 13:00 ab einem Büro nahe dem Pier.",
     [("res", "Taxi oder Minivan buchen"), ("info", "Ankunft ca. 14:30–15:30")], AONANG),
    ("ca. 15:00", "Ankunft Ao Nang", "Einchecken, abends an die Strandpromenade. Die Unterkunft tragen wir ein, sobald sie gebucht ist.",
-    [("res", "Hotel Ao Nang ab 06.01. buchen")], AONANG),
+    [("res", "Unterkunft ab 06.01. buchen")], AONANG),
   ],
   route=([H, PIER, H, AONANG],
    [("Caligo → Cheow Lan Pier", "Hotel-Shuttle oder Taxi", H, PIER, "d", "grab", "Öffis gibt es hier nicht. Ca. 2 km, 5–10 Minuten. Gäste berichten, dass das Caligo sie zum Pier fährt, sonst organisiert es ein Taxi."),
@@ -51,7 +51,7 @@ for d in days:
 
 TIP = ('<p class="tip"><b>Gut zu wissen am Stausee</b>Bargeld schon in Surat Thani holen: Am Damm gibt es kaum Geldautomaten, und Nationalparkgebühr, Floßhaus und Extras im Caligo zahlt ihr bar. '
        'Für das Boot: Badesachen, Sonnencreme, Mückenschutz, Jacke für den Morgen und ein wasserdichter Beutel. Rund um Neujahr laufen Transfers oft verspätet, also mit Puffer planen.</p>'
-       '<p class="tip"><b>Was sich am Plan geändert hat</b>Khao Sok hat nur noch eine Nacht (05.–06.01. im Caligo). Ao Nang beginnt dadurch schon am 06.01., das Hotel dort braucht eine Nacht mehr.</p>')
+       '<p class="tip"><b>Was sich am Plan geändert hat</b>Khao Sok hat nur noch eine Nacht (05.–06.01. im Caligo). Ab 06.01. geht es in die Gegend um Krabi mit Ao Nang, Railay und Koh Phi Phi. Die Aufteilung folgt, ab 14.01. seid ihr im Oasis Yoga auf Koh Lanta.</p>')
 todosec = '<section id="todo" class="day"><h2>Reservierungen</h2><p class="intro">Was gebucht ist und was noch reserviert werden muss, für die ganze Reise.</p><p><a class="big" href="reservierungen.html">Zur Reservierungsliste →</a></p></section>'
 
 out = page(dict(title="Thailand Teil 3 – Khao Sok",

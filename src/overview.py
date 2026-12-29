@@ -35,7 +35,7 @@ def arc(a, b, bend):
 
 # Orte (lat, lon)
 BKK = (13.765, 100.568); HH = (12.566, 99.958); SST = (9.104, 99.231); CAL = (8.977, 98.829); PIER = (8.973, 98.812)
-SAMK = (8.997, 98.709); AON = (8.032, 98.823); PP = (7.7275, 98.7765); LAN = (7.57, 99.04); KBV = (8.0986, 98.9862)
+SAMK = (8.997, 98.709); AON = (8.032, 98.823); PP = (7.7275, 98.7765); LAN = (7.632, 99.031); KBV = (8.0986, 98.9862)
 SRY = (12.198, 100.011); MAYA = (7.6775, 98.766); RAIL = (8.0115, 98.8375); HONG = (8.077, 98.680); ROK = (7.21, 99.07)
 
 # Phi Phi fehlt in den Kartendaten, daher grob von Hand
@@ -49,12 +49,10 @@ STAYS = [
          hl="Ausflug nach Sam Roi Yot mit Phraya-Nakhon-Höhle", nights=2, fr="2027-01-03", to="2027-01-05"),
     dict(id="ks", name="Khao Sok", ll=CAL, n="1", dates="05.–06.01.", hotel="Caligo Resort", st="ok", link="khao-sok.html", part="Teil 3",
          hl="Longtail-Tour auf dem Cheow-Lan-See", nights=1, fr="2027-01-05", to="2027-01-06"),
-    dict(id="an", name="Ao Nang", ll=AON, n="5", dates="06.–11.01.", hotel="Unterkunft noch offen", st="open", link=None, part=None,
-         hl="Railay, Koh Hong oder Phang Nga", nights=5, fr="2027-01-06", to="2027-01-11"),
-    dict(id="pp", name="Koh Phi Phi", ll=PP, n="2", dates="11.–13.01.", hotel="Long Beach, noch offen", st="open", link=None, part=None,
-         hl="Maya Bay und Pileh Lagoon zum Sonnenaufgang", nights=2, fr="2027-01-11", to="2027-01-13"),
-    dict(id="lan", name="Koh Lanta", ll=LAN, n="4", dates="13.–17.01.", hotel="Luxus mit Yoga, noch offen", st="open", link=None, part=None,
-         hl="Entspannen und Yoga, optional Koh Rok", nights=4, fr="2027-01-13", to="2027-01-17"),
+    dict(id="an", name="Ao Nang & Inseln", map="Ao Nang", ll=AON, n="8", dates="06.–14.01.", hotel="Ao Nang, Railay, Koh Phi Phi: Aufteilung und Unterkünfte noch offen", st="open", link=None, part=None,
+         hl="Railay, Koh Phi Phi mit Maya Bay, Koh Hong oder Phang Nga", nights=8, fr="2027-01-06", to="2027-01-14"),
+    dict(id="lan", name="Koh Lanta", ll=LAN, n="3", dates="14.–17.01.", hotel="Oasis Yoga, 215 Moo 3, Saladan", st="ok", link=None, part=None,
+         hl="Yoga und Entspannen, optional Koh Rok", nights=3, fr="2027-01-14", to="2027-01-17"),
     dict(id="bkk2", name="Bangkok", ll=BKK, n="1", dates="17.–18.01.", hotel="Hotel noch offen", st="open", link=None, part=None,
          hl="Letzter Abend, Rückflug am 18.01. abends", nights=1, fr="2027-01-17", to="2027-01-18"),
 ]
@@ -71,15 +69,13 @@ LEGS = [
          pts=[PIER, (8.985, 98.76), SAMK], lab=("Boot", (9.06, 98.74), "middle")),
     dict(id="l6", date="2027-01-06", mode="road", icon="Taxi", name="Khao Sok → Ao Nang", km=165, dur="ca. 2 Std.", st="open", note="Taxi oder Minivan, ca. 12:30",
          pts=[CAL, (8.857, 98.815), (8.62, 98.83), (8.51, 98.82), (8.38, 98.73), (8.20, 98.80), (8.08, 98.86), AON], lab=("Taxi · 165 km", (8.55, 98.88), "start")),
-    dict(id="l7", date="2027-01-11", mode="boat", icon="Fähre", name="Ao Nang → Koh Phi Phi", km=45, dur="ca. 2 Std.", st="open", note="",
-         pts=[AON, (7.95, 98.80), (7.83, 98.785), PP], lab=None),
-    dict(id="l8", date="2027-01-13", mode="boat", icon="Fähre", name="Koh Phi Phi → Koh Lanta", km=30, dur="ca. 1,5 Std.", st="open", note="",
-         pts=[PP, (7.70, 98.86), (7.655, 98.96), (7.64, 99.03), LAN], lab=None),
+    dict(id="l8", date="2027-01-14", mode="open", icon="Weiter", name="nach Koh Lanta", km=70, dur="Fähre oder Minivan", st="open", note="Weg hängt davon ab, wo ihr vorher seid",
+         pts=[AON, (7.88, 98.90), (7.72, 98.99), LAN], lab=None),
     dict(id="l9", date="2027-01-17", mode="road", icon="Auto", name="Koh Lanta → Flughafen Krabi", km=85, dur="ca. 2 Std.", st="open", note="Mit zwei kurzen Autofähren",
-         pts=[LAN, (7.64, 99.05), (7.73, 99.10), (7.90, 99.07), (8.05, 99.00), KBV], lab=None),
+         pts=[LAN, (7.648, 99.045), (7.67, 99.08), (7.73, 99.10), (7.90, 99.07), (8.05, 99.00), KBV], lab=None),
     dict(id="l10", date="2027-01-17", mode="flight", icon="Flug", name="Krabi → Bangkok", km=650, dur="ca. 1:20 Std.", st="open", note="", arc=(KBV, BKK), lab=("Flug · 650 km", None, "start")),
 ]
-MODES = [("flight", "Flug"), ("road", "Straße"), ("train", "Zug"), ("boat", "Boot")]
+MODES = [("flight", "Flug"), ("road", "Straße"), ("train", "Zug"), ("boat", "Boot"), ("open", "Offen")]
 km_mode = {m: sum(l["km"] for l in LEGS if (l["mode"] if l["mode"] != "trip" else "road") == m) for m, _ in MODES}
 TOTAL = sum(km_mode.values())
 NIGHTS = sum(s["nights"] for s in STAYS)
@@ -125,7 +121,7 @@ def stay_pin(s, P, side, dy=0, r=12, sub=True):
     return (f'<a href="#t-{s["id"]}" class="stay" data-stay="{s["id"]}"><circle class="pulse" cx="{x:.1f}" cy="{y:.1f}" r="{r}"/>'
             f'<circle class="pin st-{s["st"]}" cx="{x:.1f}" cy="{y:.1f}" r="{r}"/>'
             f'<text class="pn" x="{x:.1f}" y="{y + 4:.1f}" font-size="{fs}">{num}</text>'
-            f'<text class="nl" x="{tx:.1f}" y="{y + dy:.1f}" text-anchor="{anc}">{E(s["name"])}</text>{subl}</a>')
+            f'<text class="nl" x="{tx:.1f}" y="{y + dy:.1f}" text-anchor="{anc}">{E(s.get("map", s["name"]))}</text>{subl}</a>')
 
 
 def hl(name, ll, P, side="r", opt=False, dy=4):
@@ -157,11 +153,11 @@ main_svg = f'''<svg class="map" viewBox="0 0 {gm["W"]} {gm["H"]}" role="img" ari
 <text class="cty" x="{PM(13.35, 98.95)[0]:.1f}" y="{PM(13.35, 98.95)[1]:.1f}" text-anchor="middle">Myanmar</text>
 <a href="#detail"><rect class="ibox" x="{ix0:.1f}" y="{iy0:.1f}" width="{ix1 - ix0:.1f}" height="{iy1 - iy0:.1f}" rx="6"/>
 <text class="ib" x="{ix1 + 4:.1f}" y="{iy1 - 4:.1f}">Detailkarte</text></a>
-{"".join(leg_svg(l, PM, l["id"] not in ("l5", "l7", "l8", "l9")) for l in LEGS)}
+{"".join(leg_svg(l, PM, l["id"] not in ("l5", "l8", "l9")) for l in LEGS)}
 {place("Surat Thani", SST, PM)}
 {hl("Sam Roi Yot · Ausflug", SRY, PM)}
 {stay_pin(STAYS[0], PM, "l", 2)}{stay_pin(STAYS[1], PM, "r", -2)}{stay_pin(STAYS[2], PM, "l", -6, sub=True)}
-{stay_pin(STAYS[3], PM, "l", -10, r=10)}{stay_pin(STAYS[4], PM, "l", 10, r=10)}{stay_pin(STAYS[5], PM, "r", 6, r=10)}
+{hl("Koh Phi Phi", PP, PM, "l")}{stay_pin(STAYS[3], PM, "l", -10, r=10)}{stay_pin(STAYS[4], PM, "r", 4, r=10)}
 </svg>'''
 
 # ---------- Detailkarte Krabi & Inseln ----------
@@ -170,24 +166,24 @@ kx, ky = PI(*KBV)
 fx, fy = PI(8.20, 99.25)
 legs_i = ""
 for l in LEGS:
-    if l["id"] in ("l6", "l7", "l8", "l9"):
+    if l["id"] in ("l6", "l8", "l9"):
         legs_i += leg_svg(l, PI, False)
-ilab = [("Taxi aus Khao Sok", (8.17, 98.79), "end"), ("Fähre · 45 km", (7.89, 98.775), "end"), ("Fähre · 30 km", (7.725, 98.93), "middle"), ("Auto · 85 km", (7.86, 99.11), "start")]
+ilab = [("Taxi aus Khao Sok", (8.17, 98.79), "end"), ("14.01. nach Lanta, Weg offen", (7.86, 98.86), "end"), ("Auto · 85 km", (7.86, 99.11), "start")]
 inset_svg = f'''<svg class="map" viewBox="0 0 {gi["W"]} {gi["H"]}" role="img" aria-label="Detailkarte Krabi mit Ao Nang, Koh Phi Phi und Koh Lanta">
 <rect class="seaf" width="{gi["W"]}" height="{gi["H"]}"/>
 <path class="land" d="{gi["th"]}"/><path class="land" d="{poly(PHIDON, PI)}"/><path class="land" d="{poly(PHILEH, PI)}"/>
 {sea("Andamanensee", (7.45, 98.6), PI, "start")}
 {legs_i}
 <g class="leg m-flight" data-leg="l10"><path class="ln" d="M{kx:.1f} {ky:.1f} Q{(kx + fx) / 2 + 30:.1f} {(ky + fy) / 2 + 10:.1f} {fx:.1f} {fy:.1f}"/></g>
-{"".join(f'<text class="ll" x="{PI(*p)[0]:.1f}" y="{PI(*p)[1]:.1f}" text-anchor="{a}">{E(t)}</text>' for t, p, a in ilab)}
+{"".join(f'<text class="ll{" mu" if "offen" in t else ""}" x="{PI(*p)[0]:.1f}" y="{PI(*p)[1]:.1f}" text-anchor="{a}">{E(t)}</text>' for t, p, a in ilab)}
 <text class="ll" x="{fx - 6:.1f}" y="{fy + 16:.1f}" text-anchor="end">Flug nach Bangkok</text>
 <g class="town"><circle cx="{kx:.1f}" cy="{ky:.1f}" r="3"/><text x="{kx + 7:.1f}" y="{ky + 4:.1f}">Flughafen Krabi</text></g>
-{hl("Railay", RAIL, PI, "r", True, dy=12)}{hl("Koh Hong", HONG, PI, "l", True)}{hl("Maya Bay & Pileh", MAYA, PI, "l", dy=10)}{hl("Koh Rok", ROK, PI, "r", True)}
-{stay_pin(STAYS[3], PI, "l", -4, r=13)}{stay_pin(STAYS[4], PI, "l", -2, r=13)}{stay_pin(STAYS[5], PI, "r", 0, r=13)}
+{hl("Railay", RAIL, PI, "r", dy=12)}{hl("Koh Hong", HONG, PI, "l", True)}{hl("Koh Phi Phi", PP, PI, "l", dy=0)}{hl("Maya Bay & Pileh", MAYA, PI, "l", dy=12)}{hl("Koh Rok", ROK, PI, "r", True)}
+{stay_pin(STAYS[3], PI, "l", -4, r=13)}{stay_pin(STAYS[4], PI, "r", 0, r=13)}
 </svg>'''
 
 # ---------- Zeitleiste ----------
-order = ["bkk", "l1", "hh", "l2", "l3", "l4", "ks", "l5", "l6", "an", "l7", "pp", "l8", "lan", "l9", "l10", "bkk2"]
+order = ["bkk", "l1", "hh", "l2", "l3", "l4", "ks", "l5", "l6", "an", "l8", "lan", "l9", "l10", "bkk2"]
 S = {s["id"]: s for s in STAYS}; LG = {l["id"]: l for l in LEGS}
 tl = ""
 for k in order:
@@ -238,9 +234,9 @@ header h1{{font-size:clamp(34px,8vw,52px);line-height:1.05;margin:4px 0 8px;font
 </style>
 {topnav("ov")}
 <header><p class="part">Thailand · 31.12.2026 bis 18.01.2027</p><h1>Bangkok bis Koh Lanta, ca. {de(round(TOTAL, -1))} km</h1>
-<p class="status" id="status">19 Tage, {NIGHTS} Nächte, 6 Orte.</p>
+<p class="status" id="status">19 Tage, {NIGHTS} Nächte.</p>
 <div class="prog" aria-hidden="true"><i id="pbar"></i></div><p class="progt" id="ptext">Bisher 0 von ca. {de(round(TOTAL, -1))} km</p></header>
-<div class="figs"><div class="fig"><b>{NIGHTS}</b><span>Nächte an 6 Orten</span></div><div class="fig"><b>{BOOKED} von {len(STAYS)}</b><span>Unterkünften gebucht</span></div><div class="fig"><b>{de(km_mode["train"])} km</b><span>mit dem Zug am Stück</span></div><div class="fig"><b>{de(km_mode["boat"])} km</b><span>auf dem Wasser</span></div></div>
+<div class="figs"><div class="fig"><b>{NIGHTS}</b><span>Nächte, davon 8 rund um Krabi</span></div><div class="fig"><b>{BOOKED} von {len(STAYS)}</b><span>Unterkünften gebucht</span></div><div class="fig"><b>{de(km_mode["train"])} km</b><span>mit dem Zug am Stück</span></div><div class="fig"><b>{de(km_mode["road"])} km</b><span>auf der Straße</span></div></div>
 <style>
 .grid{{display:grid;gap:18px}}@media(min-width:900px){{.grid{{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}.mapcol{{position:sticky;top:12px}}}}
 .mapcard{{background:var(--panel);border-radius:16px;padding:10px;overflow:hidden}}
@@ -256,9 +252,10 @@ header h1{{font-size:clamp(34px,8vw,52px);line-height:1.05;margin:4px 0 8px;font
 :root[data-theme=dark] .m-boat .ln{{stroke:#7fc3dc}}
 .m-trip .ln{{stroke-width:2;stroke-dasharray:5 4}}
 .m-flight .ln{{stroke-width:1.6;stroke-dasharray:7 5;opacity:.9}}
+.m-open .ln{{stroke:var(--mute);stroke-width:2.4;stroke-dasharray:2 6}}
 .leg.done .ln{{stroke:var(--ink)}}.leg.done.m-train .ties{{stroke:var(--landf)}}
 .ll,.nl,.sl,.hn,.town text{{paint-order:stroke;stroke:var(--halo);stroke-width:3.5px;stroke-linejoin:round}}
-.ll{{font-size:11.5px;font-weight:700;fill:var(--acc)}}
+.ll{{font-size:11.5px;font-weight:700;fill:var(--acc)}}.ll.mu{{fill:var(--mute)}}
 .nl{{font-size:14px;font-weight:900;fill:var(--ink)}}.sl{{font-size:11px;fill:var(--mute)}}
 .pin{{fill:var(--acc);stroke:var(--landf);stroke-width:2.5}}.pin.st-open{{fill:var(--landf);stroke:var(--acc);stroke-width:2.5}}
 .pn{{fill:#fff;font-weight:900;text-anchor:middle}}.st-open+.pn{{fill:var(--acc)}}
@@ -281,7 +278,7 @@ h2{{font-size:22px;margin:22px 0 8px}}
 .ts h3{{margin:0 0 2px;font-size:20px;line-height:1.2}}.ts p{{margin:2px 0;font-size:15px}}.hlp{{color:var(--mute)}}
 .ts .when{{padding-top:16px}}
 .tl .what{{padding:6px 0 6px 14px;border-left:3px solid var(--acc);font-size:15px;margin-left:2px}}
-.tl.m-boat .what{{border-left:3px dotted #1d6a86}}.tl.m-flight .what,.tl.m-trip .what{{border-left-style:dashed}}
+.tl.m-boat .what{{border-left:3px dotted #1d6a86}}.tl.m-open .what{{border-left:3px dotted var(--mute)}}.tl.m-flight .what,.tl.m-trip .what{{border-left-style:dashed}}
 .tl .when{{padding-top:6px}}
 .km{{display:block;color:var(--mute);font-size:14px}}
 .c{{font-size:13px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}}
@@ -292,7 +289,7 @@ h2{{font-size:22px;margin:22px 0 8px}}
 .tl.done .what{{border-left-color:var(--ink);opacity:.7}}.ts.done .what{{opacity:.7}}
 .bars{{background:var(--panel);border-radius:14px;padding:12px 14px}}
 .bar{{display:grid;grid-template-columns:64px minmax(0,1fr) 76px;gap:10px;align-items:center;padding:5px 0;font-size:15px}}
-.bt{{height:12px;background:var(--bg);border-radius:99px;overflow:hidden}}.bt i{{display:block;height:100%;background:var(--acc);border-radius:99px}}.bt i.m-boat{{background:#1d6a86}}.bt i.m-train{{background:var(--ink)}}
+.bt{{height:12px;background:var(--bg);border-radius:99px;overflow:hidden}}.bt i{{display:block;height:100%;background:var(--acc);border-radius:99px}}.bt i.m-boat{{background:#1d6a86}}.bt i.m-train{{background:var(--ink)}}.bt i.m-open{{background:var(--mute)}}
 .bar b{{text-align:right;font-variant-numeric:tabular-nums}}
 .note{{color:var(--mute);font-size:13px;margin:8px 0 0}}
 footer{{color:var(--mute);font-size:13px;margin-top:24px}}
@@ -301,9 +298,9 @@ a:focus-visible,button:focus-visible{{outline:3px solid var(--acc);outline-offse
 <h2>Die Route Tag für Tag</h2>
 <ol class="tl-list">{tl}</ol>
 <h2>Strecke nach Verkehrsmittel</h2>
-<div class="bars">{bars}<p class="note">Kilometer sind gerundete Schätzungen: Straße und Fähre nach üblicher Strecke, der Zug nach Bahnkilometern, der Flug als Luftlinie. Ausflüge in den Städten sind nicht mitgezählt.</p></div>
+<div class="bars">{bars}<p class="note">Kilometer sind gerundete Schätzungen: Straße und Fähre nach üblicher Strecke, der Zug nach Bahnkilometern, der Flug als Luftlinie. Ausflüge in den Städten sind nicht mitgezählt, die Wege rund um Krabi folgen, sobald die Aufteilung steht.</p></div>
 <h2 id="detail">Krabi &amp; Inseln im Detail</h2>
-<div class="mapcard">{inset_svg}<p class="mapcap">Ao Nang, Koh Phi Phi und Koh Lanta mit Fähren und den geplanten Ausflügen. Phi Phi ist von Hand eingezeichnet.</p></div>
+<div class="mapcard">{inset_svg}<p class="mapcap">Rund um Ao Nang mit Railay und Koh Phi Phi, dann Koh Lanta. Die Aufteilung der 8 Nächte ist noch offen. Phi Phi ist von Hand eingezeichnet.</p></div>
 </div></div>
 <footer><a class="big" href="bangkok.html">Los geht's mit Teil 1: Bangkok →</a><p>Offene Buchungen stehen in der <a href="reservierungen.html">Reservierungsliste</a>.</p></footer>
 </main>
