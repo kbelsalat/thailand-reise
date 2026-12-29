@@ -58,7 +58,7 @@ main{{max-width:760px;margin:0 auto;padding:16px 16px 56px}}
 @media (prefers-reduced-motion:reduce){{*,*::before,*::after{{animation:none!important;transition:none!important}}}}
 </style></head><body><main>
 <style>
-.top{{display:flex;gap:14px;margin:0 0 8px;font-size:14px}}.top a{{color:var(--mute);text-decoration:none;font-weight:700}}.top a[aria-current]{{color:var(--ink)}}
+.top{{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 8px;font-size:14px}}.top a{{color:var(--mute);text-decoration:none;font-weight:700}}.top a[aria-current]{{color:var(--ink)}}
 h1{{font-size:clamp(32px,8vw,48px);line-height:1.05;margin:4px 0 6px}}
 .sub{{color:var(--mute);margin:0 0 12px}}
 .stat{{display:flex;gap:10px;margin:0 0 6px}}.stat div{{background:var(--panel);border-radius:12px;padding:10px 14px}}.stat b{{display:block;font-size:28px;line-height:1.1}}.stat .o b{{color:var(--acc)}}.stat .k b{{color:var(--ok)}}
@@ -79,7 +79,7 @@ li.done .w b{{text-decoration:line-through;color:var(--mute)}}
 footer{{color:var(--mute);font-size:13px;margin-top:24px}}
 a:focus-visible,input:focus-visible,button:focus-visible{{outline:3px solid var(--acc);outline-offset:2px}}
 </style>
-<p class="top"><a href="index.html">Teil 1 · Bangkok</a><a href="reservierungen.html" aria-current="page">Reservierungen</a></p>
+<p class="top"><a href="index.html">Teil 1 · Bangkok</a><a href="hua-hin.html">Teil 2 · Hua Hin</a><a href="reservierungen.html" aria-current="page">Reservierungen</a></p>
 <h1>Reservierungen</h1>
 <p class="sub">Die ganze Reise vom 31.12. bis 18.01. Wird unterwegs ergänzt, sobald Adressen und Entscheidungen feststehen.</p>
 <div class="stat"><div class="k"><b>{n_ok}</b>gebucht</div><div class="o"><b>{n_open}</b>noch offen</div></div>

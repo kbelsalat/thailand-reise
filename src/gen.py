@@ -67,7 +67,7 @@ days=[
   ("09:00","Bus nach Hua Hin","HPT, Klasse Bus mit Gepäckfach. Ankunft 12:00 am HPT-Büro, das liegt am Nachtmarkt.",[("ok","Gebucht"),("info","Etwa 30 Minuten vorher einchecken")],P["st"]),
   ("12:30","Maven Stylish Hotel Hua Hin","120/99 Petchkasem Rd. Gepäck abgeben, eingecheckt wird meist erst am Nachmittag.",[("ok","Gebucht 03.–05.01.")],P["mav"]),
  ],route=([H,P["st"],P["hpt"],P["mav"]],[
-   ("Hotel → Südterminal","Grab",H,P["st"],"d"),("HPT-Büro Hua Hin → Maven","Grab",P["hpt"],P["mav"],"d")])),
+   ("Hotel → Südterminal","Grab",H,P["st"],"d"),("HPT-Büro Hua Hin → Maven","Grab",P["hpt"],P["mav"],"d")],"Vom Amanta über den Bus bis zum Maven in Hua Hin")),
 ]
 todos=[("yun","Yunomori: Massage 31.12., 12 Uhr",True),("cc","Culture Cafe: Silvester-Ticket",True),
  ("gp","Großer Palast: Tickets online für Sa 02.01.",False),("sala","Sala Rattanakosin: Tisch für Fr 01.01., Sonnenuntergang",False),
@@ -82,9 +82,10 @@ for d in days:
     st="".join(f'<li><div class="row"><div><b>{("<time>"+E(t)+"</time> ") if t else ""}{E(n)}</b><span>{E(s)}</span></div>{btns(g(q),a(q))}</div>{chips(nt)}</li>' for t,n,s,nt,q in d["stations"])
     rt=""
     if d["route"]:
-        stops,legs=d["route"]
+        stops,legs=d["route"][0],d["route"][1]
+        rlab=d["route"][2] if len(d["route"])>2 else "Vom Hotel über alle Stationen und zurück"
         lg="".join(f'<li><div class="row"><div><b>{E(n)}</b><span>{E(m)}</span></div>{btns(gdir([o,t],GM[f]),adir([o,t],f))}</div></li>' for n,m,o,t,f in legs)
-        rt=f'<div class="route"><div class="row"><div><b>Gesamtroute des Tages</b><span>Vom Hotel über alle Stationen und zurück</span></div>{btns(gdir(stops),adir(stops,"d"))}</div><details><summary>Etappen mit Navigation ({len(legs)})</summary><ul>{lg}</ul></details></div>'
+        rt=f'<div class="route"><div class="row"><div><b>Gesamtroute des Tages</b><span>{E(rlab)}</span></div>{btns(gdir(stops),adir(stops,"d"))}</div><details><summary>Etappen mit Navigation ({len(legs)})</summary><ul>{lg}</ul></details></div>'
     secs.append(f'<section id="{d["id"]}" class="day"><h2>{E(d["title"])}</h2><p class="intro">{E(d["intro"])}</p>{rt}<ul class="st">{st}</ul></section>')
 jg=gdir([H,B],"walking"); ja=adir([H,B],"w")
 run=f'''<section id="run" class="day"><h2>Joggen</h2><p class="intro">Vom Hotel zu Fuß in den Benjakitti Park, ganz ohne MRT.</p>
@@ -141,15 +142,15 @@ details li{{padding:10px 0;border-top:1px solid var(--line)}}
 .todo input{{width:22px;height:22px;accent-color:var(--acc);flex:none}}
 .todo input:checked+span{{text-decoration:line-through;color:var(--mute)}}
 footer{{color:var(--mute);font-size:13px;margin-top:24px}}
-.top{{display:flex;gap:14px;margin:0 0 8px;font-size:14px}}.top a{{color:var(--mute);text-decoration:none;font-weight:700}}.top a[aria-current]{{color:var(--ink)}}
+.top{{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 8px;font-size:14px}}.top a{{color:var(--mute);text-decoration:none;font-weight:700}}.top a[aria-current]{{color:var(--ink)}}
 a.big{{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:12px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700}}
 </style>
-<p class="top"><a href="index.html" aria-current="page">Teil 1 · Bangkok</a><a href="reservierungen.html">Reservierungen</a></p><header><p class="part">Teil 1 von unserer Thailand-Reise</p><h1>Bangkok</h1><p class="sub">31.12.2026 bis 03.01.2027 · Jeder Ort und jede Etappe öffnet direkt in Google Maps oder Apple Maps.</p></header>
+<p class="top"><a href="index.html" aria-current="page">Teil 1 · Bangkok</a><a href="hua-hin.html">Teil 2 · Hua Hin</a><a href="reservierungen.html">Reservierungen</a></p><header><p class="part">Teil 1 von unserer Thailand-Reise</p><h1>Bangkok</h1><p class="sub">31.12.2026 bis 03.01.2027 · Jeder Ort und jede Etappe öffnet direkt in Google Maps oder Apple Maps.</p></header>
 <div class="tabs" role="navigation">{"".join(f'<a href="#{i}" data-tab="{i}">{E(t)}</a>' for i,t in tabs)}</div>
 {"".join(secs)}
 {run}
 {todosec}
-<footer>Teil 2 (Hua Hin & Sam Roi Yot) folgt.</footer>
+<footer><a class="big" href="hua-hin.html">Weiter mit Teil 2: Hua Hin →</a></footer>
 </main>
 <script>
 {{
