@@ -18,3 +18,4 @@ Jeder Tag hat eine Karte (OpenStreetMap über Leaflet) mit nummerierten Statione
 - `src/lib.py`: gemeinsamer Seitenrahmen, Karten, Links, Hell/Dunkel
 - `src/bangkok.py`, `src/huahin.py`, `src/khaosok.py`: Daten der Tage (Stationen, Koordinaten, Essen & Kaffee, Etappen)
 - `src/res.py`: Reservierungsliste
+- `src/version.py`: hängt `?v=…` an interne Links, damit nach Updates keine alte Seite aus dem Browser-Cache kommt
