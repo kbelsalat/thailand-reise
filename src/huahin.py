@@ -6,42 +6,35 @@ P=dict(hpt="Hua Hin Night Market",beach="Hua Hin Beach",station="Hua Hin Railway
   watkd="Wat Khao Daeng Sam Roi Yot",sst="Surat Thani Railway Station Phun Phin",dam="Ratchaprapha Dam Khao Sok")
 days=[
  dict(id="h03",tab="So 03.01.",date="2027-01-03",title="So 03.01. · Ankommen in Hua Hin",intro="Der Bus kommt um 12:00 an. Danach ganz entspannt: Strand, Bahnhof, abends der Cicada Market.",stations=[
-  ("12:00","HPT-Büro Hua Hin","Hier kommt der Bus an. Das Büro liegt am Nachtmarkt im Zentrum, von dort kurz per Grab zum Hotel.",[],P["hpt"]),
+  ("12:00","HPT-Büro Hua Hin","Hier kommt der Bus an. Das Büro liegt am Nachtmarkt im Zentrum, zum Hotel sind es ca. 700 m: 10 Minuten zu Fuß oder mit Gepäck kurz per Tuk-Tuk.",[],P["hpt"]),
   ("12:30","Maven Stylish Hotel","Unser Hotel bis 05.01., 120/99 Petchkasem Rd.",[("ok","Gebucht 03.–05.01."),("info","Gepäck abgeben, eingecheckt wird meist erst am Nachmittag")],H),
   ("14:30","Strand von Hua Hin","Langer Stadtstrand, gut für den ersten Nachmittag am Meer.",[],P["beach"]),
   ("16:30","Bahnhof Hua Hin","Historischer Holzbahnhof, schönes Fotomotiv. Hier fahren wir am 05.01. ab.",[],P["station"]),
   ("18:00","Cicada Market","Kunst- und Essensmarkt am Wochenende, etwa 4 km südlich vom Zentrum.",[("info","Freitag bis Sonntag 16–23 Uhr")],P["cicada"]),
- ],route=([H,P["beach"],P["station"],P["cicada"],H],[
-   ("HPT-Büro → Maven","Grab",P["hpt"],H,"d"),("Maven → Strand","Grab oder zu Fuß",H,P["beach"],"d"),
-   ("Strand → Bahnhof","zu Fuß",P["beach"],P["station"],"w"),("Bahnhof → Cicada Market","Grab",P["station"],P["cicada"],"d"),
-   ("Cicada Market → Maven","Grab",P["cicada"],H,"d")])),
+ ],route=([H,P["beach"],P["station"],P["cicada"],H],[])),
  dict(id="h04",tab="Mo 04.01.",date="2027-01-04",title="Mo 04.01. · Nationalpark Sam Roi Yot",intro="Ganzer Tag mit eigenem Fahrer: Höhle zum Lichtstrahl, Mittag am Strand, Aussichtspunkt und Bootstour. Feste Schuhe, Wasser, Sonnenschutz und Bargeld mitnehmen.",stations=[
   ("08:45","Fahrer ab Hotel","Bis Bang Pu ist es etwa eine Stunde.",[("res","Fahrer buchen, am besten über das Maven"),("info","Preis und Wartezeit vorher absprechen")],H),
   ("09:45","Bang Pu","Startpunkt zur Höhle: 15 Minuten zu Fuß um die Landzunge, dann 30–45 Minuten steile Treppen.",[("info","Feste Schuhe und viel Wasser")],P["bangpu"]),
   ("10:30","Phraya-Nakhon-Höhle","Riesige Höhle mit eingestürzter Decke und königlichem Pavillon, auf den der Lichtstrahl fällt.",[("info","Bestes Licht ca. 10:30–11:30"),("info","Eintritt 200 Baht, bar"),("info","Ab 08:00 geöffnet")],P["cave"]),
-  ("13:00","Mittagessen in Bang Pu","Seafood am Strand, z. B. Yok Sod Seafood, das in der Gegend beliebt ist.",[],P["yoksod"]),
+  ("13:00","Mittagessen in Bang Pu","Yok Sod Seafood liegt an der Straße kurz vor Bang Pu, mit Fisch direkt von den Booten vor Ort. Geöffnet ca. 9:30–18 Uhr.",[],P["yoksod"]),
   ("14:30","Aussichtspunkt Khao Daeng","Bekanntester Aussichtspunkt im Park, Rundumblick über Dörfer, Strand und Berge.",[("info","Letzter Einlass 15:30")],P["kd"]),
   ("16:30","Bootstour Khlong Khao Daeng","Eine Stunde mit dem Boot durch die Mangroven ab Wat Khao Daeng, am schönsten 16:30–17:00.",[("info","Zuletzt ca. 500 Baht")],P["watkd"]),
   ("18:30","Zurück in Hua Hin","Abendessen in der Stadt.",[],H),
- ],route=([H,P["cave"],P["kd"],P["watkd"],H],[
-   ("Maven → Bang Pu","Fahrer, ca. 1 Stunde",H,P["bangpu"],"d"),("Bang Pu → Höhle","zu Fuß",P["bangpu"],P["cave"],"w"),
-   ("Bang Pu → Yok Sod Seafood","Fahrer",P["bangpu"],P["yoksod"],"d"),("Yok Sod → Khao Daeng","Fahrer",P["yoksod"],P["kd"],"d"),
-   ("Khao Daeng → Wat Khao Daeng","Fahrer",P["kd"],P["watkd"],"d"),("Wat Khao Daeng → Maven","Fahrer",P["watkd"],H,"d")])),
+ ],route=([H,P["cave"],P["kd"],P["watkd"],H],[])),
  dict(id="h05",tab="Di 05.01.",date="2027-01-05",title="Di 05.01. · Mit dem Zug nach Khao Sok",intro="Mit dem Tageszug in den Süden, abends ins Caligo Resort am Stausee.",stations=[
-  ("09:30","Check-out Maven","Der Bahnhof liegt nur ein paar Hundert Meter entfernt, mit Gepäck geht auch ein Grab.",[],H),
+  ("09:30","Check-out Maven","Der Bahnhof liegt nur ein paar Hundert Meter entfernt, mit Gepäck geht auch ein Tuk-Tuk.",[],H),
   ("10:00","Bahnhof Hua Hin","30 Minuten vor Abfahrt da sein.",[],P["station"]),
   ("10:36","Zug SP43 nach Surat Thani","Knapp 6 Stunden, nur Sitzplätze 2. Klasse mit Klimaanlage.",[("ok","Gebucht"),("info","Essen und Wasser mitnehmen"),("info","Pulli einpacken, die Klimaanlage ist oft kühl")],P["station"]),
   ("16:20","Bahnhof Surat Thani","Liegt in Phun Phin, etwa 14 km außerhalb der Stadt.",[],P["sst"]),
-  ("16:45","Taxi zum Caligo Resort","Privattaxi direkt vom Bahnhof zum Hotel, ca. 55 Minuten. Nach dem Zug fährt kein passender Van mehr.",[("res","Taxi buchen: auf 12Go ab ca. 38 € pro Auto"),("info","Zugnummer SP43 angeben, falls er Verspätung hat")],CALIGO),
+  ("16:45","Taxi zum Caligo Resort","Privattaxi direkt vom Bahnhof zum Hotel, ca. 55 Minuten. Nach dem Zug fährt kein passender Van mehr.",[("res","Taxi buchen: auf 12Go ab ca. 38 € pro Auto"),("info","Zugnummer SP43 angeben, falls er Verspätung hat")],P["sst"]),
   ("ca. 17:45","Caligo Resort","Villa mit Jacuzzi und Blick in die Berge, ca. 10 Minuten vom Bootspier. Morgens liegt oft Nebel im Tal, daher der Name. Weiter geht es in Teil 3.",[("ok","Gebucht 05.–06.01."),("info","Ankunft gegen 18 Uhr ans Resort melden"),("info","Fahrt zum Pier am 06.01. gleich mit anfragen")],CALIGO),
- ],route=([H,P["station"],P["sst"],CALIGO],[
-   ("Maven → Bahnhof Hua Hin","zu Fuß, ca. 5 Minuten",H,P["station"],"w"),("Bahnhof Surat Thani → Caligo Resort","Taxi",P["sst"],CALIGO,"d")],
+ ],route=([H,P["station"],P["sst"],CALIGO],[],
    "Vom Maven über die Zugstrecke bis zum Caligo Resort am Stausee")),
 ]
 
 SLL = "12.5684,99.9577"
 C = {H: (12.56641, 99.95811), P["hpt"]: (12.57102, 99.95525), P["beach"]: (12.56900, 99.96150, "ca."), P["station"]: (12.56462, 99.95517),
-     P["cicada"]: (12.53435, 99.96621), P["bangpu"]: (12.21019, 100.00561), P["cave"]: (12.19761, 100.01140),
+     P["cicada"]: (12.53435, 99.96621), P["bangpu"]: (12.21019, 100.00561), P["yoksod"]: (12.21300, 100.00100, "ca."), P["cave"]: (12.19761, 100.01140),
      P["kd"]: (12.13308, 99.96043), P["watkd"]: (12.13531, 99.96013), P["sst"]: (9.10397, 99.23058), P["dam"]: (8.97213, 98.80578, "ca."), CALIGO: (8.97667, 98.82879)}
 ASK = ("info", "Hafermilch: vorher fragen")
 JEKPIA = ("food", "Jek Pia Kaffeehaus", "Über 70 Jahre altes Kaffeehaus in einem Holzhaus, Ecke Soi 57. Reissuppe, frittierte Pa Tong Ko, Thai-Kaffee aus dem Stofffilter. Abends gibt es Seafood und Thai-Hotpot.",
@@ -56,7 +49,7 @@ food = {
   CHATCHAI,
   ("food", "Kluay Thod Pa Jay", "Zwei Omas frittieren Banane, Süßkartoffel, Kürbis und Taro, die Tüte für ein paar Baht. Snack für den Nachmittag.", [("info", "Täglich ca. 7–15 Uhr"), ("info", "Soi 55")], "Kluay Thod Pa Jay Hua Hin Soi 55", (12.57361, 99.95734, "ca.")),
   VELO,
-  ("cafe", "Wake/Up Café, Khao Takiab", "Das einzige Café in der Gegend mit bestätigter Pflanzenmilch. Liegt in Khao Takiab, ca. 15 Minuten mit dem Grab, nah am Strand und am Affenberg.", [("oat", "Hafer- und Mandelmilch laut HappyCow"), ("info", "Täglich ca. 7–16 Uhr")], "Wake Up Cafe and Bar Khao Takiab Hua Hin", (12.51200, 99.97900, "ca.")),
+  ("cafe", "Wake/Up Café, Khao Takiab", "Das einzige Café in der Gegend mit bestätigter Pflanzenmilch. Liegt in Khao Takiab, ca. 15 Minuten mit Bolt oder Grab, nah am Strand und am Affenberg.", [("oat", "Hafer- und Mandelmilch laut HappyCow"), ("info", "Täglich ca. 7–16 Uhr")], "Wake Up Cafe and Bar Khao Takiab Hua Hin", (12.51200, 99.97900, "ca.")),
  ],
  "h04": [
   JEKPIA[:2] + ("Frühstück um 7:30, bevor der Fahrer kommt. " + JEKPIA[2],) + JEKPIA[3:],
@@ -78,7 +71,7 @@ LEGS = {
   ("Strand → Bahnhof", "zu Fuß", P["beach"], P["station"], "w", "fuss", "Ca. 10–15 Min zu Fuß die Damnoen Kasem Rd hinauf."),
   ("Bahnhof → Cicada Market", "Songthaew oder Grab", P["station"], P["cicada"], "d", "oeffi", "Grünes Sammeltaxi (Songthaew) an der Petchkasem Rd heranwinken, Richtung Süden nach Khao Takiab. Am Cicada Market klingeln. Ca. 15 Min, um die 20 Baht bar, fährt etwa alle 15 Min. Vorher kurz beim Fahrer nachfragen: „Cicada?“",
    [("Songthaew", "ca. 15 Min plus Warten", "ca. 40 Baht zu zweit"), ("Bolt oder Grab", "ca. 10 Min", "ca. 120–180 Baht")]),
-  ("Cicada Market → Maven", "Grab", P["cicada"], H, "d", "grab", "Abends fahren die Songthaews selten und unzuverlässig. In Hua Hin hat Grab meist mehr Fahrer als Bolt, beide Apps vergleichen.",
+  ("Cicada Market → Maven", "Bolt oder Grab", P["cicada"], H, "d", "grab", "Abends fahren die Songthaews selten und unzuverlässig. In Hua Hin hat Grab meist mehr Fahrer als Bolt, beide Apps vergleichen.",
    [("Bolt oder Grab", "ca. 10 Min", "ca. 120–180 Baht"), ("Songthaew, falls eins kommt", "ca. 15 Min", "ca. 40 Baht zu zweit")]),
  ],
  "h04": [
@@ -92,17 +85,18 @@ LEGS = {
  "h05": [
   ("Maven → Bahnhof Hua Hin", "zu Fuß, ca. 5 Minuten", H, P["station"], "w", "fuss", "Ca. 5 Min zu Fuß, mit Gepäck geht auch ein Tuk-Tuk.",
    [("Zu Fuß", "ca. 5 Min", "kostenlos"), ("Tuk-Tuk", "ca. 3 Min", "ca. 60–100 Baht")]),
-  ("Bahnhof Surat Thani → Caligo Resort", "Taxi", P["sst"], CALIGO, "d", "grab", "Öffis nicht empfohlen: Der einzige Sammel-Van fährt morgens um 7 Uhr. Bus bis Ban Ta Khun und dann Taxi spart wenig, und abends steht man dort mit Gepäck. Vorgebuchtes Taxi ab Bahnhof, auf 12Go ab ca. 38 € pro Auto, ca. 55 Minuten bis vor die Tür.",
+  ("Bahnhof Surat Thani → Caligo Resort", "Taxi", P["sst"], CALIGO, "d", "taxi", "Öffis nicht empfohlen: Der einzige Sammel-Van fährt morgens um 7 Uhr. Bus bis Ban Ta Khun und dann Taxi spart wenig, und abends steht man dort mit Gepäck. Vorgebuchtes Taxi ab Bahnhof, auf 12Go ab ca. 38 € pro Auto, ca. 55 Minuten bis vor die Tür.",
    [("Vorgebuchtes Taxi", "ca. 55 Min", "ab ca. 38 € pro Auto"), ("Bus + Taxi ab Ban Ta Khun", "ca. 2–2,5 Std. mit Warten", "grob ca. 700–900 Baht zu zweit")]),
  ],
 }
+# Etappen stehen nur in LEGS (die Tage tragen dort eine leere Liste)
 for d in days:
     if d["id"] in LEGS:
         r = d["route"]
         d["route"] = (r[0], LEGS[d["id"]]) + tuple(r[2:])
 for d in days:
     d["food"] = food.get(d["id"], [])
-TIP = '<p class="tip"><b>Unterwegs in Hua Hin</b>Grüne Sammeltaxis (Songthaews) fahren die Petchkasem Rd zwischen Flughafen und Khao Takiab entlang, einfach heranwinken und zum Aussteigen klingeln, nur Bargeld. Abends lieber Grab oder Tuk-Tuk, Preis vorher ausmachen.</p>' + '<p class="tip"><b>Hafermilch auf Thai</b>„nom oat“ (นมโอ๊ต) sagen oder zeigen. In Hua Hin ist sie selten: in alten Kaffeehäusern gibt es nur Kondensmilch, dort Americano oder kafae dam (schwarz) bestellen.</p>'
+TIP = '<p class="tip"><b>Unterwegs in Hua Hin</b>Grüne Sammeltaxis (Songthaews) fahren die Petchkasem Rd zwischen Flughafen und Khao Takiab entlang, einfach heranwinken und zum Aussteigen klingeln, nur Bargeld. Abends lieber Bolt, Grab oder Tuk-Tuk. Grab hat in Hua Hin meist mehr Fahrer, beide Apps vergleichen. Beim Tuk-Tuk den Preis vorher ausmachen.</p>' + '<p class="tip"><b>Hafermilch auf Thai</b>„nom oat“ (นมโอ๊ต) sagen oder zeigen. In Hua Hin ist sie selten: in alten Kaffeehäusern gibt es nur Kondensmilch, dort Americano oder kafae dam (schwarz) bestellen.</p>'
 todosec = '<section id="todo" class="day"><h2>Reservierungen</h2><p class="intro">Was gebucht ist und was noch reserviert werden muss, für die ganze Reise.</p><p><a class="big" href="reservierungen.html">Zur Reservierungsliste →</a></p></section>'
 out = page(dict(title="Thailand Teil 2 – Hua Hin",
     search="Tagesplan für Hua Hin und den Nationalpark Sam Roi Yot mit Tabs pro Tag: Stationen mit Kurzinfos und Hinweisen, Karte mit nummerierten Orten, Cafés und Lokalen, Gesamtrouten und Etappen, jeweils mit Knöpfen für Google Maps und Apple Maps. Sieht aus wie ein Reise-Spickzettel fürs Handy.",

@@ -20,10 +20,7 @@ days=[
   ("20:00","Abendessen in Banglamphu","Rund um Phra Athit Rd und Samsen Rd gibt es viele Lokale, nah am Club.",[("info","An Silvester früh essen gehen, es wird voll")],P["ban"]),
   ("22:00","Culture Cafe – Silvester","Club in der 249 Thanon Samsen, Phra Nakhon.",[("ok","Ticket geklärt")],P["cc"]),
   ("ca. 01:00","Heimweg","Von der MRT Sam Yot fährt die Blue Line direkt bis Thailand Cultural Centre, zur Station kurz per Tuk-Tuk. Oder direkt Bolt, in der Silvesternacht mit Aufpreis.",[("info","MRT und BTS fahren an Silvester bis 2 Uhr"),("info","Bolt und Grab sind um Mitternacht teuer und langsam")],P["samyot"]),
- ],route=([H,P["yun"],P["emq"],H,P["cc"],H],[
-   ("Hotel → Yunomori","MRT + BTS",H,P["yun"],"r"),("Yunomori → EmQuartier","zu Fuß",P["yun"],P["emq"],"w"),
-   ("EmQuartier → Hotel","BTS + MRT",P["emq"],H,"r"),("Hotel → Culture Cafe","MRT, Rest zu Fuß",H,P["cc"],"r"),
-   ("Culture Cafe → Hotel","über MRT Sam Yot",P["cc"],H,"r")])),
+ ],route=([H,P["yun"],P["emq"],H,P["cc"],H],[])),
  dict(id="d01",tab="Fr 01.01.",date="2027-01-01",title="Fr 01.01. · Fluss & Tempel",intro="Der Große Palast ist heute zu. Dafür Lumpini, Bootsfahrt, Wat Pho, Wat Arun und Sonnenuntergang. Für Tempel Schultern und Knie bedecken und Bargeld dabeihaben.",stations=[
   ("11:00","Lumpini Park","Großer Stadtpark mit See und Waranen. Gut zum Ausnüchtern nach Silvester.",[("info","Geöffnet ab 4:30 Uhr"),("info","MRT Lumphini oder Silom")],P["lum"]),
   ("13:00","Sathorn Pier","Bootsfahrt auf dem Chao Phraya flussaufwärts bis Tha Tien. Der Pier liegt direkt an der BTS Saphan Taksin.",[("info","Ticket am Pier, Bargeld")],P["sat"]),
@@ -32,20 +29,13 @@ days=[
   ("16:00","Wat Arun","Tempel der Morgenröte am anderen Ufer. Am Nachmittag ist das Licht am schönsten.",[("info","200 Baht, nur bar"),("info","08:00–18:00, letzter Einlass ca. 17:30")],P["wa"]),
   ("17:30","Sala Rattanakosin Rooftop","Rooftop-Bar gegenüber dem Wat Arun, Sonnenuntergang über dem Fluss. Mit der Fähre zurück nach Tha Tien.",[("res","Tisch reservieren, steht auf der Liste")],P["sala"]),
   ("19:30","Chinatown Yaowarat","Streetfood-Meile, abends am lebendigsten. Von der MRT Sanam Chai zwei Stationen bis Wat Mangkon.",[],P["yao"]),
- ],route=([H,P["lum"],P["sat"],P["wp"],P["wa"],P["yao"],H],[
-   ("Hotel → Lumpini Park","MRT",H,P["lum"],"r"),("Lumpini → Sathorn Pier","MRT + BTS Saphan Taksin",P["lum"],P["sat"],"r"),
-   ("Sathorn Pier → Tha Tien","Boot",P["sat"],P["tt"],"r"),("Tha Tien → Wat Pho","zu Fuß",P["tt"],P["wp"],"w"),
-   ("Wat Pho → Wat Arun","Fähre ab Tha Tien",P["wp"],P["wa"],"r"),("Wat Arun → Sala Rattanakosin","Fähre zurück",P["wa"],P["sala"],"r"),
-   ("Sala Rattanakosin → Chinatown","MRT Sanam Chai → Wat Mangkon",P["sala"],P["yao"],"r"),("Chinatown → Hotel","MRT",P["yao"],H,"r")])),
+ ],route=([H,P["lum"],P["sat"],P["wp"],P["wa"],P["yao"],H],[])),
  dict(id="d02",tab="Sa 02.01.",date="2027-01-02",title="Sa 02.01. · Markt & Palast",intro="Morgens Chatuchak, mittags mit der Blue Line direkt zum Großen Palast, abends Khao San.",stations=[
   ("06:30","Joggen zum Benjakitti Park","Optional. Vom Hotel zu Fuß 5,1 km, im Park eine 2-km-Runde um den See mit Kilometermarken und Trinkbrunnen.",[("info","Park 4:30–22:00 geöffnet"),("info","Vorher Feinstaub (PM2.5) checken")],B),
   ("09:00","Chatuchak Weekend Market","Riesiger Wochenendmarkt mit über 15.000 Ständen. Die MRT Kamphaeng Phet führt direkt hinein.",[("info","Samstag und Sonntag 9–18 Uhr"),("info","Früh hin, ab Mittag heiß und voll"),("info","Bar zahlen, handeln ist normal")],P["jj"]),
   ("12:30","Großer Palast & Wat Phra Kaew","Königspalast mit dem Smaragd-Buddha. Von Kamphaeng Phet fährt die Blue Line direkt bis Sanam Chai.",[("res","Tickets online kaufen, steht auf der Liste"),("info","500 Baht, Ticketverkauf 08:30–15:30, schließt ca. 16:30"),("info","2–3 Stunden einplanen"),("info","Strenge Kleiderordnung: Schultern und Knie bedeckt"),("info","Kurz vorher prüfen, ob wegen Zeremonien geschlossen ist")],P["gp"]),
   ("16:30","Khao San Road","Backpacker-Straße mit Bars und Streetfood. Etwa 20 Minuten zu Fuß vom Palast. Zurück am besten per Bolt.",[],P["ks"]),
- ],route=([H,B,H,P["jj"],P["gp"],P["ks"],H],[
-   ("Hotel → Benjakitti","Laufen",H,B,"w"),("Benjakitti → Hotel","Laufen",B,H,"w"),
-   ("Hotel → Chatuchak","MRT",H,P["jj"],"r"),("Chatuchak → Großer Palast","MRT Blue Line direkt bis Sanam Chai",P["jj"],P["gp"],"r"),
-   ("Großer Palast → Khao San","zu Fuß oder Tuk-Tuk",P["gp"],P["ks"],"w"),("Khao San → Hotel","Bolt",P["ks"],H,"d")])),
+ ],route=([H,B,H,P["jj"],P["gp"],P["ks"],H],[])),
  dict(id="abends",tab="Abends",title="Abends am Hotel",intro="Für die Abende ohne Programm: zwei Nachtmärkte direkt an unserer MRT-Station.",stations=[
   ("","Jodd Fairs Ratchada","Großer Nachtmarkt mit rund 800 Ständen, vor allem Essen.",[("info","Täglich ca. 17–1 Uhr"),("info","3 Minuten vom MRT-Ausgang 4")],P["jodd"]),
   ("","Train Night Market Ratchada","Nachtmarkt hinter der Esplanade, seit März 2026 wieder geöffnet.",[("info","5 Minuten vom MRT-Ausgang 3")],P["train"]),
@@ -54,8 +44,7 @@ days=[
   ("07:45","Bolt zum Südterminal","Busbahnhof Sai Tai Mai im Westen der Stadt. 40–60 Minuten einplanen.",[],P["st"]),
   ("09:00","Bus nach Hua Hin","HPT, Klasse Bus mit Gepäckfach. Ankunft 12:00 am HPT-Büro, das liegt am Nachtmarkt.",[("ok","Gebucht"),("info","Etwa 30 Minuten vorher einchecken")],P["st"]),
   ("12:30","Maven Stylish Hotel Hua Hin","120/99 Petchkasem Rd. Gepäck abgeben, eingecheckt wird meist erst am Nachmittag.",[("ok","Gebucht 03.–05.01.")],P["mav"]),
- ],route=([H,P["st"],P["hpt"],P["mav"]],[
-   ("Hotel → Südterminal","Bolt",H,P["st"],"d"),("HPT-Büro Hua Hin → Maven","zu Fuß oder Tuk-Tuk",P["hpt"],P["mav"],"d")],"Vom Amanta über den Bus bis zum Maven in Hua Hin")),
+ ],route=([H,P["st"],P["hpt"],P["mav"]],[],"Vom Amanta über den Bus bis zum Maven in Hua Hin")),
 ]
 
 SLL = "13.7563,100.5018"
@@ -141,6 +130,7 @@ LEGS = {
    [("Zu Fuß", "ca. 10 Min", "kostenlos"), ("Tuk-Tuk, Bolt oder Grab", "ca. 5 Min", "ca. 60–100 Baht")]),
  ],
 }
+# Etappen stehen nur in LEGS (die Tage tragen dort eine leere Liste)
 for d in days:
     if d["id"] in LEGS:
         r = d["route"]

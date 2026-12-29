@@ -38,7 +38,7 @@ def btns(gl, al):
 
 CUP = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v4a6 6 0 0 1-6 6h0a6 6 0 0 1-6-6z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5v2.5M12 3.5v2.5"/></svg>'
 BOWL = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M9 8l3-5M14 8l4-5"/></svg>'
-REC = {"oeffi": "Öffis empfohlen", "boot": "Boot / Fähre", "fuss": "Zu Fuß", "grab": "Grab / Taxi", "bolt": "Bolt / Taxi", "fahrer": "Mit Fahrer", "beides": "Bahn oder Bolt", "van": "Taxi oder Minivan", "fussgrab": "Zu Fuß oder Auto"}
+REC = {"oeffi": "Öffis empfohlen", "boot": "Boot / Fähre", "fuss": "Zu Fuß", "grab": "Taxi / App", "taxi": "Taxi vorbuchen", "shuttle": "Hotel-Shuttle", "bolt": "Bolt / Taxi", "fahrer": "Mit Fahrer", "beides": "Bahn oder Bolt", "van": "Taxi oder Minivan", "fussgrab": "Zu Fuß oder Auto"}
 KIND = {"cafe": ("c", CUP, "Café"), "food": ("f", BOWL, "Essen")}
 
 # Hell ist Standard. Dunkel nur per Schalter, gemerkt pro Gerät.
@@ -55,6 +55,31 @@ TOKENS = """:root{color-scheme:light;--bg:light-dark(#e7e4df,#171513);--panel:li
 :root[data-theme=dark]{color-scheme:dark}"""
 TOP_CSS = """.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:0 0 8px;font-size:14px}.top a{color:var(--mute);text-decoration:none;font-weight:700}.top a[aria-current]{color:var(--ink)}
 .theme{margin-left:auto;font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer}"""
+
+
+# Kurzname je Ort für die Beschriftung auf den Karten (ein Ort, ein Name, auf allen Seiten)
+LABELS = {
+    "Amanta Hotel & Residence Ratchada Bangkok": "Amanta", "MRT Thailand Cultural Centre Bangkok": "MRT Cultural Centre",
+    "Yunomori Onsen & Spa Sukhumvit 26 Bangkok": "Yunomori Onsen", "EmQuartier Bangkok": "EmQuartier",
+    "Phra Athit Road Bangkok": "Phra Athit Rd", "Culture Cafe 249 Samsen Road Bangkok": "Culture Cafe",
+    "MRT Sam Yot Bangkok": "MRT Sam Yot", "Sala Rattanakosin Bangkok": "Sala Rooftop", "Yaowarat Road Bangkok": "Chinatown",
+    "Benjakitti Forest Park Bangkok": "Benjakitti Park", "Chatuchak Weekend Market Bangkok": "Chatuchak",
+    "Grand Palace Bangkok": "Großer Palast", "Khao San Road Bangkok": "Khao San Rd", "Jodd Fairs Ratchada Bangkok": "Jodd Fairs",
+    "Train Night Market Ratchada Bangkok": "Train Night Market", "Southern Bus Terminal Sai Tai Mai Bangkok": "Südterminal",
+    "Maven Stylish Hotel Hua Hin": "Maven", "Hua Hin Night Market": "HPT-Büro", "Hua Hin Beach": "Strand",
+    "Hua Hin Railway Station": "Bahnhof Hua Hin", "Cicada Market Hua Hin": "Cicada Market",
+    "Bang Pu Beach Sam Roi Yot": "Bang Pu", "Phraya Nakhon Cave": "Phraya-Nakhon-Höhle", "Yok Sod Seafood Sam Roi Yot": "Yok Sod Seafood",
+    "Khao Daeng Viewpoint Sam Roi Yot": "Aussicht Khao Daeng", "Wat Khao Daeng Sam Roi Yot": "Bootstour Khao Daeng",
+    "Surat Thani Railway Station Phun Phin": "Bahnhof Surat Thani", "Caligo Resort Ban Ta Khun Surat Thani": "Caligo Resort",
+    "Cheow Lan Lake Pier Ratchaprapha Ban Ta Khun": "Cheow Lan Pier", "Khao Sam Kloe Cheow Lan Lake": "Khao Sam Kloe",
+    "Ao Nang Beach Krabi": "Ao Nang",
+}
+
+
+def short(n):
+    for sep in (" (", ", ", " – ", " x "):
+        n = n.split(sep)[0]
+    return n if len(n) <= 26 else n[:25].rstrip() + "…"
 
 
 def topnav(cur):
@@ -76,7 +101,7 @@ def page(cfg):
             badge = "H" if ish else str(num)
             if q in C:
                 la, lo = C[q][:2]
-                pts.append(dict(t="h" if ish else "s", l=badge, n=n, la=la, lo=lo, g=g(q), a=a(q, sll), x=len(C[q]) > 2))
+                pts.append(dict(t="h" if ish else "s", l=badge, n=n, b=LABELS.get(q) or short(n), la=la, lo=lo, g=g(q), a=a(q, sll), x=len(C[q]) > 2))
             st_html += (f'<li><div class="row"><span class="nr{" h" if ish else ""}" aria-hidden="true">{badge}</span><div class="tx"><b>{("<time>" + E(t) + "</time> ") if t else ""}{E(n)}</b><span>{E(s)}</span></div>'
                         f'{btns(g(q), a(q, sll))}</div>{chips(nt)}</li>')
         food_html = ""
@@ -85,7 +110,7 @@ def page(cfg):
             for k, n, s, nt, q, co in d["food"]:
                 cls, ico, lab = KIND[k]
                 if co:
-                    pts.append(dict(t=cls, l=ico, n=n, la=co[0], lo=co[1], g=g(q), a=a(q, sll), x=len(co) > 2))
+                    pts.append(dict(t=cls, l=ico, n=n, b=short(n), la=co[0], lo=co[1], g=g(q), a=a(q, sll), x=len(co) > 2))
                 li += (f'<li><div class="row"><span class="nr {cls}" title="{lab}">{ico}</span><div class="tx"><b>{E(n)}</b><span>{E(s)}</span></div>'
                        f'{btns(g(q), a(q, sll))}</div>{chips(nt)}</li>')
             food_html = f'<h3>Essen &amp; Kaffee</h3><ul class="st food">{li}</ul>'
@@ -95,12 +120,14 @@ def page(cfg):
             key = (p["la"], p["lo"], p["t"])
             if key in seen:
                 continue
+            if p["t"] in ("c", "f") and any(u["t"] in ("s", "h") and abs(u["la"] - p["la"]) < 0.0004 and abs(u["lo"] - p["lo"]) < 0.0004 for u in uniq):
+                continue  # liegt unter dem Hotel- oder Stations-Pin
             seen.add(key)
             uniq.append(p)
         mp = ""
         if uniq:
             mp = (f'<div class="map" data-pts="{E(json.dumps(uniq, ensure_ascii=False))}" role="img" aria-label="Karte mit den Orten dieses Tages"></div>'
-                  f'<p class="maphint">Rot: Stationen · H: Hotel · braun: Café · blau: Essen. Gestrichelt heißt Lage ungefähr. Navigieren über die Knöpfe.</p>')
+                  f'<p class="maphint">Rot: Stationen · H: Hotel · braun: Café · blau: Essen. Gestrichelt heißt Lage ungefähr. Wird es eng, blenden sich Namen aus: reinzoomen oder Punkt antippen.</p>')
         rt = ""
         if d.get("route"):
             stops, legs = d["route"][0], d["route"][1]
@@ -170,7 +197,7 @@ a:focus-visible,input:focus-visible,summary:focus-visible,button:focus-visible{{
 .route .row b{{color:var(--acc)}}
 .route li .tx b{{color:var(--ink)}}
 .tx .rec{{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;border:1.5px solid var(--line);color:var(--mute)}}
-.tx .rec.oeffi,.tx .rec.boot{{color:var(--ok);border-color:var(--ok)}}.tx .rec.grab,.tx .rec.bolt,.tx .rec.fahrer{{color:var(--acc);border-color:var(--acc)}}.tx .rec.beides,.tx .rec.van,.tx .rec.fussgrab{{color:var(--food);border-color:var(--food)}}
+.tx .rec.oeffi,.tx .rec.boot{{color:var(--ok);border-color:var(--ok)}}.tx .rec.grab,.tx .rec.bolt,.tx .rec.taxi,.tx .rec.shuttle,.tx .rec.fahrer{{color:var(--acc);border-color:var(--acc)}}.tx .rec.beides,.tx .rec.van,.tx .rec.fussgrab{{color:var(--food);border-color:var(--food)}}
 :root[data-theme=dark] .tx .rec.beides,:root[data-theme=dark] .tx .rec.van,:root[data-theme=dark] .tx .rec.fussgrab{{color:#7fc3dc;border-color:#7fc3dc}}
 .how{{margin:6px 0 0;font-size:14px;color:var(--ink)}}
 .opts{{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}}
@@ -184,6 +211,8 @@ details li{{padding:10px 0;border-top:1px solid var(--line)}}
 .map.notiles{{background:repeating-linear-gradient(45deg,var(--line) 0 10px,transparent 10px 20px)}}
 .maphint{{color:var(--mute);font-size:13px;margin:0 0 4px}}
 .pin{{border-radius:50%;display:grid;place-items:center;font:700 13px/1 "Schibsted Grotesk",system-ui,sans-serif;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}}
+.pin .lb{{position:absolute;left:calc(100% + 5px);top:50%;transform:translateY(-50%);white-space:nowrap;font:700 12px/1.25 "Schibsted Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--panel);padding:2px 6px;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.28);pointer-events:none}}
+.pin .lb.l{{left:auto;right:calc(100% + 5px)}}.pin .lb.off{{visibility:hidden}}.pin-c .lb,.pin-f .lb{{font-weight:400}}
 .pin-s{{background:#c8371e}}.pin-h{{background:#141210}}.pin-c{{background:#7a4a24}}.pin-f{{background:#1d6a86}}.pin.approx{{border-style:dashed}}
 .leaflet-popup-content{{font:14px/1.4 "Schibsted Grotesk",system-ui,sans-serif}}.leaflet-popup-content a{{font-weight:700;color:#c8371e}}
 :root[data-theme=dark] .leaflet-tile-pane{{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}}
@@ -209,16 +238,44 @@ function initMap(el){{
   if(el._m||typeof L==='undefined')return;
   const pts=JSON.parse(el.dataset.pts);
   const m=L.map(el,{{scrollWheelZoom:false,zoomControl:false}});L.control.zoom({{position:'bottomright'}}).addTo(m);
-  const tl=L.tileLayer('https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png',{{maxZoom:19,attribution:'&copy; OpenStreetMap'}}).addTo(m);
-  tl.on('tileerror',()=>el.classList.add('notiles'));
-  const ll=pts.map(p=>{{
-    const ic=L.divIcon({{className:'pin pin-'+p.t+(p.x?' approx':''),html:p.l,iconSize:[28,28],iconAnchor:[14,14],popupAnchor:[0,-14]}});
-    L.marker([p.la,p.lo],{{icon:ic,title:p.n,zIndexOffset:p.t==='s'||p.t==='h'?500:0}}).addTo(m)
+  // Ruhige Grundkarte: Straßen, Parks, Wasser, aber keine Symbole und keine Thai-Beschriftung. Fällt sie aus, Standard-OSM.
+  const tl=L.tileLayer('https://{{s}}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{{z}}/{{x}}/{{y}}{{r}}.png',{{subdomains:'abcd',maxZoom:20,attribution:'&copy; OpenStreetMap &copy; CARTO'}}).addTo(m);
+  let fb=false;
+  tl.on('tileerror',()=>{{if(fb)return;fb=true;m.removeLayer(tl);L.tileLayer('https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png',{{maxZoom:19,attribution:'&copy; OpenStreetMap'}}).on('tileerror',()=>el.classList.add('notiles')).addTo(m)}});
+  el._mk=[];
+  const ll=pts.map((p,i)=>{{
+    const ic=L.divIcon({{className:'pin pin-'+p.t+(p.x?' approx':''),html:p.l+'<span class="lb">'+esc(p.b||p.n)+'</span>',iconSize:[28,28],iconAnchor:[14,14],popupAnchor:[0,-14]}});
+    const mk=L.marker([p.la,p.lo],{{icon:ic,title:p.n,zIndexOffset:p.t==='s'||p.t==='h'?500:0}}).addTo(m)
      .bindPopup('<b>'+esc(p.n)+'</b>'+(p.x?'<br><small>Lage ungefähr</small>':'')+'<br><a href="'+esc(p.g)+'">Google</a> · <a href="'+esc(p.a)+'">Apple</a>');
+    el._mk.push({{mk,pr:(p.t==='h'?0:p.t==='s'?1:2)*1000+i}});
     return [p.la,p.lo];
   }});
-  if(ll.length===1)m.setView(ll[0],15);else m.fitBounds(ll,{{padding:[26,26],maxZoom:16}});
+  el._fit=()=>{{if(ll.length===1)m.setView(ll[0],15);else m.fitBounds(ll,{{padding:[34,34],maxZoom:15}})}};
+  el._fit();
   el._m=m;
+  // Ändert sich die Größe (Drehen, Tabwechsel), neu einpassen, solange niemand selbst gezoomt oder verschoben hat
+  el.addEventListener('pointerdown',()=>{{el._user=true}},{{passive:true}});
+  if('ResizeObserver' in window){{let w=0,h=0;new ResizeObserver(([e])=>{{const r=e.contentRect;if(!r.width||(r.width===w&&r.height===h))return;w=r.width;h=r.height;m.invalidateSize(false);if(!el._user)el._fit();declutter(el)}}).observe(el)}}
+  m.on('zoomend moveend resize',()=>declutter(el));
+  requestAnimationFrame(()=>declutter(el));
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>declutter(el));
+}}
+// Namen neben den Punkten: wichtigste zuerst (Hotel, Stationen, dann Essen). Rechts, sonst links, sonst ausblenden.
+function declutter(el){{
+  if(!el._mk)return;
+  const box=el.getBoundingClientRect();if(!box.width)return;
+  const ov=(a,b)=>!(a.right<=b.left||a.left>=b.right||a.bottom<=b.top||a.top>=b.bottom);
+  const items=el._mk.slice().sort((a,b)=>a.pr-b.pr).map(it=>{{const e=it.mk.getElement();return e?{{e,lb:e.querySelector('.lb')}}:null}}).filter(Boolean);
+  items.forEach(it=>it.lb.classList.remove('off','l'));
+  const circ=items.map(it=>{{const r=it.e.getBoundingClientRect();return {{left:r.left+3,right:r.right-3,top:r.top+3,bottom:r.bottom-3}}}});
+  const used=[...el.querySelectorAll('.leaflet-control-zoom,.leaflet-control-attribution')].map(c=>c.getBoundingClientRect());
+  items.forEach((it,i)=>{{
+    const fits=()=>{{const r=it.lb.getBoundingClientRect();
+      if(r.left<box.left+2||r.right>box.right-2||r.top<box.top+2||r.bottom>box.bottom-2)return false;
+      if(used.some(u=>ov(u,r))||circ.some((c,j)=>j!==i&&ov(c,r)))return false;
+      used.push(r);return true}};
+    if(fits())return;it.lb.classList.add('l');if(fits())return;it.lb.classList.add('off');
+  }});
 }}
 const maps=[...document.querySelectorAll('.map')];
 if(typeof L==='undefined')maps.forEach(e=>{{e.hidden=true;if(e.nextElementSibling)e.nextElementSibling.hidden=true}});
@@ -229,7 +286,7 @@ function show(id){{
   secs.forEach(s=>s.hidden=!all&&s.id!==id);
   tabs.forEach(t=>t.setAttribute('aria-current',String(t.dataset.tab===(all?'alle':id))));
   window.scrollTo(0,0);
-  setTimeout(()=>maps.forEach(e=>e._m&&e._m.invalidateSize()),50);
+  setTimeout(()=>maps.forEach(e=>{{if(e._m){{e._m.invalidateSize();declutter(e)}}}}),50);
 }}
 function today(){{const d=new Date();const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return Object.keys(dates).find(i=>dates[i]===k)}}
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
