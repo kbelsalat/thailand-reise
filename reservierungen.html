@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thailand – Reservierungen</title>
+<meta name="claude:search" content="Reservierungsliste für eine Thailand-Reise: Buchungen nach Abschnitten gruppiert, mit Status gebucht, offen oder optional, Filtern und Abhak-Kästchen. Sieht aus wie eine Checkliste fürs Handy.">
+<meta name="description" content="Was für die Thailand-Reise gebucht ist und was noch reserviert werden muss.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#23201d);--ink:light-dark(#141210,#f1ede7);--mute:light-dark(#5d5750,#b3aca3);--acc:#c8371e;--ok:light-dark(#2e7d32,#7bc47f);--line:light-dark(#d6d1ca,#3a3531)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:16px 16px 56px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+.top{display:flex;gap:14px;margin:0 0 8px;font-size:14px}.top a{color:var(--mute);text-decoration:none;font-weight:700}.top a[aria-current]{color:var(--ink)}
+h1{font-size:clamp(32px,8vw,48px);line-height:1.05;margin:4px 0 6px}
+.sub{color:var(--mute);margin:0 0 12px}
+.stat{display:flex;gap:10px;margin:0 0 6px}.stat div{background:var(--panel);border-radius:12px;padding:10px 14px}.stat b{display:block;font-size:28px;line-height:1.1}.stat .o b{color:var(--acc)}.stat .k b{color:var(--ok)}
+.filter{display:flex;gap:8px;overflow-x:auto;padding:8px 0;position:sticky;top:0;background:var(--bg);z-index:2}
+.filter button{flex:none;font:inherit;font-size:14px;color:var(--ink);border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 14px;min-height:40px;cursor:pointer}
+.filter button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day{background:var(--panel);border-radius:14px;padding:6px 16px 12px;margin:14px 0}
+h2{font-size:20px;margin:12px 0 4px}
+ul{list-style:none;margin:0;padding:0}
+.res li{border-top:1px solid var(--line)}.res li:first-child{border-top:0}
+.res label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;cursor:pointer}
+.res input{width:22px;height:22px;margin-top:2px;accent-color:var(--ok);flex:none}
+.w{flex:1}.w b{display:block}.d{display:block;color:var(--acc);font-size:14px;font-weight:700}.h{display:block;color:var(--mute);font-size:14px}
+.lk{display:inline-flex;align-items:center;min-height:40px;font-weight:700;font-size:14px;color:var(--ink)}
+.s{flex:none;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.s.ok{color:var(--ok);border-color:var(--ok)}.s.open{color:var(--acc);border-color:var(--acc)}
+li.done .w b{text-decoration:line-through;color:var(--mute)}
+footer{color:var(--mute);font-size:13px;margin-top:24px}
+a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+<p class="top"><a href="index.html">Teil 1 · Bangkok</a><a href="reservierungen.html" aria-current="page">Reservierungen</a></p>
+<h1>Reservierungen</h1>
+<p class="sub">Die ganze Reise vom 31.12. bis 18.01. Wird unterwegs ergänzt, sobald Adressen und Entscheidungen feststehen.</p>
+<div class="stat"><div class="k"><b>6</b>gebucht</div><div class="o"><b>14</b>noch offen</div></div>
+<div class="filter"><button type="button" data-f="all" aria-pressed="true">Alle</button><button type="button" data-f="open" aria-pressed="false">Noch offen</button><button type="button" data-f="ok" aria-pressed="false">Gebucht</button></div>
+<section class="day"><h2>Schon gebucht</h2><ul class="res"><li data-s="ok"><label><input type="checkbox" id="r-hb1" checked><span class="w"><b>Hotel Bangkok: Amanta Hotel &amp; Residence Ratchada</b><span class="d">31.12.–03.01.</span><span class=h>77/88 Ratchadaphisek Rd, Din Daeng</span></span><span class="s ok">Gebucht</span></label></li><li data-s="ok"><label><input type="checkbox" id="r-yun" checked><span class="w"><b>Yunomori Onsen &amp; Spa: Massage + Onsen</b><span class="d">Do 31.12., 12:00</span><span class=h>A-Square, Sukhumvit Soi 26</span></span><span class="s ok">Gebucht</span></label></li><li data-s="ok"><label><input type="checkbox" id="r-cc" checked><span class="w"><b>Culture Cafe: Silvester</b><span class="d">Do 31.12.</span><span class=h>249 Thanon Samsen</span></span><span class="s ok">Gebucht</span></label></li><li data-s="ok"><label><input type="checkbox" id="r-bus" checked><span class="w"><b>Bus Bangkok → Hua Hin (HPT)</b><span class="d">So 03.01., 09:00</span><span class=h>Ab Südterminal Sai Tai Mai, an 12:00 HPT-Büro Hua Hin</span></span><span class="s ok">Gebucht</span></label></li><li data-s="ok"><label><input type="checkbox" id="r-hh" checked><span class="w"><b>Hotel Hua Hin: Maven Stylish Hotel</b><span class="d">03.–05.01.</span><span class=h>120/99 Petchkasem Rd</span></span><span class="s ok">Gebucht</span></label></li><li data-s="ok"><label><input type="checkbox" id="r-zug" checked><span class="w"><b>Zug SP43 Hua Hin → Surat Thani</b><span class="d">Di 05.01., 10:36</span><span class=h>Ankunft 16:20 am Bahnhof Surat Thani (Phun Phin)</span></span><span class="s ok">Gebucht</span></label></li></ul></section><section class="day"><h2>Bald reservieren: Bangkok &amp; Hua Hin</h2><ul class="res"><li data-s="open"><label><input type="checkbox" id="r-sala"><span class="w"><b>Sala Rattanakosin Rooftop: Tisch zum Sonnenuntergang</b><span class="d">Fr 01.01., ca. 17:30</span><span class=h>Zum Sonnenuntergang sind die Tische schnell weg</span></span><span class="s open">Offen</span></label></li><li data-s="open"><label><input type="checkbox" id="r-gp"><span class="w"><b>Großer Palast: Tickets</b><span class="d">Sa 02.01.</span><span class=h>Online bis zu einen Monat vorher, Ticketverkauf bis 15:30. Kurz vorher Schließtage prüfen</span><a class="lk" href="https://www.royalgrandpalace.th/en">Offizielle Seite →</a></span><span class="s open">Offen</span></label></li><li data-s="open"><label><input type="checkbox" id="r-drv"><span class="w"><b>Fahrer für Sam Roi Yot (ganzer Tag)</b><span class="d">Mo 04.01.</span><span class=h>Am einfachsten über das Maven. Preis und Wartezeit vorher absprechen</span></span><span class="s open">Offen</span></label></li></ul></section><section class="day"><h2>Bald reservieren: Khao Sok</h2><ul class="res"><li data-s="open"><label><input type="checkbox" id="r-ksu"><span class="w"><b>Unterkunft Khao Sok, Ostseite am Stausee</b><span class="d">05.–07.01.</span><span class=h>Nah an den Floßhäusern, eine Nacht davon evtl. im Floßhaus</span></span><span class="s open">Offen</span></label></li><li data-s="open"><label><input type="checkbox" id="r-taxi"><span class="w"><b>Taxi Bahnhof Surat Thani → Unterkunft</b><span class="d">Di 05.01., ca. 16:45</span><span class=h>Nach dem Zug fahren keine Linienbusse mehr. Adresse der Unterkunft und Zugnummer SP43 angeben</span><a class="lk" href="https://12go.asia/en/travel/surat-thani-train-station/khao-sok?date=2027-01-05&amp;people=2">12Go für den 05.01. →</a></span><span class="s open">Offen</span></label></li><li data-s="opt"><label><input type="checkbox" id="r-raft"><span class="w"><b>Floßhaus-Tour auf dem Cheow-Lan-See</b><span class="d">06.–07.01.</span><span class=h>Optional, falls eine Nacht auf dem See</span></span><span class="s opt">Optional</span></label></li><li data-s="open"><label><input type="checkbox" id="r-ksan"><span class="w"><b>Transfer Khao Sok → Ao Nang</b><span class="d">Do 07.01.</span><span class=h>Rund 3 Stunden Minivan oder Privattaxi</span></span><span class="s open">Offen</span></label></li></ul></section><section class="day"><h2>Später: Krabi, Inseln, Rückreise</h2><ul class="res"><li data-s="open"><label><input type="checkbox" id="r-an"><span class="w"><b>Hotel Ao Nang (4 Nächte)</b><span class="d">07.–11.01.</span><span class=h>Ca. 100 € pro Nacht</span></span><span class="s open">Offen</span></label></li><li data-s="opt"><label><input type="checkbox" id="r-hong"><span class="w"><b>Tagestour Koh Hong oder Phang Nga</b><span class="d">Fr 08.01. oder So 10.01.</span><span class=h>Eins von beiden reicht, beide sind Kalkfelsen und Lagunen</span></span><span class="s opt">Optional</span></label></li><li data-s="open"><label><input type="checkbox" id="r-ferry1"><span class="w"><b>Fähre Ao Nang → Koh Phi Phi</b><span class="d">Mo 11.01.</span></span><span class="s open">Offen</span></label></li><li data-s="open"><label><input type="checkbox" id="r-pp"><span class="w"><b>Hotel Koh Phi Phi, Long Beach (2 Nächte)</b><span class="d">11.–13.01.</span><span class=h>Ruhig, aber zu Fuß ins Dorf</span></span><span class="s open">Offen</span></label></li><li data-s="open"><label><input type="checkbox" id="r-maya"><span class="w"><b>Privates Longtail: Maya Bay &amp; Pileh Lagoon zum Sonnenaufgang</b><span class="d">Di 12.01., früh</span><span class=h>Maya Bay ist von 1. Oktober bis 31. Juli offen, Baden dort verboten</span></span><span class="s open">Offen</span></label></li><li data-s="open"><label><input type="checkbox" id="r-ferry2"><span class="w"><b>Fähre Koh Phi Phi → Koh Lanta</b><span class="d">Mi 13.01.</span></span><span class="s open">Offen</span></label></li><li data-s="open"><label><input type="checkbox" id="r-lan"><span class="w"><b>Hotel Koh Lanta (4 Nächte, Luxus + Yoga)</b><span class="d">13.–17.01.</span><span class=h>150–200 € pro Nacht</span></span><span class="s open">Offen</span></label></li><li data-s="opt"><label><input type="checkbox" id="r-rok"><span class="w"><b>Tagestour Koh Rok &amp; Koh Haa</b><span class="d">13.–17.01.</span><span class=h>Optional, Schnorcheln</span></span><span class="s opt">Optional</span></label></li><li data-s="open"><label><input type="checkbox" id="r-kbv"><span class="w"><b>Transfer Lanta → Flughafen Krabi + Flug Krabi → Bangkok</b><span class="d">So 17.01.</span></span><span class="s open">Offen</span></label></li><li data-s="open"><label><input type="checkbox" id="r-bkk2"><span class="w"><b>Hotel Bangkok (1 Nacht)</b><span class="d">17.–18.01.</span></span><span class="s open">Offen</span></label></li></ul></section>
+<footer>Abhaken speichert nur auf diesem Handy. Was dauerhaft gebucht ist, tragen wir bei der nächsten Aktualisierung fest ein.</footer>
+</main>
+<script>
+{
+const lis=[...document.querySelectorAll('.res li')];
+const btn=[...document.querySelectorAll('.filter button')];
+let f='all';
+function done(li){return li.querySelector('input').checked}
+function apply(){lis.forEach(li=>{li.classList.toggle('done',done(li));li.hidden=(f==='open'&&done(li))||(f==='ok'&&!done(li));});
+  document.querySelectorAll('.day').forEach(s=>s.hidden=[...s.querySelectorAll('li')].every(l=>l.hidden));}
+btn.forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;btn.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));apply();}));
+lis.forEach(li=>{const cb=li.querySelector('input');try{const v=localStorage.getItem(cb.id);if(v!==null)cb.checked=v==='1';}catch(e){}
+  cb.addEventListener('change',()=>{try{localStorage.setItem(cb.id,cb.checked?'1':'0')}catch(e){};apply();});});
+apply();
+}
+</script>
+</body></html>
