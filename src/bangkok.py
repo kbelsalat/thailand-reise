@@ -27,7 +27,7 @@ days=[
   ("14:00","Wat Pho","Tempel des 46 Meter langen Liegenden Buddha und älteste Massageschule Thailands.",[("info","300 Baht, nur bar"),("info","Geöffnet 08:00–18:30"),("info","In der Halle Schuhe ausziehen"),("info","Thai-Massage vor Ort ohne Reservierung, 30 Min ab 260 Baht")],P["wp"]),
   ("15:45","Tha Tien Pier","Fähre über den Fluss zum Wat Arun. Fährt alle paar Minuten und kostet nur ein paar Baht.",[],P["tt"]),
   ("16:00","Wat Arun","Tempel der Morgenröte am anderen Ufer. Am Nachmittag ist das Licht am schönsten.",[("info","200 Baht, nur bar"),("info","08:00–18:00, letzter Einlass ca. 17:30")],P["wa"]),
-  ("17:30","Sala Rattanakosin Rooftop","Rooftop-Bar gegenüber dem Wat Arun, Sonnenuntergang über dem Fluss. Mit der Fähre zurück nach Tha Tien.",[("res","Tisch reservieren, steht auf der Liste")],P["sala"]),
+  ("17:30","Sala Rattanakosin Rooftop","Rooftop-Bar gegenüber dem Wat Arun, Sonnenuntergang über dem Fluss. Mit der Fähre zurück nach Tha Tien.",[("res","Rooftop-Bar separat reservieren (TableCheck), Link in der Liste")],P["sala"]),
   ("19:30","Chinatown Yaowarat","Streetfood-Meile, abends am lebendigsten. Von der MRT Sanam Chai zwei Stationen bis Wat Mangkon.",[],P["yao"]),
  ],route=([H,P["lum"],P["sat"],P["wp"],P["wa"],P["yao"],H],[])),
  dict(id="d02",tab="Sa 02.01.",date="2027-01-02",title="Sa 02.01. · Markt & Palast",intro="Morgens Chatuchak, mittags mit der Blue Line direkt zum Großen Palast, abends Khao San.",stations=[
