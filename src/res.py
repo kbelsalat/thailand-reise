@@ -13,6 +13,8 @@ groups=[
   ("zug","Di 05.01., 10:36","Zug SP43 Hua Hin → Surat Thani","Ankunft 16:20 am Bahnhof Surat Thani (Phun Phin)","ok",None,None),
   ("cal","05.–06.01.","Hotel Khao Sok: Caligo Resort (1 Nacht)","299/7 Moo 5, Khao Phang, Ban Ta Khun · nah am Bootspier","ok",None,None),
   ("lan","14.–17.01.","Hotel Koh Lanta: Oasis Yoga (3 Nächte)","215 Moo 3, Saladan, Koh Lanta","ok",None,None),
+  ("fl1","So 17.01., 17:20","Flug Krabi → Bangkok Suvarnabhumi","Ankunft 18:50","ok",None,None),
+  ("fl2","Mo 18.01., 20:50","Rückflug ab Bangkok Suvarnabhumi","Ca. 3 Stunden vorher am Flughafen sein","ok",None,None),
  ]),
  ("Bald reservieren: Bangkok & Hua Hin",[
   ("sala","Fr 01.01., ca. 17:30","Sala Rattanakosin Rooftop: Tisch zum Sonnenuntergang","Zum Sonnenuntergang sind die Tische schnell weg","open",None,None),
@@ -30,8 +32,8 @@ groups=[
   ("maya","Auf Phi Phi, früh","Privates Longtail: Maya Bay & Pileh Lagoon zum Sonnenaufgang","Maya Bay ist von 1. Oktober bis 31. Juli offen, Baden dort verboten","open",None,None),
   ("ferry2","Do 14.01.","Transfer nach Koh Lanta","Fähre oder Minivan, je nachdem wo ihr vorher seid","open",None,None),
   ("rok","14.–17.01.","Tagestour Koh Rok & Koh Haa","Optional, Schnorcheln","opt",None,None),
-  ("kbv","So 17.01.","Transfer Lanta → Flughafen Krabi + Flug Krabi → Bangkok","","open",None,None),
-  ("bkk2","17.–18.01.","Hotel Bangkok (1 Nacht)","","open",None,None),
+  ("kbv","So 17.01., ca. 13:00","Transfer Koh Lanta → Flughafen Krabi","Ca. 2–2,5 Std. mit zwei kurzen Autofähren, Flug geht um 17:20","open",None,None),
+  ("bkk2","17.–18.01.","Hotel Bangkok (1 Nacht)","Am besten mit gutem Weg nach Suvarnabhumi, z. B. an der Airport Rail Link","open",None,None),
  ]),
 ]
 lab={"ok":"Gebucht","open":"Offen","opt":"Optional"}

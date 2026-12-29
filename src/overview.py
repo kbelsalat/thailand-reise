@@ -36,7 +36,7 @@ def arc(a, b, bend):
 # Orte (lat, lon)
 BKK = (13.765, 100.568); HH = (12.566, 99.958); SST = (9.104, 99.231); CAL = (8.977, 98.829); PIER = (8.973, 98.812)
 SAMK = (8.997, 98.709); AON = (8.032, 98.823); PP = (7.7275, 98.7765); LAN = (7.632, 99.031); KBV = (8.0986, 98.9862)
-SRY = (12.198, 100.011); MAYA = (7.6775, 98.766); RAIL = (8.0115, 98.8375); HONG = (8.077, 98.680); ROK = (7.21, 99.07)
+SRY = (12.198, 100.011); BKKAIR = (13.69, 100.75); MAYA = (7.6775, 98.766); RAIL = (8.0115, 98.8375); HONG = (8.077, 98.680); ROK = (7.21, 99.07)
 
 # Phi Phi fehlt in den Kartendaten, daher grob von Hand
 PHIDON = [(7.786, 98.769), (7.779, 98.786), (7.762, 98.791), (7.747, 98.783), (7.740, 98.772), (7.733, 98.781), (7.724, 98.791), (7.714, 98.784), (7.720, 98.767), (7.734, 98.759), (7.751, 98.761), (7.767, 98.764)]
@@ -54,7 +54,7 @@ STAYS = [
     dict(id="lan", name="Koh Lanta", ll=LAN, n="3", dates="14.–17.01.", hotel="Oasis Yoga, 215 Moo 3, Saladan", st="ok", link=None, part=None,
          hl="Yoga und Entspannen, optional Koh Rok", nights=3, fr="2027-01-14", to="2027-01-17"),
     dict(id="bkk2", name="Bangkok", ll=BKK, n="1", dates="17.–18.01.", hotel="Hotel noch offen", st="open", link=None, part=None,
-         hl="Letzter Abend, Rückflug am 18.01. abends", nights=1, fr="2027-01-17", to="2027-01-18"),
+         hl="Ankunft 18:50 in Suvarnabhumi, am 18.01. Rückflug um 20:50 vom selben Flughafen", nights=1, fr="2027-01-17", to="2027-01-18"),
 ]
 LEGS = [
     dict(id="l1", date="2027-01-03", mode="road", icon="Bus", name="Bangkok → Hua Hin", km=195, dur="ca. 3 Std.", st="ok", note="09:00 ab Südterminal",
@@ -71,9 +71,9 @@ LEGS = [
          pts=[CAL, (8.857, 98.815), (8.62, 98.83), (8.51, 98.82), (8.38, 98.73), (8.20, 98.80), (8.08, 98.86), AON], lab=("Taxi · 165 km", (8.55, 98.88), "start")),
     dict(id="l8", date="2027-01-14", mode="open", icon="Weiter", name="nach Koh Lanta", km=70, dur="Fähre oder Minivan", st="open", note="Weg hängt davon ab, wo ihr vorher seid",
          pts=[AON, (7.88, 98.90), (7.72, 98.99), LAN], lab=None),
-    dict(id="l9", date="2027-01-17", mode="road", icon="Auto", name="Koh Lanta → Flughafen Krabi", km=85, dur="ca. 2 Std.", st="open", note="Mit zwei kurzen Autofähren",
+    dict(id="l9", date="2027-01-17", mode="road", icon="Auto", name="Koh Lanta → Flughafen Krabi", km=85, dur="ca. 2–2,5 Std.", st="open", note="Mit zwei kurzen Autofähren, spätestens ca. 13 Uhr los",
          pts=[LAN, (7.648, 99.045), (7.67, 99.08), (7.73, 99.10), (7.90, 99.07), (8.05, 99.00), KBV], lab=None),
-    dict(id="l10", date="2027-01-17", mode="flight", icon="Flug", name="Krabi → Bangkok", km=650, dur="ca. 1:20 Std.", st="open", note="", arc=(KBV, BKK), lab=("Flug · 650 km", None, "start")),
+    dict(id="l10", date="2027-01-17", mode="flight", icon="Flug", name="Krabi → Bangkok Suvarnabhumi", km=650, dur="17:20–18:50", st="ok", note="gebucht", arc=(KBV, BKKAIR), lab=("Flug · 650 km", None, "start")),
 ]
 MODES = [("flight", "Flug"), ("road", "Straße"), ("train", "Zug"), ("boat", "Boot"), ("open", "Offen")]
 km_mode = {m: sum(l["km"] for l in LEGS if (l["mode"] if l["mode"] != "trip" else "road") == m) for m, _ in MODES}
@@ -154,7 +154,7 @@ main_svg = f'''<svg class="map" viewBox="0 0 {gm["W"]} {gm["H"]}" role="img" ari
 <a href="#detail"><rect class="ibox" x="{ix0:.1f}" y="{iy0:.1f}" width="{ix1 - ix0:.1f}" height="{iy1 - iy0:.1f}" rx="6"/>
 <text class="ib" x="{ix1 + 4:.1f}" y="{iy1 - 4:.1f}">Detailkarte</text></a>
 {"".join(leg_svg(l, PM, l["id"] not in ("l5", "l8", "l9")) for l in LEGS)}
-{place("Surat Thani", SST, PM)}
+{place("Surat Thani", SST, PM)}<g class="town"><circle cx="{PM(*BKKAIR)[0]:.1f}" cy="{PM(*BKKAIR)[1]:.1f}" r="3"/></g>
 {hl("Sam Roi Yot · Ausflug", SRY, PM)}
 {stay_pin(STAYS[0], PM, "l", 2)}{stay_pin(STAYS[1], PM, "r", -2)}{stay_pin(STAYS[2], PM, "l", -6, sub=True)}
 {hl("Koh Phi Phi", PP, PM, "l")}{stay_pin(STAYS[3], PM, "l", -10, r=10)}{stay_pin(STAYS[4], PM, "r", 4, r=10)}
@@ -199,7 +199,7 @@ for k in order:
         note = (" · " + E(l["note"])) if l["note"] else ""
         tl += (f'<li class="tl m-{l["mode"]}" id="t-{k}" data-leg="{k}" data-date="{l["date"]}"><div class="when"><span>{d}</span></div>'
                f'<div class="what"><b>{E(l["icon"])}</b> {E(l["name"])}<span class="km">{de(l["km"])} km · {E(l["dur"])}{note}</span></div></li>')
-tl += '<li class="tl"><div class="when"><span>18.01.</span></div><div class="what"><b>Rückflug</b> ab Bangkok am Abend</div></li>'
+tl += '<li class="tl m-flight"><div class="when"><span>18.01.</span></div><div class="what"><b>Rückflug</b> 20:50 ab Suvarnabhumi<span class="km">Ca. 3 Stunden vorher am Flughafen sein, also gegen 17:45</span></div></li>'
 
 bars = "".join(f'<div class="bar"><span class="bl">{lab}</span><span class="bt"><i class="m-{m}" style="width:{km_mode[m] / max(km_mode.values()) * 100:.0f}%"></i></span><b>{de(km_mode[m])} km</b></div>' for m, lab in MODES)
 
