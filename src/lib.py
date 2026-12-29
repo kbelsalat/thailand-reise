@@ -38,7 +38,7 @@ def btns(gl, al):
 
 CUP = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v4a6 6 0 0 1-6 6h0a6 6 0 0 1-6-6z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5v2.5M12 3.5v2.5"/></svg>'
 BOWL = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M9 8l3-5M14 8l4-5"/></svg>'
-REC = {"oeffi": "Öffis empfohlen", "boot": "Boot / Fähre", "fuss": "Zu Fuß", "grab": "Grab / Taxi", "fahrer": "Mit Fahrer", "beides": "Öffis oder Grab", "van": "Taxi oder Minivan", "fussgrab": "Zu Fuß oder Grab"}
+REC = {"oeffi": "Öffis empfohlen", "boot": "Boot / Fähre", "fuss": "Zu Fuß", "grab": "Grab / Taxi", "bolt": "Bolt / Taxi", "fahrer": "Mit Fahrer", "beides": "Bahn oder Bolt", "van": "Taxi oder Minivan", "fussgrab": "Zu Fuß oder Auto"}
 KIND = {"cafe": ("c", CUP, "Café"), "food": ("f", BOWL, "Essen")}
 
 # Hell ist Standard. Dunkel nur per Schalter, gemerkt pro Gerät.
@@ -109,11 +109,15 @@ def page(cfg):
             for leg in legs:
                 n, m, o, t, f = leg[:5]
                 rec, how = (leg[5], leg[6]) if len(leg) > 6 else (None, "")
+                opts = leg[7] if len(leg) > 7 else []
                 tag = f'<span class="rec {rec}">{REC[rec]}</span>' if rec else ""
+                oh = ""
+                if opts:
+                    oh = '<ul class="opts">' + "".join(f'<li{" class=best" if i == 0 else ""}><b>{E(w)}</b><span>{E(t_)}</span><span>{E(p)}</span></li>' for i, (w, t_, p) in enumerate(opts)) + "</ul>"
                 lg += (f'<li><div class="row"><div class="tx"><b>{E(n)}</b>{tag}</div>{btns(gdir([o, t], GM[f]), adir([o, t], f))}</div>'
-                       f'{("<p class=how>" + E(how) + "</p>") if how else ""}</li>')
+                       f'{oh}{("<p class=how>" + E(how) + "</p>") if how else ""}</li>')
             rt = (f'<div class="route"><div class="row"><div class="tx"><b>Gesamtroute des Tages</b><span>{E(rlab)}</span></div>{btns(gdir(stops), adir(stops, "d"))}</div>'
-                  f'<details><summary>Etappen: Öffis, zu Fuß oder Grab? ({len(legs)})</summary><ul>{lg}</ul></details></div>')
+                  f'<details><summary>Etappen: Zeit und Preis je Option ({len(legs)})</summary><ul>{lg}</ul></details></div>')
         secs.append(f'<section id="{d["id"]}" class="day"><h2>{E(d["title"])}</h2><p class="intro">{E(d["intro"])}</p>{mp}{rt}<ul class="st">{st_html}</ul>{food_html}</section>')
     tabs = [("alle", "Alle")] + [(d["id"], d["tab"]) for d in cfg["days"]] + cfg.get("extra_tabs", [])
     dates = {d["id"]: d["date"] for d in cfg["days"] if d.get("date")}
@@ -166,9 +170,13 @@ a:focus-visible,input:focus-visible,summary:focus-visible,button:focus-visible{{
 .route .row b{{color:var(--acc)}}
 .route li .tx b{{color:var(--ink)}}
 .tx .rec{{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;border:1.5px solid var(--line);color:var(--mute)}}
-.tx .rec.oeffi,.tx .rec.boot{{color:var(--ok);border-color:var(--ok)}}.tx .rec.grab,.tx .rec.fahrer{{color:var(--acc);border-color:var(--acc)}}.tx .rec.beides,.tx .rec.van,.tx .rec.fussgrab{{color:var(--food);border-color:var(--food)}}
+.tx .rec.oeffi,.tx .rec.boot{{color:var(--ok);border-color:var(--ok)}}.tx .rec.grab,.tx .rec.bolt,.tx .rec.fahrer{{color:var(--acc);border-color:var(--acc)}}.tx .rec.beides,.tx .rec.van,.tx .rec.fussgrab{{color:var(--food);border-color:var(--food)}}
 :root[data-theme=dark] .tx .rec.beides,:root[data-theme=dark] .tx .rec.van,:root[data-theme=dark] .tx .rec.fussgrab{{color:#7fc3dc;border-color:#7fc3dc}}
 .how{{margin:6px 0 0;font-size:14px;color:var(--ink)}}
+.opts{{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}}
+.opts li{{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.3fr);gap:8px;padding:6px 10px;border-radius:8px;background:var(--bg);font-size:14px;border:0}}
+.opts li b{{font-size:14px}}.opts li span{{color:var(--mute)}}
+.opts li.best{{outline:1.5px solid var(--ok)}}.opts li.best b::after{{content:" ✓";color:var(--ok)}}
 details{{margin-top:8px;border-top:1px solid var(--line)}}
 summary{{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:15px}}
 details li{{padding:10px 0;border-top:1px solid var(--line)}}

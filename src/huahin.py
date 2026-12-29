@@ -72,11 +72,14 @@ food = {
 DRV = "Mit dem gebuchten Fahrer. Im Nationalpark gibt es keine Öffis."
 LEGS = {
  "h03": [
-  ("HPT-Büro → Maven", "Tuk-Tuk oder Grab", P["hpt"], H, "d", "beides", "Nur ca. 700 m. Mit Gepäck Tuk-Tuk oder Grab (5 Min), ohne Gepäck 10 Min zu Fuß."),
+  ("HPT-Büro → Maven", "zu Fuß oder Tuk-Tuk", P["hpt"], H, "d", "fussgrab", "Nur ca. 700 m. Mit Gepäck lieber Tuk-Tuk oder ein Auto per App.",
+   [("Zu Fuß", "ca. 10 Min", "kostenlos"), ("Tuk-Tuk, Bolt oder Grab", "ca. 5 Min", "ca. 60–100 Baht")]),
   ("Maven → Strand", "zu Fuß", H, P["beach"], "w", "fuss", "Ca. 10 Min zu Fuß Richtung Meer."),
   ("Strand → Bahnhof", "zu Fuß", P["beach"], P["station"], "w", "fuss", "Ca. 10–15 Min zu Fuß die Damnoen Kasem Rd hinauf."),
-  ("Bahnhof → Cicada Market", "Songthaew oder Grab", P["station"], P["cicada"], "d", "oeffi", "Grünes Sammeltaxi (Songthaew) an der Petchkasem Rd heranwinken, Richtung Süden nach Khao Takiab. Am Cicada Market klingeln. Ca. 15 Min, um die 20 Baht bar, fährt etwa alle 15 Min. Vorher kurz beim Fahrer nachfragen: „Cicada?“"),
-  ("Cicada Market → Maven", "Grab", P["cicada"], H, "d", "grab", "Abends fahren die Songthaews selten und unzuverlässig. Grab, ca. 10 Min."),
+  ("Bahnhof → Cicada Market", "Songthaew oder Grab", P["station"], P["cicada"], "d", "oeffi", "Grünes Sammeltaxi (Songthaew) an der Petchkasem Rd heranwinken, Richtung Süden nach Khao Takiab. Am Cicada Market klingeln. Ca. 15 Min, um die 20 Baht bar, fährt etwa alle 15 Min. Vorher kurz beim Fahrer nachfragen: „Cicada?“",
+   [("Songthaew", "ca. 15 Min plus Warten", "ca. 40 Baht zu zweit"), ("Bolt oder Grab", "ca. 10 Min", "ca. 120–180 Baht")]),
+  ("Cicada Market → Maven", "Grab", P["cicada"], H, "d", "grab", "Abends fahren die Songthaews selten und unzuverlässig. In Hua Hin hat Grab meist mehr Fahrer als Bolt, beide Apps vergleichen.",
+   [("Bolt oder Grab", "ca. 10 Min", "ca. 120–180 Baht"), ("Songthaew, falls eins kommt", "ca. 15 Min", "ca. 40 Baht zu zweit")]),
  ],
  "h04": [
   ("Maven → Bang Pu", "Fahrer, ca. 1 Stunde", H, P["bangpu"], "d", "fahrer", DRV),
@@ -87,8 +90,10 @@ LEGS = {
   ("Wat Khao Daeng → Maven", "Fahrer", P["watkd"], H, "d", "fahrer", DRV),
  ],
  "h05": [
-  ("Maven → Bahnhof Hua Hin", "zu Fuß, ca. 5 Minuten", H, P["station"], "w", "fuss", "Ca. 5 Min zu Fuß, mit Gepäck geht auch ein Tuk-Tuk."),
-  ("Bahnhof Surat Thani → Caligo Resort", "Taxi", P["sst"], CALIGO, "d", "grab", "Öffis nicht empfohlen: Der einzige Sammel-Van fährt morgens um 7 Uhr. Bus bis Ban Ta Khun und dann Taxi spart wenig, und abends steht man dort mit Gepäck. Vorgebuchtes Taxi ab Bahnhof, auf 12Go ab ca. 38 € pro Auto, ca. 55 Minuten bis vor die Tür."),
+  ("Maven → Bahnhof Hua Hin", "zu Fuß, ca. 5 Minuten", H, P["station"], "w", "fuss", "Ca. 5 Min zu Fuß, mit Gepäck geht auch ein Tuk-Tuk.",
+   [("Zu Fuß", "ca. 5 Min", "kostenlos"), ("Tuk-Tuk", "ca. 3 Min", "ca. 60–100 Baht")]),
+  ("Bahnhof Surat Thani → Caligo Resort", "Taxi", P["sst"], CALIGO, "d", "grab", "Öffis nicht empfohlen: Der einzige Sammel-Van fährt morgens um 7 Uhr. Bus bis Ban Ta Khun und dann Taxi spart wenig, und abends steht man dort mit Gepäck. Vorgebuchtes Taxi ab Bahnhof, auf 12Go ab ca. 38 € pro Auto, ca. 55 Minuten bis vor die Tür.",
+   [("Vorgebuchtes Taxi", "ca. 55 Min", "ab ca. 38 € pro Auto"), ("Bus + Taxi ab Ban Ta Khun", "ca. 2–2,5 Std. mit Warten", "grob ca. 700–900 Baht zu zweit")]),
  ],
 }
 for d in days:

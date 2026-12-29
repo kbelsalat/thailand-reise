@@ -35,7 +35,8 @@ days = [
   route=([H, PIER, H, AONANG],
    [("Caligo → Cheow Lan Pier", "Hotel-Shuttle oder Taxi", H, PIER, "d", "grab", "Öffis gibt es hier nicht. Ca. 2 km, 5–10 Minuten. Gäste berichten, dass das Caligo sie zum Pier fährt, sonst organisiert es ein Taxi."),
     ("Cheow Lan Pier → Caligo", "Hotel-Shuttle oder Taxi", PIER, H, "d", "grab", "Wie auf dem Hinweg. Abholzeit vorher mit dem Hotel ausmachen, z. B. 11:30."),
-    ("Caligo → Ao Nang", "Taxi oder Minivan", H, AONANG, "d", "van", "Bus mit Umsteigen lohnt sich nicht. Am bequemsten ist ein Privattaxi ab Hotel: auf 12Go ab ca. 73 € pro Auto, ca. 1:45 bis 2 Stunden, Abfahrt frei wählbar. Günstiger ist der Minivan um 12:15 oder 13:00 für ca. 19–22 € pro Person, er bringt euch bis zum Hotel in Ao Nang. Er startet am Pier bzw. an einem Büro in der Nähe und lässt laut Bewertungen manchmal in Krabi umsteigen.")],
+    ("Caligo → Ao Nang", "Taxi oder Minivan", H, AONANG, "d", "van", "Bus mit Umsteigen lohnt sich nicht. Am bequemsten ist ein Privattaxi ab Hotel: auf 12Go ab ca. 73 € pro Auto, ca. 1:45 bis 2 Stunden, Abfahrt frei wählbar. Günstiger ist der Minivan um 12:15 oder 13:00 für ca. 19–22 € pro Person, er bringt euch bis zum Hotel in Ao Nang. Er startet am Pier bzw. an einem Büro in der Nähe und lässt laut Bewertungen manchmal in Krabi umsteigen.",
+     [("Privattaxi", "ca. 1:45–2 Std.", "ab ca. 73 € pro Auto"), ("Minivan 12:15 oder 13:00", "ca. 2,5–3 Std. mit Stopps", "ca. 38–44 € zu zweit")])],
    "Vom Caligo zum Pier und zurück, dann nach Ao Nang. Die Bootstour selbst ist nicht Teil der Route")),
 ]
 

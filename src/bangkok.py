@@ -13,13 +13,13 @@ days=[
   ("","MRT Thailand Cultural Centre","Unsere Station, Blue Line. Ausgang 3 führt zum Train Night Market, Ausgang 4 zu Jodd Fairs.",[],P["mrt"]),
  ],route=None),
  dict(id="d31",tab="Do 31.12.",date="2026-12-31",title="Do 31.12. · Onsen, Mall, Silvester",intro="Entspannt in den Tag, abends Silvester im Culture Cafe.",stations=[
-  ("11:15","Abfahrt Hotel","Per Grab direkt zum Yunomori, ca. 20–30 Minuten. Mit der Bahn: MRT bis Sukhumvit, BTS eine Station bis Phrom Phong, dann zu Fuß, ca. 40 Minuten.",[],H),
+  ("11:15","Abfahrt Hotel","Per Bolt direkt zum Yunomori, ca. 20–30 Minuten und ca. 100–150 Baht. Mit der Bahn: MRT bis Sukhumvit, BTS eine Station bis Phrom Phong, dann zu Fuß, ca. 40 Minuten und ca. 85 Baht zu zweit.",[],H),
   ("12:00","Yunomori Onsen & Spa","Japanisches Onsen mit Thai-Massage im A-Square, Sukhumvit Soi 26. Täglich 10–24 Uhr.",[("ok","Massage reserviert"),("info","Badesachen sind im Badebereich nicht erlaubt"),("info","Onsen vor Spa-Behandlungen, Thai-Massage ist die Ausnahme")],P["yun"]),
   ("15:30","EmQuartier / Emporium","Große Malls direkt an der BTS Phrom Phong, gut für SIM, Hüllen und Handy-Zubehör.",[],P["emq"]),
   ("18:00","Hotel, frisch machen","Zurück mit BTS und MRT.",[],H),
   ("20:00","Abendessen in Banglamphu","Rund um Phra Athit Rd und Samsen Rd gibt es viele Lokale, nah am Club.",[("info","An Silvester früh essen gehen, es wird voll")],P["ban"]),
   ("22:00","Culture Cafe – Silvester","Club in der 249 Thanon Samsen, Phra Nakhon.",[("ok","Ticket geklärt")],P["cc"]),
-  ("ca. 01:00","Heimweg","Von der MRT Sam Yot fährt die Blue Line direkt bis Thailand Cultural Centre, zur Station kurz per Tuk-Tuk. Oder direkt Grab, in der Silvesternacht mit Aufpreis.",[("info","MRT und BTS fahren an Silvester bis 2 Uhr"),("info","Grab ist um Mitternacht teuer und langsam")],P["samyot"]),
+  ("ca. 01:00","Heimweg","Von der MRT Sam Yot fährt die Blue Line direkt bis Thailand Cultural Centre, zur Station kurz per Tuk-Tuk. Oder direkt Bolt, in der Silvesternacht mit Aufpreis.",[("info","MRT und BTS fahren an Silvester bis 2 Uhr"),("info","Bolt und Grab sind um Mitternacht teuer und langsam")],P["samyot"]),
  ],route=([H,P["yun"],P["emq"],H,P["cc"],H],[
    ("Hotel → Yunomori","MRT + BTS",H,P["yun"],"r"),("Yunomori → EmQuartier","zu Fuß",P["yun"],P["emq"],"w"),
    ("EmQuartier → Hotel","BTS + MRT",P["emq"],H,"r"),("Hotel → Culture Cafe","MRT, Rest zu Fuß",H,P["cc"],"r"),
@@ -41,21 +41,21 @@ days=[
   ("06:30","Joggen zum Benjakitti Park","Optional. Vom Hotel zu Fuß 5,1 km, im Park eine 2-km-Runde um den See mit Kilometermarken und Trinkbrunnen.",[("info","Park 4:30–22:00 geöffnet"),("info","Vorher Feinstaub (PM2.5) checken")],B),
   ("09:00","Chatuchak Weekend Market","Riesiger Wochenendmarkt mit über 15.000 Ständen. Die MRT Kamphaeng Phet führt direkt hinein.",[("info","Samstag und Sonntag 9–18 Uhr"),("info","Früh hin, ab Mittag heiß und voll"),("info","Bar zahlen, handeln ist normal")],P["jj"]),
   ("12:30","Großer Palast & Wat Phra Kaew","Königspalast mit dem Smaragd-Buddha. Von Kamphaeng Phet fährt die Blue Line direkt bis Sanam Chai.",[("res","Tickets online kaufen, steht auf der Liste"),("info","500 Baht, Ticketverkauf 08:30–15:30, schließt ca. 16:30"),("info","2–3 Stunden einplanen"),("info","Strenge Kleiderordnung: Schultern und Knie bedeckt"),("info","Kurz vorher prüfen, ob wegen Zeremonien geschlossen ist")],P["gp"]),
-  ("16:30","Khao San Road","Backpacker-Straße mit Bars und Streetfood. Etwa 20 Minuten zu Fuß vom Palast. Zurück am besten per Grab.",[],P["ks"]),
+  ("16:30","Khao San Road","Backpacker-Straße mit Bars und Streetfood. Etwa 20 Minuten zu Fuß vom Palast. Zurück am besten per Bolt.",[],P["ks"]),
  ],route=([H,B,H,P["jj"],P["gp"],P["ks"],H],[
    ("Hotel → Benjakitti","Laufen",H,B,"w"),("Benjakitti → Hotel","Laufen",B,H,"w"),
    ("Hotel → Chatuchak","MRT",H,P["jj"],"r"),("Chatuchak → Großer Palast","MRT Blue Line direkt bis Sanam Chai",P["jj"],P["gp"],"r"),
-   ("Großer Palast → Khao San","zu Fuß oder Tuk-Tuk",P["gp"],P["ks"],"w"),("Khao San → Hotel","MRT oder Grab",P["ks"],H,"r")])),
+   ("Großer Palast → Khao San","zu Fuß oder Tuk-Tuk",P["gp"],P["ks"],"w"),("Khao San → Hotel","Bolt",P["ks"],H,"d")])),
  dict(id="abends",tab="Abends",title="Abends am Hotel",intro="Für die Abende ohne Programm: zwei Nachtmärkte direkt an unserer MRT-Station.",stations=[
   ("","Jodd Fairs Ratchada","Großer Nachtmarkt mit rund 800 Ständen, vor allem Essen.",[("info","Täglich ca. 17–1 Uhr"),("info","3 Minuten vom MRT-Ausgang 4")],P["jodd"]),
   ("","Train Night Market Ratchada","Nachtmarkt hinter der Esplanade, seit März 2026 wieder geöffnet.",[("info","5 Minuten vom MRT-Ausgang 3")],P["train"]),
  ],route=None),
  dict(id="d03",tab="So 03.01.",date="2027-01-03",title="So 03.01. · Weiter nach Hua Hin",intro="Mit dem Bus nach Hua Hin. Dort geht es mit Teil 2 weiter.",stations=[
-  ("07:45","Grab zum Südterminal","Busbahnhof Sai Tai Mai im Westen der Stadt. 40–60 Minuten einplanen.",[],P["st"]),
+  ("07:45","Bolt zum Südterminal","Busbahnhof Sai Tai Mai im Westen der Stadt. 40–60 Minuten einplanen.",[],P["st"]),
   ("09:00","Bus nach Hua Hin","HPT, Klasse Bus mit Gepäckfach. Ankunft 12:00 am HPT-Büro, das liegt am Nachtmarkt.",[("ok","Gebucht"),("info","Etwa 30 Minuten vorher einchecken")],P["st"]),
   ("12:30","Maven Stylish Hotel Hua Hin","120/99 Petchkasem Rd. Gepäck abgeben, eingecheckt wird meist erst am Nachmittag.",[("ok","Gebucht 03.–05.01.")],P["mav"]),
  ],route=([H,P["st"],P["hpt"],P["mav"]],[
-   ("Hotel → Südterminal","Grab",H,P["st"],"d"),("HPT-Büro Hua Hin → Maven","Grab",P["hpt"],P["mav"],"d")],"Vom Amanta über den Bus bis zum Maven in Hua Hin")),
+   ("Hotel → Südterminal","Bolt",H,P["st"],"d"),("HPT-Büro Hua Hin → Maven","zu Fuß oder Tuk-Tuk",P["hpt"],P["mav"],"d")],"Vom Amanta über den Bus bis zum Maven in Hua Hin")),
 ]
 
 SLL = "13.7563,100.5018"
@@ -92,36 +92,53 @@ food = {
   ("food", "Huai Khwang Nachtmarkt", "Echter Nachbarschaftsmarkt eine MRT-Station weiter. Thai-chinesische Garküchen, Obst, Massagen, bis spät in die Nacht. Lokaler als Jodd Fairs. In der Pracha Rat Bamphen Rd daneben liegt Bangkoks neues Chinatown mit Dumpling-Läden.", [("info", "MRT Huai Khwang")], "Huai Khwang Night Market Bangkok", (13.77765, 100.56849)),
  ],
 }
-# Etappen: (name, kurz, von, nach, modus, empfehlung, so geht's)
+# Etappen: (name, kurz, von, nach, modus, empfehlung, so geht's, optionen[(wie, dauer, preis)])  Preise geschätzt, Bahn für zwei Personen
+Z2 = " zu zweit"
 LEGS = {
  "d31": [
-  ("Hotel → Yunomori", "Grab", H, P["yun"], "d", "grab", "Grab direkt bis vor die Tür, ca. 20–30 Min, ca. 120–180 Baht. Mittags an Silvester (Feiertag) ist eher wenig Verkehr, und das Yunomori liegt tief in der Soi 26, wo die Bahn nicht hinkommt. Alternative: MRT 3 Stationen bis Sukhumvit, BTS 1 Station bis Phrom Phong, dann 10–15 Min zu Fuß."),
-  ("Yunomori → EmQuartier", "zu Fuß oder Grab", P["yun"], P["emq"], "w", "fussgrab", "Gut 1 km die Soi 26 hoch zur Sukhumvit Rd, ca. 15 Min, AROON liegt auf dem Weg. Nach dem Onsen und bei Hitze lieber kurz Grab, ca. 5 Min."),
-  ("EmQuartier → Hotel", "BTS + MRT", P["emq"], H, "r", "oeffi", "Am späten Nachmittag ist Rushhour, dazu Silvesterverkehr: Bahn ist hier klar schneller als Grab. BTS Phrom Phong (Zugang direkt aus der Mall) 1 Station bis Asok, umsteigen in die MRT Sukhumvit, 3 Stationen nach Norden bis Thailand Cultural Centre. Ca. 30 Min."),
-  ("Hotel → Culture Cafe", "MRT, Rest Tuk-Tuk", H, P["cc"], "r", "oeffi", "MRT Blue Line ohne Umsteigen 11 Stationen nach Süden bis Sam Yot, ca. 30 Min. Von dort 10 Min Tuk-Tuk oder Grab zur Samsen Rd. Grab ab dem Hotel ist an Silvester langsam und teuer."),
-  ("Culture Cafe → Hotel", "MRT oder Grab", P["cc"], H, "r", "beides", "Bis ca. 2 Uhr: Tuk-Tuk zur MRT Sam Yot, dann 11 Stationen bis Thailand Cultural Centre. Später oder zu müde: Grab direkt, ca. 30 Min, in der Silvesternacht mit Aufpreis und etwas Wartezeit."),
+  ("Hotel → Yunomori", "Bolt", H, P["yun"], "d", "bolt", "Mittags an Silvester (Feiertag) ist wenig Verkehr, und das Yunomori liegt tief in der Soi 26, wo keine Bahn hinkommt. Mit der Bahn: MRT 3 Stationen nach Süden bis Sukhumvit, über den Übergang zur BTS Asok, 1 Station bis Phrom Phong, dann 10–15 Min zu Fuß.",
+   [("Bolt", "20–30 Min", "ca. 100–150 Baht"), ("MRT + BTS", "ca. 40 Min mit Fußweg", "ca. 85 Baht" + Z2)]),
+  ("Yunomori → EmQuartier", "zu Fuß oder Bolt", P["yun"], P["emq"], "w", "fussgrab", "Gut 1 km die Soi 26 hoch zur Sukhumvit Rd, AROON liegt auf dem Weg. Nach dem Onsen und bei Hitze lieber kurz Bolt.",
+   [("Zu Fuß", "ca. 15 Min", "kostenlos"), ("Bolt", "ca. 5 Min", "ca. 50–70 Baht")]),
+  ("EmQuartier → Hotel", "BTS + MRT", P["emq"], H, "r", "oeffi", "Am späten Nachmittag ist Rushhour, dazu Silvesterverkehr. BTS Phrom Phong (Zugang direkt aus der Mall) 1 Station bis Asok, umsteigen in die MRT Sukhumvit, 3 Stationen nach Norden bis Thailand Cultural Centre.",
+   [("BTS + MRT", "ca. 30 Min", "ca. 80 Baht" + Z2), ("Bolt", "40–60 Min im Stau", "ca. 150–250 Baht")]),
+  ("Hotel → Culture Cafe", "MRT + Tuk-Tuk", H, P["cc"], "r", "oeffi", "MRT Blue Line ohne Umsteigen 11 Stationen nach Süden bis Sam Yot, von dort 10 Min Tuk-Tuk zur Samsen Rd. Mit dem Auto quer durch die Stadt ist es an Silvester langsam und teuer.",
+   [("MRT + Tuk-Tuk", "ca. 45 Min", "ca. 180–230 Baht" + Z2), ("Bolt", "45–75 Min an Silvester", "ca. 250–400 Baht")]),
+  ("Culture Cafe → Hotel", "Tuk-Tuk + MRT oder Bolt", P["cc"], H, "r", "beides", "Die MRT fährt an Silvester bis ca. 2 Uhr: Tuk-Tuk zur MRT Sam Yot, dann 11 Stationen bis Thailand Cultural Centre. Später oder zu müde: Bolt direkt, in der Silvesternacht mit Aufpreis und Wartezeit.",
+   [("Tuk-Tuk + MRT", "ca. 50 Min", "ca. 180–230 Baht" + Z2), ("Bolt", "ca. 30 Min plus Wartezeit", "ca. 250–450 Baht mit Aufpreis")]),
  ],
  "d01": [
-  ("Hotel → Lumpini Park", "MRT", H, P["lum"], "r", "oeffi", "MRT Blue Line ohne Umsteigen 6 Stationen nach Süden bis Lumphini, ca. 15 Min. Polo Fried Chicken liegt 5 Min vom Park in der Soi Polo."),
-  ("Lumpini → Sathorn Pier", "Grab oder MRT + BTS", P["lum"], P["sat"], "d", "beides", "Am Neujahrstag ist wenig Verkehr: Grab ca. 15 Min, ca. 100 Baht, ohne Umsteigen. Mit der Bahn: MRT 1 Station bis Si Lom, BTS Sala Daeng 4 Stationen bis Saphan Taksin, Ausgang 2 zum Pier, ca. 25 Min."),
-  ("Sathorn Pier → Tha Tien", "Boot", P["sat"], P["tt"], "r", "boot", "Chao Phraya Express mit oranger Flagge flussaufwärts bis Tha Tien (N8), ca. 20–25 Min, 18 Baht bar. Am Feiertag fährt sie evtl. seltener. Dann das Tourist-Boot mit blauer Flagge nehmen: teurer, hält aber auch direkt am Wat Arun."),
+  ("Hotel → Lumpini Park", "MRT", H, P["lum"], "r", "oeffi", "MRT Blue Line ohne Umsteigen 6 Stationen nach Süden bis Lumphini. Polo Fried Chicken liegt 5 Min vom Park in der Soi Polo.",
+   [("MRT", "ca. 20 Min mit Fußweg", "ca. 60 Baht" + Z2), ("Bolt", "15–20 Min", "ca. 100–140 Baht")]),
+  ("Lumpini → Sathorn Pier", "Bolt oder MRT + BTS", P["lum"], P["sat"], "d", "beides", "Am Neujahrstag ist wenig Verkehr, mit Bolt ohne Umsteigen. Mit der Bahn: MRT 1 Station bis Si Lom, BTS Sala Daeng 4 Stationen Richtung Bang Wa bis Saphan Taksin, Ausgang 2 zum Pier.",
+   [("Bolt", "ca. 15 Min", "ca. 80–120 Baht"), ("MRT + BTS", "ca. 25 Min", "ca. 95 Baht" + Z2)]),
+  ("Sathorn Pier → Tha Tien", "Boot", P["sat"], P["tt"], "r", "boot", "Chao Phraya Express mit oranger Flagge flussaufwärts bis Tha Tien (N8), bar am Pier zahlen. Am Feiertag fährt sie evtl. seltener. Dann das Tourist-Boot mit blauer Flagge nehmen: teurer, hält aber auch direkt am Wat Arun.",
+   [("Boot, orange Flagge", "20–25 Min", "36 Baht" + Z2)]),
   ("Tha Tien → Wat Pho", "zu Fuß", P["tt"], P["wp"], "w", "fuss", "Ca. 5 Min zu Fuß vom Pier zum Eingang."),
   ("Wat Pho → Wat Arun", "Fähre ab Tha Tien", P["wp"], P["wa"], "r", "boot", "Zurück zum Tha Tien Pier und mit der Querfähre über den Fluss. Fährt alle paar Minuten, wenige Baht bar, ca. 5 Min."),
   ("Wat Arun → Sala Rattanakosin", "Fähre zurück", P["wa"], P["sala"], "r", "boot", "Querfähre zurück nach Tha Tien, dann 2 Min zu Fuß."),
-  ("Sala Rattanakosin → Chinatown", "MRT Sanam Chai → Wat Mangkon", P["sala"], P["yao"], "r", "oeffi", "5–10 Min zu Fuß zur MRT Sanam Chai, dann 2 Stationen (Sam Yot, Wat Mangkon). Vom Ausgang 3 Min zur Yaowarat Rd. Gesamt ca. 20 Min. Alternativ Tuk-Tuk, ca. 10 Min."),
-  ("Chinatown → Hotel", "MRT oder Grab", P["yao"], H, "r", "beides", "MRT Wat Mangkon, Blue Line ohne Umsteigen 10 Stationen bis Thailand Cultural Centre, ca. 30 Min. Nach 22 Uhr geht auch Grab gut, ca. 25 Min, ca. 180–230 Baht. Direkt an der Yaowarat steht man im Stau, also zum Einsteigen eine Seitenstraße wählen."),
+  ("Sala Rattanakosin → Chinatown", "MRT Sanam Chai → Wat Mangkon", P["sala"], P["yao"], "r", "oeffi", "5–10 Min zu Fuß zur MRT Sanam Chai, dann 2 Stationen (Sam Yot, Wat Mangkon). Vom Ausgang 3 Min zur Yaowarat Rd.",
+   [("MRT", "ca. 20 Min mit Fußweg", "ca. 40 Baht" + Z2), ("Tuk-Tuk", "ca. 10 Min", "ca. 100–150 Baht, vorher aushandeln"), ("Bolt", "10–20 Min", "ca. 70–100 Baht")]),
+  ("Chinatown → Hotel", "MRT oder Bolt", P["yao"], H, "r", "beides", "MRT Wat Mangkon, Blue Line ohne Umsteigen 10 Stationen bis Thailand Cultural Centre. Nach 22 Uhr geht auch Bolt gut. Zum Einsteigen eine Seitenstraße wählen, auf der Yaowarat selbst steht man im Stau.",
+   [("MRT", "ca. 35 Min mit Fußweg", "ca. 75 Baht" + Z2), ("Bolt, nach 22 Uhr", "ca. 25 Min", "ca. 150–200 Baht")]),
  ],
  "d02": [
   ("Hotel → Benjakitti", "Laufen", H, B, "w", "fuss", "Laufen, 5,1 km über Ratchadaphisek Rd und Asok Montri. Details im Tab Joggen."),
   ("Benjakitti → Hotel", "Laufen", B, H, "w", "fuss", "Auf derselben Strecke zurück."),
-  ("Hotel → Chatuchak", "MRT", H, P["jj"], "r", "oeffi", "MRT Blue Line ohne Umsteigen 7 Stationen nach Norden bis Kamphaeng Phet, ca. 20 Min. Ausgang 2 führt in den Markt, Ausgang 3 zum Or Tor Kor."),
-  ("Chatuchak → Großer Palast", "MRT direkt bis Sanam Chai", P["jj"], P["gp"], "r", "oeffi", "Rund um den Chatuchak staut es samstags, deshalb Bahn: ab Kamphaeng Phet ohne Umsteigen bis Sanam Chai, Bahnsteig Richtung Bang Sue nehmen (13 Stationen, ca. 30 Min). Ab Sanam Chai 15 Min zu Fuß am Wat Pho entlang, bei Mittagshitze lieber kurz Tuk-Tuk oder Grab zum Palasteingang."),
-  ("Großer Palast → Khao San", "zu Fuß oder Tuk-Tuk", P["gp"], P["ks"], "w", "fuss", "Ca. 20 Min zu Fuß über den Sanam Luang. Mit Abstecher zum Kokos-Eis und zum Krua Apsorn eher 30 Min. Tuk-Tuk geht auch, Preis vorher ausmachen."),
-  ("Khao San → Hotel", "Grab", P["ks"], H, "d", "grab", "Grab empfohlen: An der Khao San gibt es keine Bahn, abends ist die Strecke frei, ca. 30–40 Min, ca. 200–250 Baht. Taxis direkt an der Khao San wollen oft Festpreise, Grab ist fair. Wer lieber Bahn fährt: 15 Min zur MRT Sam Yot, dann 11 Stationen."),
+  ("Hotel → Chatuchak", "MRT", H, P["jj"], "r", "oeffi", "MRT Blue Line ohne Umsteigen 7 Stationen nach Norden bis Kamphaeng Phet. Ausgang 2 führt in den Markt, Ausgang 3 zum Or Tor Kor. Rund um den Markt staut es samstags.",
+   [("MRT", "ca. 20 Min", "ca. 60 Baht" + Z2), ("Bolt", "20–40 Min, samstags Stau", "ca. 100–150 Baht")]),
+  ("Chatuchak → Großer Palast", "MRT direkt bis Sanam Chai", P["jj"], P["gp"], "r", "oeffi", "Ab Kamphaeng Phet ohne Umsteigen bis Sanam Chai, Bahnsteig Richtung Bang Sue nehmen (13 Stationen). In die andere Richtung kommt man auch an, aber erst nach 19 Stationen. Ab Sanam Chai 15 Min zu Fuß am Wat Pho entlang, bei Mittagshitze lieber kurz Tuk-Tuk.",
+   [("MRT + kurz Tuk-Tuk", "ca. 45 Min", "ca. 90 Baht" + Z2 + " plus ca. 60–100 Baht Tuk-Tuk"), ("Bolt", "35–60 Min", "ca. 180–260 Baht")]),
+  ("Großer Palast → Khao San", "zu Fuß oder Tuk-Tuk", P["gp"], P["ks"], "w", "fuss", "Über den Sanam Luang. Mit Abstecher zum Kokos-Eis und zum Krua Apsorn eher 30 Min. Beim Tuk-Tuk den Preis vorher ausmachen.",
+   [("Zu Fuß", "ca. 20 Min", "kostenlos"), ("Tuk-Tuk", "ca. 10 Min", "ca. 100–150 Baht")]),
+  ("Khao San → Hotel", "Bolt", P["ks"], H, "d", "bolt", "An der Khao San gibt es keine Bahn, abends ist die Strecke frei. Taxis direkt an der Khao San wollen oft Festpreise. Mit der Bahn: zu Fuß oder per Tuk-Tuk zur MRT Sam Yot, dann 11 Stationen.",
+   [("Bolt", "30–40 Min", "ca. 160–230 Baht"), ("Tuk-Tuk + MRT", "45–50 Min", "ca. 80–180 Baht" + Z2)]),
  ],
  "d03": [
-  ("Hotel → Südterminal", "Grab", H, P["st"], "d", "grab", "Öffis nicht empfohlen: Am Terminal hält keine Bahn, mit Gepäck umständlich. Grab am Vorabend in der App vorbestellen, ca. 40–60 Min."),
-  ("HPT-Büro Hua Hin → Maven", "Tuk-Tuk oder Grab", P["hpt"], P["mav"], "d", "beides", "Nur ca. 700 m. Mit Gepäck Tuk-Tuk oder Grab (5 Min), ohne Gepäck 10 Min zu Fuß."),
+  ("Hotel → Südterminal", "Bolt", H, P["st"], "d", "bolt", "Öffis nicht empfohlen: Am Terminal hält keine Bahn, mit Gepäck umständlich. Bolt oder Grab am Vorabend vorbestellen.",
+   [("Bolt", "40–60 Min", "ca. 250–350 Baht")]),
+  ("HPT-Büro Hua Hin → Maven", "zu Fuß oder Tuk-Tuk", P["hpt"], P["mav"], "d", "fussgrab", "Nur ca. 700 m. Mit Gepäck lieber Tuk-Tuk oder ein Auto per App.",
+   [("Zu Fuß", "ca. 10 Min", "kostenlos"), ("Tuk-Tuk, Bolt oder Grab", "ca. 5 Min", "ca. 60–100 Baht")]),
  ],
 }
 for d in days:
@@ -137,7 +154,7 @@ run = f'''<section id="run" class="day"><h2>Joggen</h2><p class="intro">Vom Hote
 <li><span class="t">Echte Nebenstraßen gibt es kaum. Die Strecke läuft an einer großen Achse mit breiten Gehwegen, drei große Kreuzungen (Rama 9, Phetchaburi, Asok). Früh um 6 Uhr ist es ruhig.</span></li>
 <li><span class="t">Vorher Luftqualität checken, z. B. in der App IQAir. Bei Orange oder Rot kürzer laufen oder ins Hotel-Gym.</span></li></ul></section>'''
 todosec = '<section id="todo" class="day"><h2>Reservierungen</h2><p class="intro">Was gebucht ist und was noch reserviert werden muss, für die ganze Reise.</p><p><a class="big" href="reservierungen.html">Zur Reservierungsliste →</a></p></section>'
-TIP = '<p class="tip"><b>Öffis in Bangkok</b>Bahn, wenn es direkt geht oder Rushhour ist (ca. 7–9:30 und 16:30–19:30 Uhr). Grab, wenn keine Bahn in der Nähe ist, spät abends und an Feiertagen. Uber gibt es in Thailand nicht, dafür Grab oder Bolt, vorher installieren und Karte hinterlegen. Normale Taxis: auf Taxameter bestehen („meter, please“). MRT (blaue Linie): Visa oder Mastercard kontaktlos ans Drehkreuz halten, jede Person mit eigener Karte. BTS (Skytrain): Ticket am Automaten, Kleingeld bereithalten.</p>' + '<p class="tip"><b>Hafermilch auf Thai</b>„nom oat“ (นมโอ๊ต) sagen oder zeigen. In alten Kaffeehäusern gibt es nur Kondensmilch, dort Americano oder kafae dam (schwarz) bestellen. Thai-Tee und Thai-Eiskaffee kommen fast immer mit Milch.</p>'
+TIP = '<p class="tip"><b>Öffis in Bangkok</b>Bahn, wenn es direkt geht oder Rushhour ist (ca. 7–9:30 und 16:30–19:30 Uhr). Bolt, wenn keine Bahn in der Nähe ist, spät abends und an Feiertagen. Bolt ist meist günstiger als Grab, findet aber öfter keinen Fahrer: Dann Grab oder ein Taxi mit Taxameter („meter, please“). Uber gibt es in Thailand nicht. Preise auf der Seite sind Schätzungen, die Bahn für zwei Personen. Pro Person kostet die MRT 17–43 Baht, die BTS ab 17 Baht. MRT (blaue Linie): Visa oder Mastercard kontaktlos ans Drehkreuz halten, jede Person mit eigener Karte. BTS (Skytrain): Ticket am Automaten, Kleingeld bereithalten.</p>' + '<p class="tip"><b>Hafermilch auf Thai</b>„nom oat“ (นมโอ๊ต) sagen oder zeigen. In alten Kaffeehäusern gibt es nur Kondensmilch, dort Americano oder kafae dam (schwarz) bestellen. Thai-Tee und Thai-Eiskaffee kommen fast immer mit Milch.</p>'
 out = page(dict(title="Thailand Teil 1 – Bangkok",
     search="Tagesplan einer Bangkok-Reise mit Tabs pro Tag: Stationen mit Kurzinfos und Hinweisen, Karte mit nummerierten Orten, Cafés und Lokalen, Gesamtrouten und Etappen, jeweils mit Knöpfen für Google Maps und Apple Maps. Dazu eine Laufstrecke zum Park. Sieht aus wie ein Reise-Spickzettel fürs Handy.",
     desc="Tagesplan Bangkok 31.12.–03.01. mit Orten, Karten, Cafés, Restaurants, Routen und Hinweisen.",
