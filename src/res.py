@@ -1,4 +1,5 @@
 import html, urllib.parse as u
+from lib import THEME_HEAD, THEME_JS, TOKENS, TOP_CSS, topnav
 E=html.escape
 taxi="https://12go.asia/en/travel/surat-thani-train-station/khao-sok?"+u.urlencode({"date":"2027-01-05","people":"2"})
 # (id, datum, was, hinweis, status, link, linktext)  status: ok / open / opt
@@ -49,16 +50,17 @@ page=f'''<!DOCTYPE html>
 <title>Thailand – Reservierungen</title>
 <meta name="claude:search" content="Reservierungsliste für eine Thailand-Reise: Buchungen nach Abschnitten gruppiert, mit Status gebucht, offen oder optional, Filtern und Abhak-Kästchen. Sieht aus wie eine Checkliste fürs Handy.">
 <meta name="description" content="Was für die Thailand-Reise gebucht ist und was noch reserviert werden muss.">
+{THEME_HEAD}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#23201d);--ink:light-dark(#141210,#f1ede7);--mute:light-dark(#5d5750,#b3aca3);--acc:#c8371e;--ok:light-dark(#2e7d32,#7bc47f);--line:light-dark(#d6d1ca,#3a3531)}}
+{TOKENS}
 *{{box-sizing:border-box;min-width:0}}
 body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}}
 main{{max-width:760px;margin:0 auto;padding:16px 16px 56px}}
 @media (prefers-reduced-motion:reduce){{*,*::before,*::after{{animation:none!important;transition:none!important}}}}
 </style></head><body><main>
 <style>
-.top{{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 8px;font-size:14px}}.top a{{color:var(--mute);text-decoration:none;font-weight:700}}.top a[aria-current]{{color:var(--ink)}}
+{TOP_CSS}
 h1{{font-size:clamp(32px,8vw,48px);line-height:1.05;margin:4px 0 6px}}
 .sub{{color:var(--mute);margin:0 0 12px}}
 .stat{{display:flex;gap:10px;margin:0 0 6px}}.stat div{{background:var(--panel);border-radius:12px;padding:10px 14px}}.stat b{{display:block;font-size:28px;line-height:1.1}}.stat .o b{{color:var(--acc)}}.stat .k b{{color:var(--ok)}}
@@ -79,7 +81,7 @@ li.done .w b{{text-decoration:line-through;color:var(--mute)}}
 footer{{color:var(--mute);font-size:13px;margin-top:24px}}
 a:focus-visible,input:focus-visible,button:focus-visible{{outline:3px solid var(--acc);outline-offset:2px}}
 </style>
-<p class="top"><a href="index.html">Teil 1 · Bangkok</a><a href="hua-hin.html">Teil 2 · Hua Hin</a><a href="reservierungen.html" aria-current="page">Reservierungen</a></p>
+{topnav("res")}
 <h1>Reservierungen</h1>
 <p class="sub">Die ganze Reise vom 31.12. bis 18.01. Wird unterwegs ergänzt, sobald Adressen und Entscheidungen feststehen.</p>
 <div class="stat"><div class="k"><b>{n_ok}</b>gebucht</div><div class="o"><b>{n_open}</b>noch offen</div></div>
@@ -88,6 +90,7 @@ a:focus-visible,input:focus-visible,button:focus-visible{{outline:3px solid var(
 <footer>Abhaken speichert nur auf diesem Handy. Was dauerhaft gebucht ist, tragen wir bei der nächsten Aktualisierung fest ein.</footer>
 </main>
 <script>
+{THEME_JS}
 {{
 const lis=[...document.querySelectorAll('.res li')];
 const btn=[...document.querySelectorAll('.filter button')];

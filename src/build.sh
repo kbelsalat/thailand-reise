@@ -1,0 +1,3 @@
+#!/bin/sh
+# Baut alle Seiten neu. Danach committen und pushen.
+cd "$(dirname "$0")" && python3 bangkok.py && python3 huahin.py && python3 res.py

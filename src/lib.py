@@ -1,0 +1,231 @@
+"""Gemeinsame Bausteine für alle Seiten: Links, Chips, Karten, Essen-Listen, Seitenrahmen, Hell/Dunkel-Schalter."""
+import urllib.parse as u, html, json
+E = html.escape
+GM = {"r": "transit", "w": "walking", "d": "driving"}
+
+
+def g(q):
+    return "https://www.google.com/maps/search/?api=1&query=" + u.quote_plus(q)
+
+
+def a(q, sll):
+    return "https://maps.apple.com/?" + u.urlencode({"q": q, "sll": sll})
+
+
+def gdir(st, mode=None):
+    p = {"api": "1", "origin": st[0], "destination": st[-1]}
+    if len(st) > 2:
+        p["waypoints"] = "|".join(st[1:-1])
+    if mode:
+        p["travelmode"] = mode
+    return "https://www.google.com/maps/dir/?" + u.urlencode(p)
+
+
+def adir(st, flag):
+    return "https://maps.apple.com/?" + u.urlencode([("saddr", st[0])] + [("daddr", x) for x in st[1:]] + [("dirflg", flag)])
+
+
+def chips(notes):
+    if not notes:
+        return ""
+    return '<p class="chips">' + "".join(
+        f'<span class="c {k}">{"✓ " if k == "ok" else ("! " if k == "res" else "")}{E(t)}</span>' for k, t in notes) + "</p>"
+
+
+def btns(gl, al):
+    return f'<nav><a href="{E(gl)}">Google</a><a href="{E(al)}">Apple</a></nav>'
+
+
+CUP = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v4a6 6 0 0 1-6 6h0a6 6 0 0 1-6-6z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5v2.5M12 3.5v2.5"/></svg>'
+BOWL = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M9 8l3-5M14 8l4-5"/></svg>'
+REC = {"oeffi": "Öffis empfohlen", "boot": "Boot / Fähre", "fuss": "Zu Fuß", "grab": "Grab / Taxi", "fahrer": "Mit Fahrer", "beides": "Öffis oder Grab"}
+KIND = {"cafe": ("c", CUP, "Café"), "food": ("f", BOWL, "Essen")}
+
+# Hell ist Standard. Dunkel nur per Schalter, gemerkt pro Gerät.
+THEME_HEAD = "<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;else document.documentElement.dataset.theme='light'}catch(e){document.documentElement.dataset.theme='light'}</script>"
+THEME_BTN = '<button type="button" id="theme" class="theme">Dunkel</button>'
+THEME_JS = """{
+const b=document.getElementById('theme');
+const cur=()=>document.documentElement.dataset.theme==='dark'?'dark':'light';
+const lab=()=>{b.textContent=cur()==='dark'?'Hell':'Dunkel';b.setAttribute('aria-label',cur()==='dark'?'Zu hellem Design wechseln':'Zu dunklem Design wechseln')};
+b.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){};lab()});
+lab();
+}"""
+TOKENS = """:root{color-scheme:light;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#23201d);--ink:light-dark(#141210,#f1ede7);--mute:light-dark(#5d5750,#b3aca3);--acc:#c8371e;--ok:light-dark(#2e7d32,#7bc47f);--line:light-dark(#d6d1ca,#3a3531);--cafe:#7a4a24;--food:#1d6a86}
+:root[data-theme=dark]{color-scheme:dark}"""
+TOP_CSS = """.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:0 0 8px;font-size:14px}.top a{color:var(--mute);text-decoration:none;font-weight:700}.top a[aria-current]{color:var(--ink)}
+.theme{margin-left:auto;font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer}"""
+
+
+def topnav(cur):
+    items = [("bk", "index.html", "Teil 1 · Bangkok"), ("hh", "hua-hin.html", "Teil 2 · Hua Hin"), ("res", "reservierungen.html", "Reservierungen")]
+    return '<p class="top">' + "".join(f'<a href="{h}"{" aria-current=\"page\"" if k == cur else ""}>{t}</a>' for k, h, t in items) + THEME_BTN + "</p>"
+
+
+def page(cfg):
+    """cfg: title, search, desc, nav, part, h1, sub, sll, hotel, days, C, tip, extra (html), extra_tabs, footer"""
+    C, sll, H = cfg["C"], cfg["sll"], cfg["hotel"]
+    secs = []
+    for d in cfg["days"]:
+        pts, num = [], 0
+        st_html = ""
+        for t, n, s, nt, q in d["stations"]:
+            ish = q == H
+            if not ish:
+                num += 1
+            badge = "H" if ish else str(num)
+            if q in C:
+                la, lo = C[q][:2]
+                pts.append(dict(t="h" if ish else "s", l=badge, n=n, la=la, lo=lo, g=g(q), a=a(q, sll), x=len(C[q]) > 2))
+            st_html += (f'<li><div class="row"><span class="nr{" h" if ish else ""}" aria-hidden="true">{badge}</span><div class="tx"><b>{("<time>" + E(t) + "</time> ") if t else ""}{E(n)}</b><span>{E(s)}</span></div>'
+                        f'{btns(g(q), a(q, sll))}</div>{chips(nt)}</li>')
+        food_html = ""
+        if d.get("food"):
+            li = ""
+            for k, n, s, nt, q, co in d["food"]:
+                cls, ico, lab = KIND[k]
+                if co:
+                    pts.append(dict(t=cls, l=ico, n=n, la=co[0], lo=co[1], g=g(q), a=a(q, sll), x=len(co) > 2))
+                li += (f'<li><div class="row"><span class="nr {cls}" title="{lab}">{ico}</span><div class="tx"><b>{E(n)}</b><span>{E(s)}</span></div>'
+                       f'{btns(g(q), a(q, sll))}</div>{chips(nt)}</li>')
+            food_html = f'<h3>Essen &amp; Kaffee</h3><ul class="st food">{li}</ul>'
+        # Doppelte Pins an exakt derselben Stelle zusammenfassen (z. B. Hotel als Start und Ziel)
+        seen, uniq = set(), []
+        for p in pts:
+            key = (p["la"], p["lo"], p["t"])
+            if key in seen:
+                continue
+            seen.add(key)
+            uniq.append(p)
+        mp = ""
+        if uniq:
+            mp = (f'<div class="map" data-pts="{E(json.dumps(uniq, ensure_ascii=False))}" role="img" aria-label="Karte mit den Orten dieses Tages"></div>'
+                  f'<p class="maphint">Rot: Stationen · H: Hotel · braun: Café · blau: Essen. Gestrichelt heißt Lage ungefähr. Navigieren über die Knöpfe.</p>')
+        rt = ""
+        if d.get("route"):
+            stops, legs = d["route"][0], d["route"][1]
+            rlab = d["route"][2] if len(d["route"]) > 2 else "Vom Hotel über alle Stationen und zurück"
+            lg = ""
+            for leg in legs:
+                n, m, o, t, f = leg[:5]
+                rec, how = (leg[5], leg[6]) if len(leg) > 6 else (None, "")
+                tag = f'<span class="rec {rec}">{REC[rec]}</span>' if rec else ""
+                lg += (f'<li><div class="row"><div class="tx"><b>{E(n)}</b>{tag}</div>{btns(gdir([o, t], GM[f]), adir([o, t], f))}</div>'
+                       f'{("<p class=how>" + E(how) + "</p>") if how else ""}</li>')
+            rt = (f'<div class="route"><div class="row"><div class="tx"><b>Gesamtroute des Tages</b><span>{E(rlab)}</span></div>{btns(gdir(stops), adir(stops, "d"))}</div>'
+                  f'<details><summary>Etappen: Öffis, zu Fuß oder Grab? ({len(legs)})</summary><ul>{lg}</ul></details></div>')
+        secs.append(f'<section id="{d["id"]}" class="day"><h2>{E(d["title"])}</h2><p class="intro">{E(d["intro"])}</p>{mp}{rt}<ul class="st">{st_html}</ul>{food_html}</section>')
+    tabs = [("alle", "Alle")] + [(d["id"], d["tab"]) for d in cfg["days"]] + cfg.get("extra_tabs", [])
+    dates = {d["id"]: d["date"] for d in cfg["days"] if d.get("date")}
+    return f'''<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{E(cfg["title"])}</title>
+<meta name="claude:search" content="{E(cfg["search"])}">
+<meta name="description" content="{E(cfg["desc"])}">
+{THEME_HEAD}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+{TOKENS}
+*{{box-sizing:border-box;min-width:0}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}}
+main{{max-width:760px;margin:0 auto;padding:16px 16px 56px}}
+@media (prefers-reduced-motion:reduce){{*,*::before,*::after{{animation:none!important;transition:none!important}}}}
+</style></head><body><main>
+<style>
+{TOP_CSS}
+header p.part{{margin:4px 0 0;font-size:14px;color:var(--acc);font-weight:700}}
+header h1{{font-size:clamp(32px,8vw,48px);line-height:1.05;margin:4px 0 6px}}
+header p.sub{{color:var(--mute);margin:0 0 14px}}
+.tip{{background:var(--panel);border-radius:14px;padding:12px 16px;margin:0 0 4px;font-size:15px}}.tip b{{display:block}}
+.tabs{{display:flex;gap:8px;overflow-x:auto;padding:8px 0;position:sticky;top:0;background:var(--bg);z-index:1000}}
+.tabs a{{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 14px;font-size:14px}}
+.tabs a[aria-current=true]{{background:var(--ink);color:var(--bg);border-color:var(--ink)}}
+.day{{background:var(--panel);border-radius:14px;padding:6px 16px 12px;margin:14px 0}}
+h2{{font-size:21px;margin:12px 0 2px}}
+h3{{font-size:17px;margin:18px 0 0;padding-top:12px;border-top:2px solid var(--ink)}}
+.intro{{color:var(--mute);margin:0 0 6px;font-size:15px}}
+ul{{list-style:none;margin:0;padding:0}}
+.st>li{{padding:12px 0;border-top:1px solid var(--line)}}
+h3+.st>li:first-child{{border-top:0}}
+.row{{display:flex;gap:12px;align-items:center;justify-content:space-between}}
+.tx{{flex:1}}.row b{{display:block}}.row span,.t{{display:block;color:var(--mute);font-size:14px}}
+.row .nr{{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;line-height:1;color:#fff;background:var(--acc);align-self:flex-start;margin-top:2px}}
+.row .nr.h{{background:var(--ink);color:var(--bg)}}.row .nr.c{{background:var(--cafe)}}.row .nr.f{{background:var(--food)}}
+time{{color:var(--acc);font-variant-numeric:tabular-nums}}
+nav{{display:flex;gap:6px;flex:none}}
+nav a{{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;background:var(--ink);color:var(--bg)}}
+nav a+a{{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}}
+a:focus-visible,input:focus-visible,summary:focus-visible,button:focus-visible{{outline:3px solid var(--acc);outline-offset:2px}}
+.chips{{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}}
+.c{{font-size:13px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}}
+.c.ok{{color:var(--ok);border-color:var(--ok)}}.c.res{{color:var(--acc);border-color:var(--acc);font-weight:700}}
+.c.oat{{color:var(--cafe);border-color:var(--cafe);font-weight:700}}
+:root[data-theme=dark] .c.oat{{color:#d9a679;border-color:#d9a679}}
+.route{{border:1.5px solid var(--acc);border-radius:12px;padding:10px 12px;margin:8px 0 6px}}
+.route .row b{{color:var(--acc)}}
+.route li .tx b{{color:var(--ink)}}
+.tx .rec{{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;border:1.5px solid var(--line);color:var(--mute)}}
+.tx .rec.oeffi,.tx .rec.boot{{color:var(--ok);border-color:var(--ok)}}.tx .rec.grab,.tx .rec.fahrer{{color:var(--acc);border-color:var(--acc)}}.tx .rec.beides{{color:var(--food);border-color:var(--food)}}
+:root[data-theme=dark] .tx .rec.beides{{color:#7fc3dc;border-color:#7fc3dc}}
+.how{{margin:6px 0 0;font-size:14px;color:var(--ink)}}
+details{{margin-top:8px;border-top:1px solid var(--line)}}
+summary{{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:15px}}
+details li{{padding:10px 0;border-top:1px solid var(--line)}}
+.map{{height:min(62vw,340px);border-radius:12px;margin:10px 0 4px;background:var(--line);z-index:0}}
+.map.notiles{{background:repeating-linear-gradient(45deg,var(--line) 0 10px,transparent 10px 20px)}}
+.maphint{{color:var(--mute);font-size:13px;margin:0 0 4px}}
+.pin{{border-radius:50%;display:grid;place-items:center;font:700 13px/1 "Schibsted Grotesk",system-ui,sans-serif;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}}
+.pin-s{{background:#c8371e}}.pin-h{{background:#141210}}.pin-c{{background:#7a4a24}}.pin-f{{background:#1d6a86}}.pin.approx{{border-style:dashed}}
+.leaflet-popup-content{{font:14px/1.4 "Schibsted Grotesk",system-ui,sans-serif}}.leaflet-popup-content a{{font-weight:700;color:#c8371e}}
+:root[data-theme=dark] .leaflet-tile-pane{{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}}
+footer{{color:var(--mute);font-size:13px;margin-top:24px}}
+a.big{{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:12px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700}}
+</style>
+{topnav(cfg["nav"])}<header><p class="part">{E(cfg["part"])}</p><h1>{E(cfg["h1"])}</h1><p class="sub">{E(cfg["sub"])}</p></header>
+{cfg.get("tip", "")}
+<div class="tabs" role="navigation">{"".join(f'<a href="#{i}" data-tab="{i}">{E(t)}</a>' for i, t in tabs)}</div>
+{"".join(secs)}
+{cfg.get("extra", "")}
+<footer>{cfg["footer"]}</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{THEME_JS}
+{{
+const dates={json.dumps(dates)};
+const secs=[...document.querySelectorAll('.day')];
+const tabs=[...document.querySelectorAll('.tabs a')];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}})[c]);
+function initMap(el){{
+  if(el._m||typeof L==='undefined')return;
+  const pts=JSON.parse(el.dataset.pts);
+  const m=L.map(el,{{scrollWheelZoom:false,zoomControl:false}});L.control.zoom({{position:'bottomright'}}).addTo(m);
+  const tl=L.tileLayer('https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png',{{maxZoom:19,attribution:'&copy; OpenStreetMap'}}).addTo(m);
+  tl.on('tileerror',()=>el.classList.add('notiles'));
+  const ll=pts.map(p=>{{
+    const ic=L.divIcon({{className:'pin pin-'+p.t+(p.x?' approx':''),html:p.l,iconSize:[28,28],iconAnchor:[14,14],popupAnchor:[0,-14]}});
+    L.marker([p.la,p.lo],{{icon:ic,title:p.n,zIndexOffset:p.t==='s'||p.t==='h'?500:0}}).addTo(m)
+     .bindPopup('<b>'+esc(p.n)+'</b>'+(p.x?'<br><small>Lage ungefähr</small>':'')+'<br><a href="'+esc(p.g)+'">Google</a> · <a href="'+esc(p.a)+'">Apple</a>');
+    return [p.la,p.lo];
+  }});
+  if(ll.length===1)m.setView(ll[0],15);else m.fitBounds(ll,{{padding:[26,26],maxZoom:16}});
+  el._m=m;
+}}
+const maps=[...document.querySelectorAll('.map')];
+if(typeof L==='undefined')maps.forEach(e=>{{e.hidden=true;if(e.nextElementSibling)e.nextElementSibling.hidden=true}});
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{{if(e.isIntersecting)initMap(e.target)}}),{{rootMargin:'200px'}}):null;
+maps.forEach(e=>io?io.observe(e):initMap(e));
+function show(id){{
+  const all=!id||id==='alle'||!document.getElementById(id);
+  secs.forEach(s=>s.hidden=!all&&s.id!==id);
+  tabs.forEach(t=>t.setAttribute('aria-current',String(t.dataset.tab===(all?'alle':id))));
+  window.scrollTo(0,0);
+  setTimeout(()=>maps.forEach(e=>e._m&&e._m.invalidateSize()),50);
+}}
+function today(){{const d=new Date();const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return Object.keys(dates).find(i=>dates[i]===k)}}
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1)||today()||'alle');
+}}
+</script>
+</body></html>'''

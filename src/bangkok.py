@@ -1,0 +1,150 @@
+from lib import *
+H="Amanta Hotel & Residence Ratchada Bangkok"; B="Benjakitti Forest Park Bangkok"
+P=dict(yun="Yunomori Onsen & Spa Sukhumvit 26 Bangkok",emq="EmQuartier Bangkok",cc="Culture Cafe 249 Samsen Road Bangkok",
+  sat="Sathorn Pier Bangkok",tt="Tha Tien Pier Bangkok",gp="Grand Palace Bangkok",wp="Wat Pho Bangkok",wa="Wat Arun Bangkok",
+  sala="Sala Rattanakosin Bangkok",ks="Khao San Road Bangkok",jj="Chatuchak Weekend Market Bangkok",lum="Lumpini Park Bangkok",
+  yao="Yaowarat Road Bangkok",st="Southern Bus Terminal Sai Tai Mai Bangkok",hpt="Hua Hin Night Market",mav="Maven Stylish Hotel Hua Hin",
+  mrt="MRT Thailand Cultural Centre Bangkok",samyot="MRT Sam Yot Bangkok",jodd="Jodd Fairs Ratchada Bangkok",train="Train Night Market Ratchada Bangkok",
+  ban="Phra Athit Road Bangkok")
+# station: (time,name,summary,[(kind,text)],query)   kind: ok/res/info
+days=[
+ dict(id="basis",tab="Basis",title="Basis in Bangkok",intro="31.12. bis 03.01. wohnen wir im Amanta. Alles Wichtige ist mit der MRT Blue Line erreichbar.",stations=[
+  ("","Amanta Hotel & Residence Ratchada","Unser Hotel, 77/88 Ratchadaphisek Rd, Din Daeng. 5 Minuten zu Fuß zur MRT Thailand Cultural Centre.",[("info","Check-in ab 14 Uhr, Check-out bis 12 Uhr")],H),
+  ("","MRT Thailand Cultural Centre","Unsere Station, Blue Line. Ausgang 3 führt zum Train Night Market, Ausgang 4 zu Jodd Fairs.",[],P["mrt"]),
+ ],route=None),
+ dict(id="d31",tab="Do 31.12.",date="2026-12-31",title="Do 31.12. · Onsen, Mall, Silvester",intro="Entspannt in den Tag, abends Silvester im Culture Cafe.",stations=[
+  ("11:15","Abfahrt Hotel","MRT bis Sukhumvit, dort in die BTS umsteigen: Asok → Phrom Phong, eine Station. Etwa 40 Minuten.",[],P["mrt"]),
+  ("12:00","Yunomori Onsen & Spa","Japanisches Onsen mit Thai-Massage im A-Square, Sukhumvit Soi 26. Täglich 10–24 Uhr.",[("ok","Massage reserviert"),("info","Badesachen sind im Badebereich nicht erlaubt"),("info","Onsen vor Spa-Behandlungen, Thai-Massage ist die Ausnahme")],P["yun"]),
+  ("15:30","EmQuartier / Emporium","Große Malls direkt an der BTS Phrom Phong, gut für SIM, Hüllen und Handy-Zubehör.",[],P["emq"]),
+  ("18:00","Hotel, frisch machen","Zurück mit BTS und MRT.",[],H),
+  ("20:00","Abendessen in Banglamphu","Rund um Phra Athit Rd und Samsen Rd gibt es viele Lokale, nah am Club.",[("info","An Silvester früh essen gehen, es wird voll")],P["ban"]),
+  ("22:00","Culture Cafe – Silvester","Club in der 249 Thanon Samsen, Phra Nakhon.",[("ok","Ticket geklärt")],P["cc"]),
+  ("ca. 01:00","Heimweg","Von der MRT Sam Yot fährt die Blue Line direkt bis Thailand Cultural Centre. Zur Station kurz per Grab oder Tuk-Tuk.",[("info","MRT und BTS fahren an Silvester bis 2 Uhr"),("info","Grab ist um Mitternacht teuer und langsam")],P["samyot"]),
+ ],route=([H,P["yun"],P["emq"],H,P["cc"],H],[
+   ("Hotel → Yunomori","MRT + BTS",H,P["yun"],"r"),("Yunomori → EmQuartier","zu Fuß",P["yun"],P["emq"],"w"),
+   ("EmQuartier → Hotel","BTS + MRT",P["emq"],H,"r"),("Hotel → Culture Cafe","MRT, Rest zu Fuß",H,P["cc"],"r"),
+   ("Culture Cafe → Hotel","über MRT Sam Yot",P["cc"],H,"r")])),
+ dict(id="d01",tab="Fr 01.01.",date="2027-01-01",title="Fr 01.01. · Fluss & Tempel",intro="Der Große Palast ist heute zu. Dafür Lumpini, Bootsfahrt, Wat Pho, Wat Arun und Sonnenuntergang. Für Tempel Schultern und Knie bedecken und Bargeld dabeihaben.",stations=[
+  ("11:00","Lumpini Park","Großer Stadtpark mit See und Waranen. Gut zum Ausnüchtern nach Silvester.",[("info","Geöffnet ab 4:30 Uhr"),("info","MRT Lumphini oder Silom")],P["lum"]),
+  ("13:00","Sathorn Pier","Bootsfahrt auf dem Chao Phraya flussaufwärts bis Tha Tien. Der Pier liegt direkt an der BTS Saphan Taksin.",[("info","Ticket am Pier, Bargeld")],P["sat"]),
+  ("14:00","Wat Pho","Tempel des 46 Meter langen Liegenden Buddha und älteste Massageschule Thailands.",[("info","300 Baht, nur bar"),("info","Geöffnet 08:00–18:30"),("info","In der Halle Schuhe ausziehen"),("info","Thai-Massage vor Ort ohne Reservierung, 30 Min ab 260 Baht")],P["wp"]),
+  ("15:45","Tha Tien Pier","Fähre über den Fluss zum Wat Arun. Fährt alle paar Minuten und kostet nur ein paar Baht.",[],P["tt"]),
+  ("16:00","Wat Arun","Tempel der Morgenröte am anderen Ufer. Am Nachmittag ist das Licht am schönsten.",[("info","200 Baht, nur bar"),("info","08:00–18:00, letzter Einlass ca. 17:30")],P["wa"]),
+  ("17:30","Sala Rattanakosin Rooftop","Rooftop-Bar gegenüber dem Wat Arun, Sonnenuntergang über dem Fluss. Mit der Fähre zurück nach Tha Tien.",[("res","Tisch reservieren, steht auf der Liste")],P["sala"]),
+  ("19:30","Chinatown Yaowarat","Streetfood-Meile, abends am lebendigsten. Von der MRT Sanam Chai eine Station bis Wat Mangkon.",[],P["yao"]),
+ ],route=([H,P["lum"],P["sat"],P["wp"],P["wa"],P["yao"],H],[
+   ("Hotel → Lumpini Park","MRT",H,P["lum"],"r"),("Lumpini → Sathorn Pier","MRT + BTS Saphan Taksin",P["lum"],P["sat"],"r"),
+   ("Sathorn Pier → Tha Tien","Boot",P["sat"],P["tt"],"r"),("Tha Tien → Wat Pho","zu Fuß",P["tt"],P["wp"],"w"),
+   ("Wat Pho → Wat Arun","Fähre ab Tha Tien",P["wp"],P["wa"],"r"),("Wat Arun → Sala Rattanakosin","Fähre zurück",P["wa"],P["sala"],"r"),
+   ("Sala Rattanakosin → Chinatown","MRT Sanam Chai → Wat Mangkon",P["sala"],P["yao"],"r"),("Chinatown → Hotel","MRT",P["yao"],H,"r")])),
+ dict(id="d02",tab="Sa 02.01.",date="2027-01-02",title="Sa 02.01. · Markt & Palast",intro="Morgens Chatuchak, mittags mit der Blue Line direkt zum Großen Palast, abends Khao San.",stations=[
+  ("06:30","Joggen zum Benjakitti Park","Optional. Vom Hotel zu Fuß 5,1 km, im Park eine 2-km-Runde um den See mit Kilometermarken und Trinkbrunnen.",[("info","Park 4:30–22:00 geöffnet"),("info","Vorher Feinstaub (PM2.5) checken")],B),
+  ("09:00","Chatuchak Weekend Market","Riesiger Wochenendmarkt mit über 15.000 Ständen. Die MRT Kamphaeng Phet führt direkt hinein.",[("info","Samstag und Sonntag 9–18 Uhr"),("info","Früh hin, ab Mittag heiß und voll"),("info","Bar zahlen, handeln ist normal")],P["jj"]),
+  ("12:30","Großer Palast & Wat Phra Kaew","Königspalast mit dem Smaragd-Buddha. Von Kamphaeng Phet fährt die Blue Line direkt bis Sanam Chai.",[("res","Tickets online kaufen, steht auf der Liste"),("info","500 Baht, Ticketverkauf 08:30–15:30, schließt ca. 16:30"),("info","2–3 Stunden einplanen"),("info","Strenge Kleiderordnung: Schultern und Knie bedeckt"),("info","Kurz vorher prüfen, ob wegen Zeremonien geschlossen ist")],P["gp"]),
+  ("16:30","Khao San Road","Backpacker-Straße mit Bars und Streetfood. Etwa 15 Minuten zu Fuß vom Palast. Zurück per MRT ab Sam Yot oder Grab.",[],P["ks"]),
+ ],route=([H,B,H,P["jj"],P["gp"],P["ks"],H],[
+   ("Hotel → Benjakitti","Laufen",H,B,"w"),("Benjakitti → Hotel","Laufen",B,H,"w"),
+   ("Hotel → Chatuchak","MRT",H,P["jj"],"r"),("Chatuchak → Großer Palast","MRT Blue Line direkt bis Sanam Chai",P["jj"],P["gp"],"r"),
+   ("Großer Palast → Khao San","zu Fuß oder Tuk-Tuk",P["gp"],P["ks"],"w"),("Khao San → Hotel","MRT oder Grab",P["ks"],H,"r")])),
+ dict(id="abends",tab="Abends",title="Abends am Hotel",intro="Für die Abende ohne Programm: zwei Nachtmärkte direkt an unserer MRT-Station.",stations=[
+  ("","Jodd Fairs Ratchada","Großer Nachtmarkt mit rund 800 Ständen, vor allem Essen.",[("info","Täglich ca. 17–1 Uhr"),("info","3 Minuten vom MRT-Ausgang 4")],P["jodd"]),
+  ("","Train Night Market Ratchada","Nachtmarkt hinter der Esplanade, seit März 2026 wieder geöffnet.",[("info","5 Minuten vom MRT-Ausgang 3")],P["train"]),
+ ],route=None),
+ dict(id="d03",tab="So 03.01.",date="2027-01-03",title="So 03.01. · Weiter nach Hua Hin",intro="Mit dem Bus nach Hua Hin. Dort geht es mit Teil 2 weiter.",stations=[
+  ("07:45","Grab zum Südterminal","Busbahnhof Sai Tai Mai im Westen der Stadt. 40–60 Minuten einplanen.",[],P["st"]),
+  ("09:00","Bus nach Hua Hin","HPT, Klasse Bus mit Gepäckfach. Ankunft 12:00 am HPT-Büro, das liegt am Nachtmarkt.",[("ok","Gebucht"),("info","Etwa 30 Minuten vorher einchecken")],P["st"]),
+  ("12:30","Maven Stylish Hotel Hua Hin","120/99 Petchkasem Rd. Gepäck abgeben, eingecheckt wird meist erst am Nachmittag.",[("ok","Gebucht 03.–05.01.")],P["mav"]),
+ ],route=([H,P["st"],P["hpt"],P["mav"]],[
+   ("Hotel → Südterminal","Grab",H,P["st"],"d"),("HPT-Büro Hua Hin → Maven","Grab",P["hpt"],P["mav"],"d")],"Vom Amanta über den Bus bis zum Maven in Hua Hin")),
+]
+
+SLL = "13.7563,100.5018"
+# Koordinaten für die Karte: Ortsquery -> (lat, lon[, "ca."])  drittes Feld = Lage nur ungefähr
+C = {H: (13.76550, 100.56771), P["mrt"]: (13.76600, 100.57000), P["yun"]: (13.72048, 100.56698), P["emq"]: (13.73196, 100.56964),
+     P["cc"]: (13.76470, 100.49970, "ca."), P["sat"]: (13.71837, 100.51257), P["tt"]: (13.74579, 100.49040), P["gp"]: (13.74935, 100.49186),
+     P["wp"]: (13.74635, 100.49274), P["wa"]: (13.74390, 100.48851), P["sala"]: (13.74660, 100.49030, "ca."), P["ks"]: (13.75891, 100.49727),
+     P["jj"]: (13.80027, 100.55112), P["lum"]: (13.73060, 100.54154), P["yao"]: (13.73784, 100.51286), P["st"]: (13.78040, 100.42305),
+     P["hpt"]: (12.57102, 99.95525), P["mav"]: (12.56641, 99.95811), P["samyot"]: (13.74709, 100.50190), P["jodd"]: (13.76817, 100.57092),
+     P["train"]: (13.76718, 100.56858), P["ban"]: (13.76223, 100.49401), B: (13.72908, 100.55476)}
+OAT = ("oat", "Hafermilch laut Bewertungen")
+ASK = ("info", "Hafermilch: vorher fragen")
+# (art, name, kurz, hinweise, google-query, koordinaten)   art: cafe / food
+food = {
+ "d31": [
+  ("cafe", "AROON Café", "Zwei Minuten vom Yunomori an der Ecke Soi 26. Kleines Café mit Bohnen aus aller Welt, auch gutes Frühstück.", [OAT, ("info", "Flat White ab ca. 120 Baht")], "AROON cafe 714/6 Sukhumvit Road Bangkok", (13.73000, 100.56820, "ca.")),
+  ("cafe", "PAGA Microroastery", "Weißes Labor-Café in der Soi 31, der Röster war zweimal rumänischer Brewers-Cup-Champion. Freddo probieren, ganz ohne Milch geht Espresso Tonic.", [("info", "Täglich 8–17 Uhr"), ("info", "Nur bar"), ASK, ("info", "15 Min zu Fuß von der BTS Phrom Phong")], "PAGA Microroastery Sukhumvit 31 Bangkok", (13.73874, 100.56646)),
+  ("food", "Karim Roti-Mataba", "Altes Thai-muslimisches Lokal am Santichaiprakan-Park, ein paar Minuten vom Culture Cafe. Mataba, Massaman-Curry, Roti mit Banane. Oben mit Klimaanlage.", [("info", "Donnerstags bis ca. 21 Uhr"), ("info", "An Silvester evtl. früher zu, vorher in Google prüfen"), ("info", "Halal")], "Karim Roti Mataba 136 Phra Athit Road Bangkok", (13.76365, 100.49574)),
+ ],
+ "d01": [
+  ("food", "Polo Fried Chicken (Gai Tod Jay Kee)", "Direkt am Lumpini Park: knuspriges Hähnchen unter einem Berg frittiertem Knoblauch, dazu Som Tam und Klebreis. Familienbetrieb in dritter Generation, mittags voller Büroleute.", [("info", "Täglich ca. 7–21 Uhr"), ("info", "Nur bar"), ("info", "Feiertag: kurz vorher in Google prüfen")], "Polo Fried Chicken Soi Polo Bangkok", (13.73228, 100.54605)),
+  ("cafe", "Elefin Coffee", "Kleine Rösterei gegenüber vom Wat Pho. Nur Arabica aus Chiang Rai, im Haus geröstet. Mit Klimaanlage, gut für die Pause zwischen den Tempeln.", [ASK], "Elefin Coffee Wat Pho Maharaj Road Bangkok", (13.74418, 100.49268)),
+  ("food", "Supanniga Eating Room x Roots", "Thai-Hausmannskost nach den Rezepten der Großmutter, auf der Flussterrasse mit Blick auf den Wat Arun. Kaffee kommt von der Rösterei Roots. Gute Alternative zum Rooftop.", [("info", "Täglich ca. 11–22 Uhr"), ("info", "Zum Sonnenuntergang reservieren")], "Supanniga Eating Room Tha Tien Bangkok", (13.74426, 100.49178)),
+  ("food", "Nai Ek Roll Noodles", "Gerollte Reisnudeln in pfeffriger Brühe mit knusprigem Schweinebauch. Eine Chinatown-Institution, man teilt sich die Tische.", [("info", "Abends meist Schlange, geht aber schnell")], "Nai Ek Roll Noodles Yaowarat Soi 9 Bangkok", (13.74022, 100.50984)),
+  ("food", "Lek & Rut Seafood", "Seafood an der Ecke Yaowarat / Phadung Dao. Gegenüber liegt T&K, das ist die Touri-Variante. Einheimische gehen eher zu den roten Shirts von L&R.", [("info", "Nur abends")], "Lek and Rut Seafood Yaowarat Bangkok", (13.74012, 100.51050)),
+ ],
+ "d02": [
+  ("food", "Or Tor Kor Market", "Gegenüber vom Chatuchak: Bangkoks feinster Frischmarkt, überdacht und sauber. Mangos, Curry-Pasten, Garküchen. Tipp: Sood Jai Gai Yang Som Tum für Grillhähnchen und Papayasalat.", [("info", "Täglich ab 6 Uhr"), ("info", "MRT Kamphaeng Phet, Ausgang 3")], "Or Tor Kor Market Bangkok", (13.79713, 100.54757)),
+  ("food", "Nattaporn Kokos-Eis", "Seit über 70 Jahren Eis aus frischer Kokosmilch statt Sahne. Kokos, Mango und Erdbeere sind ohne Milch. Liegt auf dem Weg vom Palast zur Khao San.", [("info", "Mo–Sa 9–17 Uhr"), ("info", "Ein paar Sorten mit Milch, nachfragen")], "Nattaporn Ice Cream 94 Phraeng Phuthon Bangkok", (13.75320, 100.49790, "ca.")),
+  ("cafe", "KAYY Coffee", "Kleines Café im Viertel um die Khao San, viel gelobt für Kaffee und Matcha.", [("oat", "Hafer-, Soja- und Mandelmilch laut HappyCow"), ("info", "Täglich 8–17 Uhr")], "KAYY Coffee Talat Yot Phra Nakhon Bangkok", (13.75950, 100.49800, "ca.")),
+  ("food", "Krua Apsorn (Dinso Rd)", "Die Gründerin hat jahrzehntelang für die Königinmutter gekocht. Krabben-Omelett, gelbes Curry mit Garnelen und Lotus. Voll mit Einheimischen, 10 Minuten von der Khao San.", [("info", "Mo–Sa ca. 10:30–20 Uhr"), ("info", "Nur bar"), ("info", "Gegen 17 Uhr hin, dann ist Platz")], "Krua Apsorn 169 Dinso Road Bangkok", (13.75524, 100.50176)),
+ ],
+ "abends": [
+  ("food", "Huai Khwang Nachtmarkt", "Echter Nachbarschaftsmarkt eine MRT-Station weiter. Thai-chinesische Garküchen, Obst, Massagen, bis spät in die Nacht. Lokaler als Jodd Fairs. In der Pracha Rat Bamphen Rd daneben liegt Bangkoks neues Chinatown mit Dumpling-Läden.", [("info", "MRT Huai Khwang")], "Huai Khwang Night Market Bangkok", (13.77765, 100.56849)),
+ ],
+}
+# Etappen: (name, kurz, von, nach, modus, empfehlung, so geht's)
+LEGS = {
+ "d31": [
+  ("Hotel → Yunomori", "MRT + BTS", H, P["yun"], "r", "oeffi", "5 Min zu Fuß zur MRT Thailand Cultural Centre. Blue Line 3 Stationen nach Süden (Phra Ram 9, Phetchaburi, Sukhumvit). In Sukhumvit über den Übergang zur BTS Asok, 1 Station bis Phrom Phong. Dann 10–15 Min zu Fuß in die Soi 26 oder kurz Grab. Gesamt ca. 40 Min."),
+  ("Yunomori → EmQuartier", "zu Fuß", P["yun"], P["emq"], "w", "fuss", "Ca. 15 Min die Soi 26 hoch zur Sukhumvit Rd, AROON liegt auf dem Weg. Bei Hitze kurz Grab oder Motorradtaxi."),
+  ("EmQuartier → Hotel", "BTS + MRT", P["emq"], H, "r", "oeffi", "BTS Phrom Phong hat einen direkten Zugang aus der Mall. 1 Station bis Asok, umsteigen in die MRT Sukhumvit, 3 Stationen nach Norden bis Thailand Cultural Centre. Ca. 30 Min, im Feierabendverkehr schneller als Grab."),
+  ("Hotel → Culture Cafe", "MRT, Rest Tuk-Tuk", H, P["cc"], "r", "oeffi", "MRT Blue Line ohne Umsteigen 11 Stationen nach Süden bis Sam Yot, ca. 30 Min. Von dort 10 Min Tuk-Tuk oder Grab zur Samsen Rd. Grab ab dem Hotel ist an Silvester langsam und teuer."),
+  ("Culture Cafe → Hotel", "Tuk-Tuk + MRT", P["cc"], H, "r", "oeffi", "Tuk-Tuk oder Grab zur MRT Sam Yot, dann 11 Stationen bis Thailand Cultural Centre. Die MRT fährt an Silvester bis ca. 2 Uhr. Danach nur noch Grab oder Taxi, rund um Mitternacht teuer und mit Wartezeit."),
+ ],
+ "d01": [
+  ("Hotel → Lumpini Park", "MRT", H, P["lum"], "r", "oeffi", "MRT Blue Line ohne Umsteigen 6 Stationen nach Süden bis Lumphini, ca. 15 Min. Polo Fried Chicken liegt 5 Min vom Park in der Soi Polo."),
+  ("Lumpini → Sathorn Pier", "MRT + BTS", P["lum"], P["sat"], "r", "oeffi", "MRT 1 Station bis Si Lom, umsteigen in die BTS Sala Daeng (Silom Line), 4 Stationen Richtung Bang Wa bis Saphan Taksin. Ausgang 2 führt direkt zum Sathorn Pier. Ca. 25 Min."),
+  ("Sathorn Pier → Tha Tien", "Boot", P["sat"], P["tt"], "r", "boot", "Chao Phraya Express mit oranger Flagge flussaufwärts bis Tha Tien (N8), ca. 20–25 Min, 18 Baht bar. Am Feiertag fährt sie evtl. seltener. Dann das Tourist-Boot mit blauer Flagge nehmen: teurer, hält aber auch direkt am Wat Arun."),
+  ("Tha Tien → Wat Pho", "zu Fuß", P["tt"], P["wp"], "w", "fuss", "Ca. 5 Min zu Fuß vom Pier zum Eingang."),
+  ("Wat Pho → Wat Arun", "Fähre ab Tha Tien", P["wp"], P["wa"], "r", "boot", "Zurück zum Tha Tien Pier und mit der Querfähre über den Fluss. Fährt alle paar Minuten, wenige Baht bar, ca. 5 Min."),
+  ("Wat Arun → Sala Rattanakosin", "Fähre zurück", P["wa"], P["sala"], "r", "boot", "Querfähre zurück nach Tha Tien, dann 2 Min zu Fuß."),
+  ("Sala Rattanakosin → Chinatown", "MRT Sanam Chai → Wat Mangkon", P["sala"], P["yao"], "r", "oeffi", "5–10 Min zu Fuß zur MRT Sanam Chai, dann 2 Stationen (Sam Yot, Wat Mangkon). Vom Ausgang 3 Min zur Yaowarat Rd. Gesamt ca. 20 Min. Alternativ Tuk-Tuk, ca. 10 Min."),
+  ("Chinatown → Hotel", "MRT", P["yao"], H, "r", "oeffi", "MRT Wat Mangkon, Blue Line ohne Umsteigen 10 Stationen bis Thailand Cultural Centre, ca. 30 Min. Grab aus Chinatown raus dauert abends oft länger."),
+ ],
+ "d02": [
+  ("Hotel → Benjakitti", "Laufen", H, B, "w", "fuss", "Laufen, 5,1 km über Ratchadaphisek Rd und Asok Montri. Details im Tab Joggen."),
+  ("Benjakitti → Hotel", "Laufen", B, H, "w", "fuss", "Auf derselben Strecke zurück."),
+  ("Hotel → Chatuchak", "MRT", H, P["jj"], "r", "oeffi", "MRT Blue Line ohne Umsteigen 7 Stationen nach Norden bis Kamphaeng Phet, ca. 20 Min. Ausgang 2 führt in den Markt, Ausgang 3 zum Or Tor Kor."),
+  ("Chatuchak → Großer Palast", "MRT direkt bis Sanam Chai", P["jj"], P["gp"], "r", "oeffi", "Ab Kamphaeng Phet ohne Umsteigen bis Sanam Chai. Den Bahnsteig Richtung Bang Sue nehmen: 13 Stationen, ca. 30 Min. In die andere Richtung kommt man auch an, aber erst nach 19 Stationen. Ab Sanam Chai ca. 15 Min zu Fuß am Wat Pho entlang zum Palasteingang."),
+  ("Großer Palast → Khao San", "zu Fuß oder Tuk-Tuk", P["gp"], P["ks"], "w", "fuss", "Ca. 20 Min zu Fuß über den Sanam Luang. Mit Abstecher zum Kokos-Eis und zum Krua Apsorn eher 30 Min. Tuk-Tuk geht auch, Preis vorher ausmachen."),
+  ("Khao San → Hotel", "MRT oder Grab", P["ks"], H, "r", "beides", "An der Khao San gibt es keine MRT. Entweder 15 Min zu Fuß oder Tuk-Tuk zur MRT Sam Yot und 11 Stationen bis Thailand Cultural Centre (gesamt ca. 45 Min). Oder Grab direkt, ca. 30–45 Min je nach Verkehr. Spät abends ist Grab bequemer."),
+ ],
+ "d03": [
+  ("Hotel → Südterminal", "Grab", H, P["st"], "d", "grab", "Öffis nicht empfohlen: Am Terminal hält keine Bahn, mit Gepäck umständlich. Grab am Vorabend in der App vorbestellen, ca. 40–60 Min."),
+  ("HPT-Büro Hua Hin → Maven", "Tuk-Tuk oder Grab", P["hpt"], P["mav"], "d", "beides", "Nur ca. 700 m. Mit Gepäck Tuk-Tuk oder Grab (5 Min), ohne Gepäck 10 Min zu Fuß."),
+ ],
+}
+for d in days:
+    if d["id"] in LEGS:
+        r = d["route"]
+        d["route"] = (r[0], LEGS[d["id"]]) + tuple(r[2:])
+for d in days:
+    d["food"] = food.get(d["id"], [])
+jg = gdir([H, B], "walking"); ja = adir([H, B], "w")
+run = f'''<section id="run" class="day"><h2>Joggen</h2><p class="intro">Vom Hotel zu Fuß in den Benjakitti Park, ganz ohne MRT.</p>
+<div class="route"><div class="row"><div class="tx"><b>Hotel → Benjakitti Park, 5,1 km</b><span>Über Ratchadaphisek Rd und Asok Montri (Soi Sukhumvit 21)</span></div>{btns(jg, ja)}</div></div>
+<ul class="st"><li><span class="t">Hin, eine Seerunde (2 km) und zurück sind rund 12 km. Länger geht es über den Verbindungsweg am Nordende bis in den Lumpini Park.</span></li>
+<li><span class="t">Echte Nebenstraßen gibt es kaum. Die Strecke läuft an einer großen Achse mit breiten Gehwegen, drei große Kreuzungen (Rama 9, Phetchaburi, Asok). Früh um 6 Uhr ist es ruhig.</span></li>
+<li><span class="t">Vorher Luftqualität checken, z. B. in der App IQAir. Bei Orange oder Rot kürzer laufen oder ins Hotel-Gym.</span></li></ul></section>'''
+todosec = '<section id="todo" class="day"><h2>Reservierungen</h2><p class="intro">Was gebucht ist und was noch reserviert werden muss, für die ganze Reise.</p><p><a class="big" href="reservierungen.html">Zur Reservierungsliste →</a></p></section>'
+TIP = '<p class="tip"><b>Öffis in Bangkok</b>MRT (blaue Linie): Visa oder Mastercard kontaktlos direkt ans Drehkreuz halten, jede Person mit eigener Karte. BTS (Skytrain): Ticket am Automaten, Kleingeld bereithalten. Kreditkarte soll dort ab 01.01.2027 auch gehen, darauf nicht verlassen. Grab-App vorher installieren.</p>' + '<p class="tip"><b>Hafermilch auf Thai</b>„nom oat“ (นมโอ๊ต) sagen oder zeigen. In alten Kaffeehäusern gibt es nur Kondensmilch, dort Americano oder kafae dam (schwarz) bestellen. Thai-Tee und Thai-Eiskaffee kommen fast immer mit Milch.</p>'
+out = page(dict(title="Thailand Teil 1 – Bangkok",
+    search="Tagesplan einer Bangkok-Reise mit Tabs pro Tag: Stationen mit Kurzinfos und Hinweisen, Karte mit nummerierten Orten, Cafés und Lokalen, Gesamtrouten und Etappen, jeweils mit Knöpfen für Google Maps und Apple Maps. Dazu eine Laufstrecke zum Park. Sieht aus wie ein Reise-Spickzettel fürs Handy.",
+    desc="Tagesplan Bangkok 31.12.–03.01. mit Orten, Karten, Cafés, Restaurants, Routen und Hinweisen.",
+    nav="bk", part="Teil 1 von unserer Thailand-Reise", h1="Bangkok",
+    sub="31.12.2026 bis 03.01.2027 · Jeder Ort und jede Etappe öffnet direkt in Google Maps oder Apple Maps.",
+    sll=SLL, hotel=H, days=days, C=C, tip=TIP, extra=run + todosec,
+    extra_tabs=[("run", "Joggen"), ("todo", "Reservierungen")],
+    footer='<a class="big" href="hua-hin.html">Weiter mit Teil 2: Hua Hin →</a>'))
+open("../index.html", "w").write(out)
+print("index.html", len(out))
