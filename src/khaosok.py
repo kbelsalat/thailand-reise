@@ -52,7 +52,7 @@ for d in days:
 
 TIP = ('<p class="tip"><b>Gut zu wissen am Stausee</b>Bargeld schon in Surat Thani holen: Am Damm gibt es kaum Geldautomaten, und Nationalparkgebühr, Floßhaus und Extras im Caligo zahlt ihr bar. '
        'Für das Boot: Badesachen, Sonnencreme, Mückenschutz, Jacke für den Morgen und ein wasserdichter Beutel. Rund um Neujahr laufen Transfers oft verspätet, also mit Puffer planen.</p>'
-       '<p class="tip"><b>Was sich am Plan geändert hat</b>Khao Sok hat nur noch eine Nacht (05.–06.01. im Caligo). Am 06.01. geht es weiter nach Ao Nang, erste Nacht im Aonang Silver Orchid Resort. Ab 07.01. folgen Railay und Koh Phi Phi, die Aufteilung kommt noch. Ab 14.01. seid ihr im Oasis Yoga auf Koh Lanta.</p>')
+       '<p class="tip"><b>Was sich am Plan geändert hat</b>Khao Sok hat nur noch eine Nacht (05.–06.01. im Caligo). Am 06.01. geht es weiter nach Ao Nang, erste Nacht im Aonang Silver Orchid Resort. Ab 07.01. folgen Railay und Koh Phi Phi, die Aufteilung kommt noch. Ab 14.01. seid ihr im Oasis Yoga Bungalows auf Koh Lanta.</p>')
 todosec = '<section id="todo" class="day"><h2>Reservierungen</h2><p class="intro">Was gebucht ist und was noch reserviert werden muss, für die ganze Reise.</p><p><a class="big" href="reservierungen.html">Zur Reservierungsliste →</a></p></section>'
 
 out = page(dict(title="Thailand Teil 3 – Khao Sok",

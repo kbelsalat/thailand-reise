@@ -62,7 +62,7 @@ for d in days:
 
 TIP = ('<p class="tip"><b>Unterwegs in Ao Nang</b>Grab fährt in Ao Nang und Krabi Town, Bolt auch und ist oft etwas günstiger. Manchmal gibt es wenig Fahrer, dann hilft eine größere Wagenklasse oder ein Tuk-Tuk mit vorher ausgemachtem Preis. '
        'Weiße Sammeltaxis (Songthaews) fahren tagsüber die Strandstraße entlang und nach Krabi Town, nur bar. Restaurants direkt an der Strandpromenade sind teurer: ein paar Straßen landeinwärts isst man besser und günstiger.</p>'
-       '<p class="tip"><b>So geht es weiter</b>Gebucht ist bisher nur die erste Nacht (06.–07.01.). Ab 07.01. folgen Railay, Koh Phi Phi oder weitere Nächte in Ao Nang, ab 14.01. das Oasis Yoga auf Koh Lanta. Teil 4 wächst Schritt für Schritt mit.</p>')
+       '<p class="tip"><b>So geht es weiter</b>Gebucht ist bisher nur die erste Nacht (06.–07.01.). Ab 07.01. folgen Railay, Koh Phi Phi oder weitere Nächte in Ao Nang, ab 14.01. die Oasis Yoga Bungalows auf Koh Lanta. Teil 4 wächst Schritt für Schritt mit.</p>')
 todosec = '<section id="todo" class="day"><h2>Reservierungen</h2><p class="intro">Was gebucht ist und was noch reserviert werden muss, für die ganze Reise.</p><p><a class="big" href="reservierungen.html">Zur Reservierungsliste →</a></p></section>'
 
 out = page(dict(title="Thailand Teil 4 – Krabi",

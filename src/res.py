@@ -1,19 +1,19 @@
 import html, urllib.parse as u
-from lib import THEME_HEAD, THEME_JS, TOKENS, TOP_CSS, topnav
+from lib import THEME_HEAD, THEME_JS, TOKENS, TOP_CSS, topnav, ADDR, addr_box, ADDR_CSS, ADDR_JS
 E=html.escape
 taxi="https://12go.asia/en/travel/surat-thani-train-station/cheow-lan-lake-pier?"+u.urlencode({"date":"2027-01-05","people":"2"})
 # (id, datum, was, hinweis, status, link, linktext)  status: ok / open / opt
 groups=[
  ("Schon gebucht",[
-  ("hb1","31.12.–03.01.","Hotel Bangkok: Amanta Hotel & Residence Ratchada","77/88 Ratchadaphisek Rd, Din Daeng","ok",None,None),
+  ("hb1","31.12.–03.01.","Hotel Bangkok: Amanta Hotel & Residence Ratchada","77/88 Ratchadapisek Soi 5, Din Daeng · Check-in ab 14:00","ok",None,None),
   ("yun","Do 31.12., 12:00","Yunomori Onsen & Spa: Massage + Onsen","A-Square, Sukhumvit Soi 26","ok",None,None),
   ("cc","Do 31.12.","Culture Cafe: Silvester","249 Thanon Samsen","ok",None,None),
   ("bus","So 03.01., 09:00","Bus Bangkok → Hua Hin (HPT)","Ab Südterminal Sai Tai Mai, an 12:00 HPT-Büro Hua Hin","ok",None,None),
-  ("hh","03.–05.01.","Hotel Hua Hin: Maven Stylish Hotel","120/99 Petchkasem Rd","ok",None,None),
+  ("hh","03.–05.01.","Hotel Hua Hin: Maven Stylish Hotel","120/99 Phet Kasem Rd, Hua Hin · Check-in ab 14:00","ok",None,None),
   ("zug","Di 05.01., 10:36","Zug SP43 Hua Hin → Surat Thani","Ankunft 16:20 am Bahnhof Surat Thani (Phun Phin)","ok",None,None),
-  ("cal","05.–06.01.","Hotel Khao Sok: Caligo Resort (1 Nacht)","299/7 Moo 5, Khao Phang, Ban Ta Khun · nah am Bootspier","ok",None,None),
+  ("cal","05.–06.01.","Hotel Khao Sok: Caligo Resort (1 Nacht)","299/7 Moo 5, Soi 7, Khao Phang, Ban Ta Khun · nah am Bootspier","ok",None,None),
   ("sor","06.–07.01.","Hotel Ao Nang: Aonang Silver Orchid Resort (1 Nacht)","672 Moo 2, Ao Nang · Check-in ab 14:00, Check-out bis 12:00","ok",None,None),
-  ("lan","14.–17.01.","Hotel Koh Lanta: Oasis Yoga (3 Nächte)","215 Moo 3, Saladan, Koh Lanta","ok",None,None),
+  ("lan","14.–17.01.","Hotel Koh Lanta: Oasis Yoga Bungalows (3 Nächte)","215 Moo 3, Saladan, Koh Lanta · Check-out bis 11:00","ok",None,None),
   ("fl1","So 17.01., 17:20","Flug Krabi → Bangkok Suvarnabhumi","Ankunft 18:50","ok",None,None),
   ("fl2","Mo 18.01., 20:50","Rückflug ab Bangkok Suvarnabhumi","Ca. 3 Stunden vorher am Flughafen sein","ok",None,None),
  ]),
@@ -37,12 +37,16 @@ groups=[
  ]),
 ]
 lab={"ok":"Gebucht","open":"Offen","opt":"Optional"}
+# Reservierung → Adresse fürs Taxi
+HOTEL_ADDR={"hb1":"Amanta Hotel & Residence Ratchada Bangkok","hh":"Maven Stylish Hotel Hua Hin","cal":"Caligo Resort Ban Ta Khun Surat Thani","sor":"Aonang Silver Orchid Resort Krabi","lan":"Oasis Yoga Bungalows Koh Lanta"}
+assert all(v in ADDR for v in HOTEL_ADDR.values())
 out=[]
 for gt,items in groups:
     li=""
     for i,d,w,h,s,l,lt in items:
         link=f'<a class="lk" href="{E(l)}">{E(lt)} →</a>' if l else ""
-        li+=f'<li data-s="{s}"><label><input type="checkbox" id="r-{i}"{" checked" if s=="ok" else ""}><span class="w"><b>{E(w)}</b><span class="d">{E(d)}</span>{("<span class=h>"+E(h)+"</span>") if h else ""}{link}</span><span class="s {s}">{lab[s]}</span></label></li>'
+        ak=HOTEL_ADDR.get(i)
+        li+=f'<li data-s="{s}"><label><input type="checkbox" id="r-{i}"{" checked" if s=="ok" else ""}><span class="w"><b>{E(w)}</b><span class="d">{E(d)}</span>{("<span class=h>"+E(h)+"</span>") if h else ""}{link}</span><span class="s {s}">{lab[s]}</span></label>{addr_box(ak) if ak else ""}</li>'
     out.append(f'<section class="day"><h2>{E(gt)}</h2><ul class="res">{li}</ul></section>')
 n_ok=sum(1 for _,it in groups for x in it if x[4]=="ok"); n_open=sum(1 for _,it in groups for x in it if x[4]=="open")
 page=f'''<!DOCTYPE html>
@@ -80,6 +84,8 @@ ul{{list-style:none;margin:0;padding:0}}
 li.done .w b{{text-decoration:line-through;color:var(--mute)}}
 footer{{color:var(--mute);font-size:13px;margin-top:24px}}
 a:focus-visible,input:focus-visible,button:focus-visible{{outline:3px solid var(--acc);outline-offset:2px}}
+{ADDR_CSS}
+.res .addr{{margin:0 0 4px 34px}}
 </style>
 {topnav("res")}
 <h1>Reservierungen</h1>
@@ -91,6 +97,7 @@ a:focus-visible,input:focus-visible,button:focus-visible{{outline:3px solid var(
 </main>
 <script>
 {THEME_JS}
+{ADDR_JS}
 {{
 const lis=[...document.querySelectorAll('.res li')];
 const btn=[...document.querySelectorAll('.filter button')];

@@ -82,6 +82,56 @@ def short(n):
     return n if len(n) <= 26 else n[:25].rstrip() + "…"
 
 
+# Adressen der Unterkünfte fürs Taxi: Englisch, Thai, Orientierungspunkt, Telefon. Quellen: Buchungsseiten (Booking, Hotels.com, Trip.com u. a.)
+ADDR = {
+    "Amanta Hotel & Residence Ratchada Bangkok": dict(
+        en="Amanta Hotel & Residence Ratchada, 77/88 Ratchadapisek Soi 5, Ratchadapisek Rd, Din Daeng, Bangkok 10407",
+        name="อมันตา โฮเทล แอนด์ เรสซิเดนซ์ รัชดา", th="77/88 ซอยรัชดาภิเษก 5 ถนนรัชดาภิเษก แขวงดินแดง เขตดินแดง กรุงเทพมหานคร 10407",
+        near="ใกล้ MRT ศูนย์วัฒนธรรมแห่งประเทศไทย", tel="+66 2 660 6300", times="Check-in ab 14:00, Check-out bis 12:00"),
+    "Maven Stylish Hotel Hua Hin": dict(
+        en="Maven Stylish Hotel Hua Hin, 120/99 Phet Kasem Rd, Hua Hin, Prachuap Khiri Khan 77110",
+        name="Maven Stylish Hotel Hua Hin", th="120/99 ถนนเพชรเกษม ตำบลหัวหิน อำเภอหัวหิน จังหวัดประจวบคีรีขันธ์ 77110",
+        near="ใกล้หอนาฬิกาหัวหิน", tel="+66 32 652 999", times="Check-in ab 14:00, Check-out bis 12:00"),
+    "Caligo Resort Ban Ta Khun Surat Thani": dict(
+        en="Caligo Resort, 299/7 Moo 5, Soi 7, Khao Phang, Ban Ta Khun, Surat Thani 84230",
+        name="Caligo Resort", th="299/7 หมู่ 5 ซอย 7 ตำบลเขาพัง อำเภอบ้านตาขุน จังหวัดสุราษฎร์ธานี 84230",
+        near="ใกล้ท่าเรือเขื่อนรัชชประภา", tel="+66 99 626 6736", times="Check-out bis 12:00"),
+    "Aonang Silver Orchid Resort Krabi": dict(
+        en="Aonang Silver Orchid Resort, 672 Moo 2, Ao Nang, Mueang Krabi, Krabi 81000",
+        name="Aonang Silver Orchid Resort", th="672 หมู่ 2 ตำบลอ่าวนาง อำเภอเมืองกระบี่ จังหวัดกระบี่ 81000",
+        near="ห่างหาดอ่าวนางประมาณ 1 กม.", tel="+66 75 695 365", times="Check-in ab 14:00, Check-out bis 12:00"),
+    "Oasis Yoga Bungalows Koh Lanta": dict(
+        en="Oasis Yoga Bungalows, 215 Moo 3, Saladan, Ko Lanta, Krabi 81150",
+        name="Oasis Yoga Bungalows", th="215 หมู่ 3 ตำบลศาลาด่าน อำเภอเกาะลันตา จังหวัดกระบี่ 81150",
+        near="ใกล้หาดคลองดาว", tel="+66 85 115 4067", times="Check-in ab 14:00, Check-out bis 11:00"),
+}
+
+
+def addr_box(q, times=True):
+    a = ADDR[q]
+    copy = f'{a["name"]}\n{a["th"]}'
+    tel = a["tel"].replace(" ", "")
+    return (f'<div class="addr"><p class="al">Adresse fürs Taxi</p><p class="ae">{E(a["en"])}</p>'
+            f'<p class="at" lang="th">{E(a["name"])}<br>{E(a["th"])}<br><span>{E(a["near"])}</span></p>'
+            f'<div class="ab"><a href="tel:{tel}">Anrufen {E(a["tel"])}</a><button type="button" class="cp" data-t="{E(copy)}">Thai-Adresse kopieren</button></div>'
+            f'{(chr(60) + "p class=am>" + E(a["times"]) + chr(60) + "/p>") if times else ""}</div>')
+
+
+ADDR_CSS = """.addr{margin:10px 0 2px 40px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;background:var(--bg)}
+.addr .al{margin:0 0 4px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.addr .ae{margin:0 0 6px;font-size:14px}
+.addr .at{margin:0 0 8px;font-size:17px;line-height:1.5;font-family:"Noto Sans Thai",Thonburi,"Leelawadee UI",Tahoma,system-ui,sans-serif}
+.addr .at span{font-size:14px;color:var(--mute)}
+.addr .ab{display:flex;gap:8px;flex-wrap:wrap}
+.addr .ab a,.addr .ab button{font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.addr .am{margin:8px 0 0;font-size:13px;color:var(--mute)}"""
+
+ADDR_JS = """document.addEventListener('click',e=>{const b=e.target.closest('.cp');if(!b)return;const t=b.dataset.t;
+const ok=()=>{const o=b.dataset.o||b.textContent;b.dataset.o=o;b.textContent='Kopiert ✓';setTimeout(()=>{b.textContent=o},1500)};
+const fb=()=>{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(_){}ta.remove()};
+try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,fb);else fb()}catch(_){fb()}});"""
+
+
 def topnav(cur):
     items = [("ov", "index.html", "Übersicht"), ("bk", "bangkok.html", "Teil 1 · Bangkok"), ("hh", "hua-hin.html", "Teil 2 · Hua Hin"), ("ks", "khao-sok.html", "Teil 3 · Khao Sok"), ("kr", "krabi.html", "Teil 4 · Krabi"), ("res", "reservierungen.html", "Reservierungen")]
     return '<p class="top">' + "".join(f'<a href="{h}"{" aria-current=\"page\"" if k == cur else ""}>{t}</a>' for k, h, t in items) + THEME_BTN + "</p>"
@@ -93,7 +143,7 @@ def page(cfg):
     secs = []
     for d in cfg["days"]:
         pts, num = [], 0
-        st_html = ""
+        st_html, shown = "", set()
         for t, n, s, nt, q in d["stations"]:
             ish = q == H
             if not ish:
@@ -103,7 +153,9 @@ def page(cfg):
                 la, lo = C[q][:2]
                 pts.append(dict(t="h" if ish else "s", l=badge, n=n, b=LABELS.get(q) or short(n), la=la, lo=lo, g=g(q), a=a(q, sll), x=len(C[q]) > 2))
             st_html += (f'<li><div class="row"><span class="nr{" h" if ish else ""}" aria-hidden="true">{badge}</span><div class="tx"><b>{("<time>" + E(t) + "</time> ") if t else ""}{E(n)}</b><span>{E(s)}</span></div>'
-                        f'{btns(g(q), a(q, sll))}</div>{chips(nt)}</li>')
+                        f'{btns(g(q), a(q, sll))}</div>{chips(nt)}{addr_box(q, not any("Check" in x for _, x in nt)) if q in ADDR and q not in shown else ""}</li>')
+            if q in ADDR:
+                shown.add(q)
         food_html = ""
         if d.get("food"):
             li = ""
@@ -218,6 +270,7 @@ details li{{padding:10px 0;border-top:1px solid var(--line)}}
 .leaflet-tile-pane{{filter:saturate(.55) contrast(.82) brightness(1.06)}}
 :root[data-theme=dark] .leaflet-tile-pane{{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6)}}
 footer{{color:var(--mute);font-size:13px;margin-top:24px}}
+{ADDR_CSS}
 a.big{{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:12px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700}}
 </style>
 {topnav(cfg["nav"])}<header><p class="part">{E(cfg["part"])}</p><h1>{E(cfg["h1"])}</h1><p class="sub">{E(cfg["sub"])}</p></header>
@@ -230,6 +283,7 @@ a.big{{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;bor
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 {THEME_JS}
+{ADDR_JS}
 {{
 const dates={json.dumps(dates)};
 const secs=[...document.querySelectorAll('.day')];
