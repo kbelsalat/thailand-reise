@@ -61,6 +61,6 @@ out = page(dict(title="Thailand Teil 3 – Khao Sok",
     nav="ks", part="Teil 3 von unserer Thailand-Reise", h1="Khao Sok & Cheow-Lan-See",
     sub="06.01.2027 · Jeder Ort und jede Etappe öffnet direkt in Google Maps oder Apple Maps.",
     sll=SLL, hotel=H, days=days, C=C, tip=TIP, extra=todosec, extra_tabs=[("todo", "Reservierungen")],
-    footer="Teil 4 (Krabi-Region) folgt, sobald die Unterkünfte ab 07.01. feststehen."))
+    footer='<a class="big" href="krabi.html">Weiter mit Teil 4: Krabi →</a>'))
 open("../khao-sok.html", "w").write(out)
 print("khao-sok.html", len(out))

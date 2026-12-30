@@ -49,7 +49,7 @@ STAYS = [
          hl="Ausflug nach Sam Roi Yot mit Phraya-Nakhon-Höhle", nights=2, fr="2027-01-03", to="2027-01-05"),
     dict(id="ks", name="Khao Sok", ll=CAL, n="1", dates="05.–06.01.", hotel="Caligo Resort", st="ok", link="khao-sok.html", part="Teil 3",
          hl="Longtail-Tour auf dem Cheow-Lan-See", nights=1, fr="2027-01-05", to="2027-01-06"),
-    dict(id="an", name="Ao Nang", map="Ao Nang", ll=AON, n="1+7", dates="06.–07.01.", mapdates="06.–14.01.", hotel="Aonang Silver Orchid Resort, 672 Moo 2", st="ok", link=None, part=None,
+    dict(id="an", name="Ao Nang", map="Ao Nang", ll=AON, n="1+7", dates="06.–07.01.", mapdates="06.–14.01.", hotel="Aonang Silver Orchid Resort, 672 Moo 2", st="ok", link="krabi.html", part="Teil 4",
          hl="Ankommen, abends an die Strandpromenade", nights=1, fr="2027-01-06", to="2027-01-07"),
     dict(id="kr", name="Krabi-Region & Inseln", ll=AON, n="7", dates="07.–14.01.", hotel="Railay, Koh Phi Phi oder weiter in Ao Nang: Aufteilung und Unterkünfte noch offen", st="open", link=None, part=None,
          hl="Railay, Koh Phi Phi mit Maya Bay, Koh Hong oder Phang Nga", nights=7, fr="2027-01-07", to="2027-01-14"),

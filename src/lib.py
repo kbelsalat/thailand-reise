@@ -72,7 +72,7 @@ LABELS = {
     "Khao Daeng Viewpoint Sam Roi Yot": "Aussicht Khao Daeng", "Wat Khao Daeng Sam Roi Yot": "Bootstour Khao Daeng",
     "Surat Thani Railway Station Phun Phin": "Bahnhof Surat Thani", "Caligo Resort Ban Ta Khun Surat Thani": "Caligo Resort",
     "Cheow Lan Lake Pier Ratchaprapha Ban Ta Khun": "Cheow Lan Pier", "Khao Sam Kloe Cheow Lan Lake": "Khao Sam Kloe",
-    "Ao Nang Beach Krabi": "Ao Nang", "Aonang Silver Orchid Resort Krabi": "Silver Orchid",
+    "Ao Nang Beach Krabi": "Ao Nang Beach", "Aonang Silver Orchid Resort Krabi": "Silver Orchid", "Nopparat Thara Beach Krabi": "Nopparat Thara", "Ao Nang Landmark Night Market Krabi": "Nachtmarkt",
 }
 
 
@@ -83,7 +83,7 @@ def short(n):
 
 
 def topnav(cur):
-    items = [("ov", "index.html", "Übersicht"), ("bk", "bangkok.html", "Teil 1 · Bangkok"), ("hh", "hua-hin.html", "Teil 2 · Hua Hin"), ("ks", "khao-sok.html", "Teil 3 · Khao Sok"), ("res", "reservierungen.html", "Reservierungen")]
+    items = [("ov", "index.html", "Übersicht"), ("bk", "bangkok.html", "Teil 1 · Bangkok"), ("hh", "hua-hin.html", "Teil 2 · Hua Hin"), ("ks", "khao-sok.html", "Teil 3 · Khao Sok"), ("kr", "krabi.html", "Teil 4 · Krabi"), ("res", "reservierungen.html", "Reservierungen")]
     return '<p class="top">' + "".join(f'<a href="{h}"{" aria-current=\"page\"" if k == cur else ""}>{t}</a>' for k, h, t in items) + THEME_BTN + "</p>"
 
 
