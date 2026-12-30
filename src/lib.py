@@ -62,7 +62,7 @@ LABELS = {
     "Amanta Hotel & Residence Ratchada Bangkok": "Amanta", "MRT Thailand Cultural Centre Bangkok": "MRT Cultural Centre",
     "Yunomori Onsen & Spa Sukhumvit 26 Bangkok": "Yunomori Onsen", "EmQuartier Bangkok": "EmQuartier",
     "Phra Athit Road Bangkok": "Phra Athit Rd", "Culture Cafe 249 Samsen Road Bangkok": "Culture Cafe",
-    "MRT Sam Yot Bangkok": "MRT Sam Yot", "Sala Rattanakosin Bangkok": "Sala Rooftop", "Yaowarat Road Bangkok": "Chinatown",
+    "MRT Sam Yot Bangkok": "MRT Sam Yot", "Pak Khlong Talat Bangkok": "Blumenmarkt", "Chao Phraya Sky Park Bangkok": "Sky Park", "Yaowarat Road Bangkok": "Chinatown",
     "Benjakitti Forest Park Bangkok": "Benjakitti Park", "Chatuchak Weekend Market Bangkok": "Chatuchak",
     "Grand Palace Bangkok": "Großer Palast", "Khao San Road Bangkok": "Khao San Rd", "Jodd Fairs Ratchada Bangkok": "Jodd Fairs",
     "Train Night Market Ratchada Bangkok": "Train Night Market", "Southern Bus Terminal Sai Tai Mai Bangkok": "Südterminal",

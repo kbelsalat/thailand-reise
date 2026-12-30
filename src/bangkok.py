@@ -2,7 +2,7 @@ from lib import *
 H="Amanta Hotel & Residence Ratchada Bangkok"; B="Benjakitti Forest Park Bangkok"
 P=dict(yun="Yunomori Onsen & Spa Sukhumvit 26 Bangkok",emq="EmQuartier Bangkok",cc="Culture Cafe 249 Samsen Road Bangkok",
   sat="Sathorn Pier Bangkok",tt="Tha Tien Pier Bangkok",gp="Grand Palace Bangkok",wp="Wat Pho Bangkok",wa="Wat Arun Bangkok",
-  sala="Sala Rattanakosin Bangkok",ks="Khao San Road Bangkok",jj="Chatuchak Weekend Market Bangkok",lum="Lumpini Park Bangkok",
+  pkt="Pak Khlong Talat Bangkok",sky="Chao Phraya Sky Park Bangkok",ks="Khao San Road Bangkok",jj="Chatuchak Weekend Market Bangkok",lum="Lumpini Park Bangkok",
   yao="Yaowarat Road Bangkok",st="Southern Bus Terminal Sai Tai Mai Bangkok",hpt="Hua Hin Night Market",mav="Maven Stylish Hotel Hua Hin",
   mrt="MRT Thailand Cultural Centre Bangkok",samyot="MRT Sam Yot Bangkok",jodd="Jodd Fairs Ratchada Bangkok",train="Train Night Market Ratchada Bangkok",
   ban="Phra Athit Road Bangkok")
@@ -21,15 +21,16 @@ days=[
   ("22:00","Culture Cafe – Silvester","Club in der 249 Thanon Samsen, Phra Nakhon.",[("ok","Ticket geklärt")],P["cc"]),
   ("ca. 01:00","Heimweg","Von der MRT Sam Yot fährt die Blue Line direkt bis Thailand Cultural Centre, zur Station kurz per Tuk-Tuk. Oder direkt Bolt, in der Silvesternacht mit Aufpreis.",[("info","MRT und BTS fahren an Silvester bis 2 Uhr"),("info","Bolt und Grab sind um Mitternacht teuer und langsam")],P["samyot"]),
  ],route=([H,P["yun"],P["emq"],H,P["cc"],H],[])),
- dict(id="d01",tab="Fr 01.01.",date="2027-01-01",title="Fr 01.01. · Fluss & Tempel",intro="Der Große Palast ist heute zu. Dafür Lumpini, Bootsfahrt, Wat Pho, Wat Arun und Sonnenuntergang. Für Tempel Schultern und Knie bedecken und Bargeld dabeihaben.",stations=[
+ dict(id="d01",tab="Fr 01.01.",date="2027-01-01",title="Fr 01.01. · Fluss & Tempel",intro="Der Große Palast ist heute zu. Dafür Lumpini, Bootsfahrt, Wat Pho, Wat Arun, Blumenmarkt und Sonnenuntergang auf dem Sky Park. Für Tempel Schultern und Knie bedecken und Bargeld dabeihaben.",stations=[
   ("11:00","Lumpini Park","Großer Stadtpark mit See und Waranen. Gut zum Ausnüchtern nach Silvester.",[("info","Geöffnet ab 4:30 Uhr"),("info","MRT Lumphini oder Silom")],P["lum"]),
   ("13:00","Sathorn Pier","Bootsfahrt auf dem Chao Phraya flussaufwärts bis Tha Tien. Der Pier liegt direkt an der BTS Saphan Taksin.",[("info","Ticket am Pier, Bargeld")],P["sat"]),
   ("14:00","Wat Pho","Tempel des 46 Meter langen Liegenden Buddha und älteste Massageschule Thailands.",[("info","300 Baht, nur bar"),("info","Geöffnet 08:00–18:30"),("info","In der Halle Schuhe ausziehen"),("info","Thai-Massage vor Ort ohne Reservierung, 30 Min ab 260 Baht")],P["wp"]),
   ("15:45","Tha Tien Pier","Fähre über den Fluss zum Wat Arun. Fährt alle paar Minuten und kostet nur ein paar Baht.",[],P["tt"]),
   ("16:00","Wat Arun","Tempel der Morgenröte am anderen Ufer. Am Nachmittag ist das Licht am schönsten.",[("info","200 Baht, nur bar"),("info","08:00–18:00, letzter Einlass ca. 17:30")],P["wa"]),
-  ("17:30","Sala Rattanakosin Rooftop","Rooftop-Bar gegenüber dem Wat Arun, Sonnenuntergang über dem Fluss. Mit der Fähre zurück nach Tha Tien.",[("res","Rooftop-Bar separat reservieren (TableCheck), Link in der Liste")],P["sala"]),
-  ("19:30","Chinatown Yaowarat","Streetfood-Meile, abends am lebendigsten. Von der MRT Sanam Chai zwei Stationen bis Wat Mangkon.",[],P["yao"]),
- ],route=([H,P["lum"],P["sat"],P["wp"],P["wa"],P["yao"],H],[])),
+  ("17:15","Blumenmarkt Pak Khlong Talat","Bangkoks Großmarkt für Blumen, rund um die Uhr offen und mit wenig Touristen: Jasmin-Girlanden, Ringelblumen, Berge von Rosen und Orchideen. Am Fluss liegt der Yodpiman River Walk mit Cafés und Restaurants auf der Terrasse.",[("info","Rund um die Uhr, Eintritt frei"),("info","Von Tha Tien ca. 15 Min zu Fuß")],P["pkt"]),
+  ("17:45","Chao Phraya Sky Park","Kostenloser Park auf einer nie fertig gebauten Bahnbrücke über den Fluss. Sonnenuntergang über Thonburi, flussaufwärts sieht man den Wat Arun. Die Aussichtsplattform Lan Tawan Ron liegt am Thonburi-Ende.",[("info","Geöffnet 5–20 Uhr, Eintritt frei, keine Reservierung"),("info","Sonnenuntergang ca. 18:00"),("info","Aufgang gleich beim Blumenmarkt, auch mit Aufzug")],P["sky"]),
+  ("19:00","Chinatown Yaowarat","Streetfood-Meile, abends am lebendigsten. Ab MRT Sanam Chai zwei Stationen bis Wat Mangkon, oder ca. 25 Minuten zu Fuß durch Little India (Phahurat).",[],P["yao"]),
+ ],route=([H,P["lum"],P["sat"],P["wp"],P["wa"],P["pkt"],P["sky"],P["yao"],H],[])),
  dict(id="d02",tab="Sa 02.01.",date="2027-01-02",title="Sa 02.01. · Markt & Palast",intro="Morgens Chatuchak, mittags mit der Blue Line direkt zum Großen Palast, abends Khao San.",stations=[
   ("06:30","Joggen zum Benjakitti Park","Optional. Vom Hotel zu Fuß 5,1 km, im Park eine 2-km-Runde um den See mit Kilometermarken und Trinkbrunnen.",[("info","Park 4:30–22:00 geöffnet"),("info","Vorher Feinstaub (PM2.5) checken")],B),
   ("09:00","Chatuchak Weekend Market","Riesiger Wochenendmarkt mit über 15.000 Ständen. Die MRT Kamphaeng Phet führt direkt hinein.",[("info","Samstag und Sonntag 9–18 Uhr"),("info","Früh hin, ab Mittag heiß und voll"),("info","Bar zahlen, handeln ist normal")],P["jj"]),
@@ -51,7 +52,7 @@ SLL = "13.7563,100.5018"
 # Koordinaten für die Karte: Ortsquery -> (lat, lon[, "ca."])  drittes Feld = Lage nur ungefähr
 C = {H: (13.76550, 100.56771), P["mrt"]: (13.76600, 100.57000), P["yun"]: (13.72048, 100.56698), P["emq"]: (13.73196, 100.56964),
      P["cc"]: (13.76470, 100.49970, "ca."), P["sat"]: (13.71837, 100.51257), P["tt"]: (13.74579, 100.49040), P["gp"]: (13.74935, 100.49186),
-     P["wp"]: (13.74635, 100.49274), P["wa"]: (13.74390, 100.48851), P["sala"]: (13.74660, 100.49030, "ca."), P["ks"]: (13.75891, 100.49727),
+     P["wp"]: (13.74635, 100.49274), P["wa"]: (13.74390, 100.48851), P["pkt"]: (13.74250, 100.49660, "ca."), P["sky"]: (13.73897, 100.49850), P["ks"]: (13.75891, 100.49727),
      P["jj"]: (13.80027, 100.55112), P["lum"]: (13.73060, 100.54154), P["yao"]: (13.73784, 100.51286), P["st"]: (13.78040, 100.42305),
      P["hpt"]: (12.57102, 99.95525), P["mav"]: (12.56641, 99.95811), P["samyot"]: (13.74709, 100.50190), P["jodd"]: (13.76817, 100.57092),
      P["train"]: (13.76718, 100.56858), P["ban"]: (13.76223, 100.49401), B: (13.72908, 100.55476)}
@@ -67,7 +68,7 @@ food = {
  "d01": [
   ("food", "Polo Fried Chicken (Gai Tod Jay Kee)", "Direkt am Lumpini Park: knuspriges Hähnchen unter einem Berg frittiertem Knoblauch, dazu Som Tam und Klebreis. Familienbetrieb in dritter Generation, mittags voller Büroleute.", [("info", "Täglich ca. 7–21 Uhr"), ("info", "Nur bar"), ("info", "Feiertag: kurz vorher in Google prüfen")], "Polo Fried Chicken Soi Polo Bangkok", (13.73228, 100.54605)),
   ("cafe", "Elefin Coffee", "Kleine Rösterei gegenüber vom Wat Pho. Nur Arabica aus Chiang Rai, im Haus geröstet. Mit Klimaanlage, gut für die Pause zwischen den Tempeln.", [ASK], "Elefin Coffee Wat Pho Maharaj Road Bangkok", (13.74418, 100.49268)),
-  ("food", "Supanniga Eating Room x Roots", "Thai-Hausmannskost nach den Rezepten der Großmutter, auf der Flussterrasse mit Blick auf den Wat Arun. Kaffee kommt von der Rösterei Roots. Gute Alternative zum Rooftop.", [("info", "Täglich ca. 11–22 Uhr"), ("info", "Zum Sonnenuntergang reservieren")], "Supanniga Eating Room Tha Tien Bangkok", (13.74426, 100.49178)),
+  ("food", "Supanniga Eating Room x Roots", "Thai-Hausmannskost nach den Rezepten der Großmutter, auf der Flussterrasse mit Blick auf den Wat Arun. Kaffee kommt von der Rösterei Roots. Gut, wenn ihr vor dem Sonnenuntergang noch mit Blick auf den Wat Arun sitzen wollt.", [("info", "Täglich ca. 11–22 Uhr"), ("info", "Zum Sonnenuntergang reservieren")], "Supanniga Eating Room Tha Tien Bangkok", (13.74426, 100.49178)),
   ("food", "Nai Ek Roll Noodles", "Gerollte Reisnudeln in pfeffriger Brühe mit knusprigem Schweinebauch. Eine Chinatown-Institution, man teilt sich die Tische.", [("info", "Abends meist Schlange, geht aber schnell")], "Nai Ek Roll Noodles Yaowarat Soi 9 Bangkok", (13.74022, 100.50984)),
   ("food", "Lek & Rut Seafood", "Seafood an der Ecke Yaowarat / Phadung Dao. Gegenüber liegt T&K, das ist die Touri-Variante. Einheimische gehen eher zu den roten Shirts von L&R.", [("info", "Nur abends")], "Lek and Rut Seafood Yaowarat Bangkok", (13.74012, 100.51050)),
  ],
@@ -105,9 +106,11 @@ LEGS = {
    [("Boot, orange Flagge", "20–25 Min", "36 Baht" + Z2)]),
   ("Tha Tien → Wat Pho", "zu Fuß", P["tt"], P["wp"], "w", "fuss", "Ca. 5 Min zu Fuß vom Pier zum Eingang."),
   ("Wat Pho → Wat Arun", "Fähre ab Tha Tien", P["wp"], P["wa"], "r", "boot", "Zurück zum Tha Tien Pier und mit der Querfähre über den Fluss. Fährt alle paar Minuten, wenige Baht bar, ca. 5 Min."),
-  ("Wat Arun → Sala Rattanakosin", "Fähre zurück", P["wa"], P["sala"], "r", "boot", "Querfähre zurück nach Tha Tien, dann 2 Min zu Fuß."),
-  ("Sala Rattanakosin → Chinatown", "MRT Sanam Chai → Wat Mangkon", P["sala"], P["yao"], "r", "oeffi", "5–10 Min zu Fuß zur MRT Sanam Chai, dann 2 Stationen (Sam Yot, Wat Mangkon). Vom Ausgang 3 Min zur Yaowarat Rd.",
-   [("MRT", "ca. 20 Min mit Fußweg", "ca. 40 Baht" + Z2), ("Tuk-Tuk", "ca. 10 Min", "ca. 100–150 Baht, vorher aushandeln"), ("Bolt", "10–20 Min", "ca. 70–100 Baht")]),
+  ("Wat Arun → Blumenmarkt", "Fähre + zu Fuß", P["wa"], P["pkt"], "w", "boot", "Querfähre zurück nach Tha Tien, spätestens gegen 17:30 (fährt laut vorsichtigster Quelle bis ca. 18 Uhr). Dann ca. 15 Min zu Fuß die Maha Rat Rd nach Süden.",
+   [("Fähre + zu Fuß", "ca. 25 Min", "5 Baht pro Person"), ("Fähre + Tuk-Tuk", "ca. 15 Min", "5 Baht p. P. + ca. 60–100 Baht")]),
+  ("Blumenmarkt → Sky Park", "zu Fuß", P["pkt"], P["sky"], "w", "fuss", "Wenige Minuten, Aufgang an der Phra-Pokklao-Brücke, auch mit Aufzug."),
+  ("Sky Park → Chinatown", "MRT Sanam Chai → Wat Mangkon", P["sky"], P["yao"], "r", "oeffi", "Ca. 10 Min zu Fuß zur MRT Sanam Chai, dann 2 Stationen (Sam Yot, Wat Mangkon). Vom Ausgang 3 Min zur Yaowarat Rd. Zu Fuß geht es auch, durch Little India.",
+   [("MRT", "ca. 20 Min mit Fußweg", "ca. 40 Baht zu zweit"), ("Zu Fuß", "ca. 25 Min", "kostenlos"), ("Tuk-Tuk oder Bolt", "ca. 10 Min", "ca. 70–120 Baht")]),
   ("Chinatown → Hotel", "MRT oder Bolt", P["yao"], H, "r", "beides", "MRT Wat Mangkon, Blue Line ohne Umsteigen 10 Stationen bis Thailand Cultural Centre. Nach 22 Uhr geht auch Bolt gut. Zum Einsteigen eine Seitenstraße wählen, auf der Yaowarat selbst steht man im Stau.",
    [("MRT", "ca. 35 Min mit Fußweg", "ca. 75 Baht" + Z2), ("Bolt, nach 22 Uhr", "ca. 25 Min", "ca. 150–200 Baht")]),
  ],

@@ -17,7 +17,6 @@ groups=[
   ("fl2","Mo 18.01., 20:50","Rückflug ab Bangkok Suvarnabhumi","Ca. 3 Stunden vorher am Flughafen sein","ok",None,None),
  ]),
  ("Bald reservieren: Bangkok & Hua Hin",[
-  ("sala","Fr 01.01., ca. 17:30","Sala Rattanakosin Rooftop: Tisch zum Sonnenuntergang","Die Rooftop-Bar hat eine eigene Reservierung, getrennt vom Restaurant. Mit Anzahlung, die bei Storno unter 24 Std. verfällt; Tisch für 2 Std., 15 Min Kulanz. Sonst LINE „sala rattanakosin“ oder +66 2622 1388","open","https://www.tablecheck.com/salarattanakosin-rooftop-bar/reserve","Rooftop-Bar auf TableCheck"),
   ("gp","Sa 02.01.","Großer Palast: Tickets","Online bis zu einen Monat vorher, Ticketverkauf bis 15:30. Kurz vorher Schließtage prüfen","open","https://www.royalgrandpalace.th/en","Offizielle Seite"),
   ("drv","Mo 04.01.","Fahrer für Sam Roi Yot (ganzer Tag)","Richtwert ca. 2.000–2.600 Baht pro Auto (ca. 55–70 €), Benzin inklusive, ca. 8:45–17:45. Eintritt 200 Baht p. P. und Boot 500 Baht extra. Am einfachsten über das Maven","open",None,None),
  ]),
