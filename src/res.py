@@ -8,7 +8,7 @@ groups=[
   ("tdac","Mi 30.12., vor der Landung","Einreisekarte TDAC (beide einzeln)","Pflicht und kostenlos, frühestens 72 Stunden vor Ankunft. Adresse in Thailand: das Amanta. QR-Code als Screenshot sichern","open","https://tdac.immigration.go.th","Offizielle Seite"),
  ]),
  ("Schon gebucht",[
-  ("fl0","Mi 30.12.","Hinflug nach Bangkok Suvarnabhumi","Mit Etihad über Abu Dhabi, Landung Do 31.12. morgens","ok",None,None),
+  ("fl0","Mi 30.12.","Hinflug nach Bangkok Suvarnabhumi","Mit Etihad über Abu Dhabi, Landung Do 31.12. um 06:45","ok",None,None),
   ("hb1","31.12.–03.01.","Hotel Bangkok: Amanta Hotel & Residence Ratchada","77/88 Ratchadapisek Soi 5, Din Daeng · Check-in ab 14:00","ok",None,None),
   ("yun","Do 31.12., 12:30","Yunomori Onsen & Spa: Massage + Onsen","A-Square, Sukhumvit Soi 26","ok",None,None),
   ("cc","Do 31.12.","Culture Cafe: Silvester","249 Thanon Samsen","ok",None,None),

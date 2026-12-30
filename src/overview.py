@@ -188,7 +188,7 @@ inset_svg = f'''<svg class="map" viewBox="0 0 {gi["W"]} {gi["H"]}" role="img" ar
 # ---------- Zeitleiste ----------
 order = ["bkk", "l1", "hh", "l2", "l3", "l4", "ks", "l5", "l6", "an", "kr", "l8", "lan", "l9", "l10", "bkk2"]
 S = {s["id"]: s for s in STAYS}; LG = {l["id"]: l for l in LEGS}
-tl = '<li class="tl m-flight" data-leg="l0"><div class="when"><span>30.12.</span></div><div class="what"><b>Hinflug</b> nach Bangkok Suvarnabhumi<span class="km">Mit Etihad über Abu Dhabi, Landung am 31.12. morgens</span></div></li>'
+tl = '<li class="tl m-flight" data-leg="l0"><div class="when"><span>30.12.</span></div><div class="what"><b>Hinflug</b> nach Bangkok Suvarnabhumi<span class="km">Mit Etihad über Abu Dhabi, Landung am 31.12. um 06:45</span></div></li>'
 for k in order:
     if k in S:
         s = S[k]
