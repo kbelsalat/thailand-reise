@@ -57,8 +57,11 @@ TOP_CSS = """.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin
 .theme{margin-left:auto;font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer}"""
 
 
+# Orte mit Symbol statt Nummer (ohne Koordinate, damit die Tageskarte in der Stadt bleibt)
+SYMBOL = {"Suvarnabhumi Airport Bangkok": "✈\ufe0e"}
 # Kurzname je Ort für die Beschriftung auf den Karten (ein Ort, ein Name, auf allen Seiten)
 LABELS = {
+    "Sarnies Cafe Sukhumvit 37 Bangkok": "Sarnies", "Benchasiri Park Bangkok": "Benchasiri Park",
     "Amanta Hotel & Residence Ratchada Bangkok": "Amanta", "MRT Thailand Cultural Centre Bangkok": "MRT Cultural Centre",
     "Yunomori Onsen & Spa Sukhumvit 26 Bangkok": "Yunomori Onsen", "EmQuartier Bangkok": "EmQuartier",
     "Phra Athit Road Bangkok": "Phra Athit Rd", "Culture Cafe 249 Samsen Road Bangkok": "Culture Cafe",
@@ -143,6 +146,12 @@ def effort_box(eff):
             f'<p class="et">{E(txt)}</p></div>')
 
 
+def note_box(note):
+    if not note:
+        return ""
+    return f'<div class="eff mid"><p class="eh"><b>{E(note[0])}</b></p><ul class="nl">' + "".join(f"<li>{E(x)}</li>" for x in note[1]) + "</ul></div>"
+
+
 def bg_box(bg):
     txt, links = bg
     ln = " · ".join(f'<a href="{E(u)}" target="_blank" rel="noopener">{E(t)}</a>' for t, u in links)
@@ -155,6 +164,7 @@ EFF_CSS = """.eff{margin:0 0 14px;padding:10px 12px;border-radius:10px;backgroun
 .eff .eb{display:inline-flex;gap:3px}.eff .eb i{width:12px;height:12px;border-radius:3px;background:var(--line)}
 .eff.lo .eb i.on{background:var(--ok)}.eff.mid .eb i.on{background:#c98a00}.eff.hi .eb i.on{background:var(--acc)}
 .eff .et{margin:0;font-size:14px;color:var(--mute)}
+.eff .nl{list-style:disc;margin:0;padding-left:18px;font-size:14px}.eff .nl li{padding:2px 0;border:0}
 details.bg{margin:8px 0 2px 40px;font-size:14px}
 details.bg summary{cursor:pointer;font-weight:700;color:var(--acc);min-height:32px;display:flex;align-items:center}
 details.bg p{margin:4px 0 6px}details.bg .bl{color:var(--mute)}details.bg a{color:var(--ink)}"""
@@ -175,9 +185,9 @@ def page(cfg):
         st_html, shown = "", set()
         for t, n, s, nt, q in d["stations"]:
             ish = q == H
-            if not ish:
+            if not ish and q not in SYMBOL:
                 num += 1
-            badge = "H" if ish else str(num)
+            badge = "H" if ish else SYMBOL.get(q) or str(num)
             if q in C:
                 la, lo = C[q][:2]
                 pts.append(dict(t="h" if ish else "s", l=badge, n=n, b=LABELS.get(q) or short(n), la=la, lo=lo, g=g(q), a=a(q, sll), x=len(C[q]) > 2))
@@ -228,7 +238,7 @@ def page(cfg):
                        f'{oh}{("<p class=how>" + E(how) + "</p>") if how else ""}</li>')
             rt = (f'<div class="route"><div class="row"><div class="tx"><b>Gesamtroute des Tages</b><span>{E(rlab)}</span></div>{btns(gdir(stops), adir(stops, "d"))}</div>'
                   f'<details><summary>Etappen: Zeit und Preis je Option ({len(legs)})</summary><ul>{lg}</ul></details></div>')
-        secs.append(f'<section id="{d["id"]}" class="day"><h2>{E(d["title"])}</h2><p class="intro">{E(d["intro"])}</p>{effort_box(d.get("effort"))}{mp}{rt}<ul class="st">{st_html}</ul>{food_html}</section>')
+        secs.append(f'<section id="{d["id"]}" class="day"><h2>{E(d["title"])}</h2><p class="intro">{E(d["intro"])}</p>{effort_box(d.get("effort"))}{note_box(d.get("note"))}{mp}{rt}<ul class="st">{st_html}</ul>{food_html}</section>')
     tabs = [("alle", "Alle")] + [(d["id"], d["tab"]) for d in cfg["days"]] + cfg.get("extra_tabs", [])
     dates = {d["id"]: d["date"] for d in cfg["days"] if d.get("date")}
     return f'''<!DOCTYPE html>

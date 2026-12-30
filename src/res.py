@@ -4,9 +4,13 @@ E=html.escape
 taxi="https://12go.asia/en/travel/surat-thani-train-station/cheow-lan-lake-pier?"+u.urlencode({"date":"2027-01-05","people":"2"})
 # (id, datum, was, hinweis, status, link, linktext)  status: ok / open / opt
 groups=[
+ ("Vor der Landung",[
+  ("tdac","Mi 30.12., vor der Landung","Einreisekarte TDAC (beide einzeln)","Pflicht und kostenlos, frühestens 72 Stunden vor Ankunft. Adresse in Thailand: das Amanta. QR-Code als Screenshot sichern","open","https://tdac.immigration.go.th","Offizielle Seite"),
+ ]),
  ("Schon gebucht",[
+  ("fl0","Mi 30.12.","Hinflug nach Bangkok Suvarnabhumi","Mit Etihad über Abu Dhabi, Landung Do 31.12. morgens","ok",None,None),
   ("hb1","31.12.–03.01.","Hotel Bangkok: Amanta Hotel & Residence Ratchada","77/88 Ratchadapisek Soi 5, Din Daeng · Check-in ab 14:00","ok",None,None),
-  ("yun","Do 31.12., 12:00","Yunomori Onsen & Spa: Massage + Onsen","A-Square, Sukhumvit Soi 26","ok",None,None),
+  ("yun","Do 31.12., 12:30","Yunomori Onsen & Spa: Massage + Onsen","A-Square, Sukhumvit Soi 26","ok",None,None),
   ("cc","Do 31.12.","Culture Cafe: Silvester","249 Thanon Samsen","ok",None,None),
   ("bus","So 03.01., 09:00","Bus Bangkok → Hua Hin (HPT)","Ab Südterminal Sai Tai Mai, an 12:00 HPT-Büro Hua Hin","ok",None,None),
   ("hh","03.–05.01.","Hotel Hua Hin: Maven Stylish Hotel","120/99 Phet Kasem Rd, Hua Hin · Check-in ab 14:00","ok",None,None),

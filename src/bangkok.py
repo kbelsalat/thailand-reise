@@ -5,22 +5,26 @@ P=dict(yun="Yunomori Onsen & Spa Sukhumvit 26 Bangkok",emq="EmQuartier Bangkok",
   pkt="Pak Khlong Talat Bangkok",sky="Chao Phraya Sky Park Bangkok",ks="Khao San Road Bangkok",jj="Chatuchak Weekend Market Bangkok",lum="Lumpini Park Bangkok",
   yao="Yaowarat Road Bangkok",st="Southern Bus Terminal Sai Tai Mai Bangkok",hpt="Hua Hin Night Market",mav="Maven Stylish Hotel Hua Hin",
   mrt="MRT Thailand Cultural Centre Bangkok",samyot="MRT Sam Yot Bangkok",jodd="Jodd Fairs Ratchada Bangkok",train="Train Night Market Ratchada Bangkok",
-  ban="Phra Athit Road Bangkok")
+  ban="Phra Athit Road Bangkok",air="Suvarnabhumi Airport Bangkok",sar="Sarnies Cafe Sukhumvit 37 Bangkok",ben="Benchasiri Park Bangkok")
 # station: (time,name,summary,[(kind,text)],query)   kind: ok/res/info
 days=[
  dict(id="basis",tab="Basis",title="Basis in Bangkok",intro="31.12. bis 03.01. wohnen wir im Amanta. Alles Wichtige ist mit der MRT Blue Line erreichbar.",stations=[
   ("","Amanta Hotel & Residence Ratchada","Unser Hotel, 77/88 Ratchadaphisek Rd, Din Daeng. 5 Minuten zu Fuß zur MRT Thailand Cultural Centre.",[("info","Check-in ab 14 Uhr, Check-out bis 12 Uhr")],H),
   ("","MRT Thailand Cultural Centre","Unsere Station, Blue Line. Ausgang 3 führt zum Train Night Market, Ausgang 4 zu Jodd Fairs.",[],P["mrt"]),
  ],route=None),
- dict(id="d31",effort=(3,"Ca. 3–4 km zu Fuß, viel Entspannung im Onsen. Anstrengend wird nur die lange Silvesternacht bis ca. 1 Uhr."),tab="Do 31.12.",date="2026-12-31",title="Do 31.12. · Onsen, Mall, Silvester",intro="Entspannt in den Tag, abends Silvester im Culture Cafe.",stations=[
-  ("11:15","Abfahrt Hotel","Per Bolt direkt zum Yunomori, ca. 20–30 Minuten und ca. 100–150 Baht. Mit der Bahn: MRT bis Sukhumvit, BTS eine Station bis Phrom Phong, dann zu Fuß, ca. 40 Minuten und ca. 85 Baht zu zweit.",[],H),
-  ("12:00","Yunomori Onsen & Spa","Japanisches Onsen mit Thai-Massage im A-Square, Sukhumvit Soi 26. Täglich 10–24 Uhr.",[("ok","Massage reserviert"),("info","Badesachen sind im Badebereich nicht erlaubt"),("info","Onsen vor Spa-Behandlungen, Thai-Massage ist die Ausnahme")],P["yun"]),
-  ("15:30","EmQuartier / Emporium","Große Malls direkt an der BTS Phrom Phong, gut für SIM, Hüllen und Handy-Zubehör.",[],P["emq"]),
-  ("18:00","Hotel, frisch machen","Zurück mit BTS und MRT.",[],H),
-  ("20:00","Abendessen in Banglamphu","Rund um Phra Athit Rd und Samsen Rd gibt es viele Lokale, nah am Club.",[("info","An Silvester früh essen gehen, es wird voll")],P["ban"]),
+ dict(id="d31",effort=(5,"Ca. 5–6 km zu Fuß, dazu Langstreckenflug, Jetlag, 33 °C und die lange Silvesternacht. Zum Erholen: Onsen und Massage am Mittag, danach 3 Stunden Pause im Hotel."),tab="Do 31.12.",date="2026-12-31",title="Do 31.12. · Ankunft, Handys, Onsen, Silvester",intro="Morgens landen, Gepäck ins Hotel, dann Frühstück, Park und Handys rund um die BTS Phrom Phong. Um 12:30 ist das Yunomori reserviert, abends Silvester im Culture Cafe.",
+  note=("Wenn es am Flughafen länger dauert",["Am Hotel bis ca. 09:45: Plan wie unten.","Am Hotel bis ca. 10:45: Kaffee zum Mitnehmen statt Frühstück, Park auslassen, direkt zu den Handys.","Noch später: per Bolt direkt vom Hotel zum Yunomori, die Handys kommen nach dem Onsen dran.","Erst nach ca. 11:15 aus dem Flughafen raus: mit Gepäck direkt zum Yunomori und dort kurz anrufen, +66 2 259 5778."]),stations=[
+  ("ca. 07:00","Landung in Suvarnabhumi","Passkontrolle, Gepäck, Bargeld holen. Für alles zusammen 60–90 Minuten einplanen, in der Hochsaison auch mal mehr. Das offizielle Taxi steht auf Ebene 1 zwischen Tor 4 und 7: Nummer am Automaten ziehen, Thai-Adresse unten zeigen, Fahrt mit Taxameter.",[("res","TDAC-Einreisekarte vor der Landung ausfüllen"),("info","Genaue Landezeit steht auf dem Ticket"),("info","Frische Sachen fürs Onsen griffbereit packen")],P["air"]),
+  ("ca. 09:15","Hotel: Gepäck abgeben","Die Rezeption ist rund um die Uhr besetzt. Gepäck dalassen und nach einem früheren Check-in fragen. Nur den Tagesrucksack mitnehmen: Pässe, frische Sachen, Ladekabel.",[("info","Check-in ab 14 Uhr"),("info","Um ca. 09:30 wieder los")],H),
+  ("10:00","Frühstück & Kaffee: Sarnies","Großes Café in der Soi 37, wenige Minuten von der BTS Phrom Phong. Eggs Benedict, Toasties, viel Vegetarisches, guter Kaffee.",[("oat","Hafermilch laut Google"),("info","Am 31.12. von 7 bis 22 Uhr offen"),("info","Nur Kaffee? Halo Koffee, siehe unten")],P["sar"]),
+  ("10:45","Benchasiri Park","Kleiner Park mit See und Skulpturen, direkt neben dem Emporium. Eine Runde dauert ca. 15–20 Minuten.",[("info","Eintritt frei")],P["ben"]),
+  ("11:05","EmQuartier: Handys","Handys zuerst: Der AIS-Shop im EmQuartier macht SIM und eSIM, der Samsung-Store ist im 3. Stock (Gebäude A). Hüllen und Zubehör gibt es auch gegenüber im Emporium.",[("info","Shops ab 10 Uhr"),("info","Reisepass mitnehmen, für die SIM nötig"),("info","Spätestens 12:05 weiter")],P["emq"]),
+  ("12:30","Yunomori Onsen & Spa","Japanisches Onsen mit Thai-Massage im A-Square, Sukhumvit Soi 26. Etwa 10 Minuten früher da sein.",[("ok","Reserviert um 12:30"),("info","Badesachen sind im Badebereich nicht erlaubt"),("info","Onsen vor Spa-Behandlungen, Thai-Massage ist die Ausnahme")],P["yun"]),
+  ("ca. 16:15","Hotel, einchecken und ausruhen","Zimmer beziehen, schlafen, frisch machen. Die Nacht wird lang.",[],H),
+  ("20:00","Abendessen in Banglamphu","Rund um Phra Athit Rd und Samsen Rd gibt es viele Lokale, nah am Club. Gegen 19:15 am Hotel los.",[("info","An Silvester früh essen gehen, es wird voll")],P["ban"]),
   ("22:00","Culture Cafe – Silvester","Club in der 249 Thanon Samsen, Phra Nakhon.",[("ok","Ticket geklärt")],P["cc"]),
   ("ca. 01:00","Heimweg","Von der MRT Sam Yot fährt die Blue Line direkt bis Thailand Cultural Centre, zur Station kurz per Tuk-Tuk. Oder direkt Bolt, in der Silvesternacht mit Aufpreis.",[("info","MRT und BTS fahren an Silvester bis 2 Uhr"),("info","Bolt und Grab sind um Mitternacht teuer und langsam")],P["samyot"]),
- ],route=([H,P["yun"],P["emq"],H,P["cc"],H],[])),
+ ],route=([P["air"],H,P["sar"],P["ben"],P["emq"],P["yun"],H,P["cc"],H],[],"Vom Flughafen über das Hotel und alle Stationen, abends zurück ins Hotel")),
  dict(id="d01",effort=(7,"Ca. 10–12 km zu Fuß: Runde im Lumpini, die Tempelanlagen, abends 2 km durch Little India nach Chinatown. Mittags heiß, am Prang des Wat Arun steile Stufen. Zum Durchatmen: Bootsfahrt und Sonnenuntergang auf dem Sky Park."),tab="Fr 01.01.",date="2027-01-01",title="Fr 01.01. · Fluss & Tempel",intro="Der Große Palast ist heute zu. Dafür Lumpini, Bootsfahrt, Wat Pho, Wat Arun, Blumenmarkt und Sonnenuntergang auf dem Sky Park. Für Tempel Schultern und Knie bedecken und Bargeld dabeihaben.",stations=[
   ("11:00","Lumpini Park","Großer Stadtpark mit See und Waranen. Gut zum Ausnüchtern nach Silvester.",[("info","Geöffnet ab 4:30 Uhr"),("info","MRT Lumphini oder Silom")],P["lum"]),
   ("13:00","Sathorn Pier","Bootsfahrt auf dem Chao Phraya flussaufwärts bis Tha Tien. Der Pier liegt direkt an der BTS Saphan Taksin.",[("info","Ticket am Pier, Bargeld")],P["sat"]),
@@ -55,13 +59,14 @@ C = {H: (13.76550, 100.56771), P["mrt"]: (13.76600, 100.57000), P["yun"]: (13.72
      P["wp"]: (13.74635, 100.49274), P["wa"]: (13.74390, 100.48851), P["pkt"]: (13.74250, 100.49660, "ca."), P["sky"]: (13.73897, 100.49850), P["ks"]: (13.75891, 100.49727),
      P["jj"]: (13.80027, 100.55112), P["lum"]: (13.73060, 100.54154), P["yao"]: (13.73784, 100.51286), P["st"]: (13.78040, 100.42305),
      P["hpt"]: (12.57102, 99.95525), P["mav"]: (12.56641, 99.95811), P["samyot"]: (13.74709, 100.50190), P["jodd"]: (13.76817, 100.57092),
-     P["train"]: (13.76718, 100.56858), P["ban"]: (13.76223, 100.49401), B: (13.72908, 100.55476)}
+     P["train"]: (13.76718, 100.56858), P["ban"]: (13.76223, 100.49401), P["sar"]: (13.73072, 100.57027), P["ben"]: (13.73068, 100.56750), B: (13.72908, 100.55476)}
 OAT = ("oat", "Hafermilch laut Bewertungen")
 ASK = ("info", "Hafermilch: vorher fragen")
 # (art, name, kurz, hinweise, google-query, koordinaten)   art: cafe / food
 food = {
  "d31": [
-  ("cafe", "AROON Café", "Zwei Minuten vom Yunomori an der Ecke Soi 26. Kleines Café mit Bohnen aus aller Welt, auch gutes Frühstück.", [OAT, ("info", "Flat White ab ca. 120 Baht")], "AROON cafe 714/6 Sukhumvit Road Bangkok", (13.73000, 100.56820, "ca.")),
+  ("cafe", "Halo Koffee", "Kleine Rösterei direkt unter der BTS Phrom Phong, ideal für einen schnellen Kaffee statt Frühstück. Zwei Bohnen zur Wahl: schokoladig oder fruchtig.", [("oat", "Hafermilch ohne Aufpreis laut Bewertungen"), ("info", "Mo–Fr 7:30–15:30 Uhr")], "Halo Koffee Phrom Phong Bangkok", (13.73017, 100.56980)),
+  ("cafe", "AROON Café", "An der Ecke Sukhumvit Rd / Soi 26, auf dem Weg vom EmQuartier zum Yunomori. Kleines Café mit Bohnen aus aller Welt.", [OAT, ("info", "Vorher in Google prüfen, ob noch offen"), ("info", "Flat White ab ca. 120 Baht")], "AROON cafe 714/6 Sukhumvit Road Bangkok", (13.73000, 100.56820, "ca.")),
   ("cafe", "PAGA Microroastery", "Weißes Labor-Café in der Soi 31, der Röster war zweimal rumänischer Brewers-Cup-Champion. Freddo probieren, ganz ohne Milch geht Espresso Tonic.", [("info", "Täglich 8–17 Uhr"), ("info", "Nur bar"), ASK, ("info", "15 Min zu Fuß von der BTS Phrom Phong")], "PAGA Microroastery Sukhumvit 31 Bangkok", (13.73874, 100.56646)),
   ("food", "Karim Roti-Mataba", "Altes Thai-muslimisches Lokal am Santichaiprakan-Park, ein paar Minuten vom Culture Cafe. Mataba, Massaman-Curry, Roti mit Banane. Oben mit Klimaanlage.", [("info", "Donnerstags bis ca. 21 Uhr"), ("info", "An Silvester evtl. früher zu, vorher in Google prüfen"), ("info", "Halal")], "Karim Roti Mataba 136 Phra Athit Road Bangkok", (13.76365, 100.49574)),
  ],
@@ -84,6 +89,7 @@ food = {
 }
 # Hintergrund zu Highlights (Fakten aus Wikipedia und Reiseführern, abgeglichen)
 BG = {
+ P["ben"]: ("Der Park entstand 1992 zum 60. Geburtstag von Königin Sirikit. Vorher stand hier das Wetteramt. Mit knapp 5 Hektar ist er einer der kleineren Stadtparks.", [("Wikipedia (en)", "https://en.wikipedia.org/wiki/Benchasiri_Park")]),
  P["lum"]: ("Bangkoks erster öffentlicher Park. 1925 stellte König Rama VI. dafür königliches Land zur Verfügung, ursprünglich für eine große Ausstellung. Benannt nach Lumbini, dem Geburtsort Buddhas in Nepal. Bekannt für die großen Bindenwarane, die am See unterwegs sind.", [("Wikipedia (en)", "https://en.wikipedia.org/wiki/Lumphini_Park")]),
  P["wp"]: ("Einer der ältesten Tempel Bangkoks, älter als die Hauptstadt selbst. Rama I. ließ ihn neu und größer aufbauen, seine Asche liegt hier. Der liegende Buddha entstand 1832 unter Rama III.: 46 m lang, 15 m hoch, mit Blattgold überzogen, die Fußsohlen mit Perlmutt eingelegt. Wegen seiner vielen Steininschriften, etwa zu Medizin und Massage, gilt Wat Pho als erste öffentliche Universität Thailands und als Geburtsort der Thai-Massage.", [("Wikipedia (en)", "https://en.wikipedia.org/wiki/Wat_Pho")]),
  P["wa"]: ("Der Tempel der Morgenröte ist nach Aruna benannt, dem indischen Gott der Morgenröte. Den Tempel gab es schon im 17. Jahrhundert. König Taksin soll hier nach dem Fall Ayutthayas im Morgengrauen angelegt haben und nannte ihn Wat Chaeng, Tempel der Morgenröte. Bis 1784/85 stand hier der Smaragd-Buddha, dann brachte Rama I. ihn über den Fluss in den Wat Phra Kaew. Den zentralen Prang begann Rama II., Rama III. vollendete ihn und ließ ihn mit Porzellanscherben verzieren.", [("Wikipedia (en)", "https://en.wikipedia.org/wiki/Wat_Arun")]),
@@ -99,12 +105,16 @@ BG = {
 Z2 = " zu zweit"
 LEGS = {
  "d31": [
-  ("Hotel → Yunomori", "Bolt", H, P["yun"], "d", "bolt", "Mittags an Silvester (Feiertag) ist wenig Verkehr, und das Yunomori liegt tief in der Soi 26, wo keine Bahn hinkommt. Mit der Bahn: MRT 3 Stationen nach Süden bis Sukhumvit, über den Übergang zur BTS Asok, 1 Station bis Phrom Phong, dann 10–15 Min zu Fuß.",
-   [("Bolt", "20–30 Min", "ca. 100–150 Baht"), ("MRT + BTS", "ca. 40 Min mit Fußweg", "ca. 85 Baht" + Z2)]),
-  ("Yunomori → EmQuartier", "zu Fuß", P["yun"], P["emq"], "w", "fuss", "Gut 1 km die Soi 26 hoch zur Sukhumvit Rd, AROON liegt auf dem Weg. Bolt nur, wenn es nach dem Onsen zu heiß ist.",
-   [("Zu Fuß", "ca. 15 Min", "kostenlos"), ("Bolt", "ca. 5 Min", "ca. 50–70 Baht")]),
-  ("EmQuartier → Hotel", "BTS + MRT", P["emq"], H, "r", "oeffi", "Am späten Nachmittag ist Rushhour, dazu Silvesterverkehr. BTS Phrom Phong (Zugang direkt aus der Mall) 1 Station bis Asok, umsteigen in die MRT Sukhumvit, 3 Stationen nach Norden bis Thailand Cultural Centre.",
-   [("BTS + MRT", "ca. 30 Min", "ca. 80 Baht" + Z2), ("Bolt", "40–60 Min im Stau", "ca. 150–250 Baht")]),
+  ("Flughafen → Hotel", "Taxi", P["air"], H, "d", "grab", "Mit Gepäck nach dem Nachtflug am bequemsten, am Feiertag ist der Berufsverkehr schwächer. Offizielles Taxi auf Ebene 1, Tor 4–7. Zum Taxameter kommen 50 Baht Flughafengebühr und die Maut, bar zahlen. Ist die Taxischlange sehr lang: Airport Rail Link im Untergeschoss bis Makkasan, über den Fußgängersteg zur MRT Phetchaburi, 2 Stationen bis Thailand Cultural Centre, dann 5 Min zu Fuß.",
+   [("Taxi", "35–60 Min", "ca. 350–500 Baht mit Gebühr und Maut"), ("Rail Link + MRT", "ca. 60–70 Min", "ca. 110 Baht" + Z2)]),
+  ("Hotel → Frühstück", "MRT + BTS", H, P["sar"], "r", "oeffi", "MRT 3 Stationen nach Süden bis Sukhumvit, über den Übergang zur BTS Asok, 1 Station bis Phrom Phong, dann ca. 5 Min zu Fuß in die Soi 37.",
+   [("MRT + BTS", "ca. 30–35 Min", "ca. 80 Baht" + Z2), ("Bolt", "20–35 Min", "ca. 100–150 Baht")]),
+  ("Frühstück → Benchasiri Park", "zu Fuß", P["sar"], P["ben"], "w", "fuss", "Ca. 5 Min, über die BTS-Station Phrom Phong auf die andere Seite der Sukhumvit Rd."),
+  ("Benchasiri Park → EmQuartier", "zu Fuß", P["ben"], P["emq"], "w", "fuss", "Ca. 5 Min, am Emporium vorbei und über die BTS-Brücke."),
+  ("EmQuartier → Yunomori", "Bolt oder zu Fuß", P["emq"], P["yun"], "d", "bolt", "Ca. 1,5 km die Soi 26 hinunter. Mittags bei 33 °C und mit fester Reservierung lieber Bolt, spätestens um 12:05 los.",
+   [("Bolt", "5–15 Min", "ca. 50–70 Baht"), ("Zu Fuß", "ca. 20 Min", "kostenlos")]),
+  ("Yunomori → Hotel", "Bolt oder BTS + MRT", P["yun"], H, "d", "beides", "Bis ca. 16 Uhr per Bolt direkt. Später staut es sich, dann mit Bolt oder zu Fuß zur BTS Phrom Phong, 1 Station bis Asok, umsteigen in die MRT Sukhumvit, 3 Stationen bis Thailand Cultural Centre.",
+   [("Bolt", "25–40 Min", "ca. 120–180 Baht"), ("BTS + MRT", "ca. 50 Min mit Fußweg", "ca. 80 Baht" + Z2)]),
   ("Hotel → Culture Cafe", "MRT + Tuk-Tuk", H, P["cc"], "r", "oeffi", "MRT Blue Line ohne Umsteigen 11 Stationen nach Süden bis Sam Yot, von dort 10 Min Tuk-Tuk zur Samsen Rd. Mit dem Auto quer durch die Stadt ist es an Silvester langsam und teuer.",
    [("MRT + Tuk-Tuk", "ca. 45 Min", "ca. 180–230 Baht" + Z2), ("Bolt", "45–75 Min an Silvester", "ca. 250–400 Baht")]),
   ("Culture Cafe → Hotel", "Tuk-Tuk + MRT oder Bolt", P["cc"], H, "r", "beides", "Die MRT fährt an Silvester bis ca. 2 Uhr: Tuk-Tuk zur MRT Sam Yot, dann 11 Stationen bis Thailand Cultural Centre. Später oder zu müde: Bolt direkt, in der Silvesternacht mit Aufpreis und Wartezeit.",

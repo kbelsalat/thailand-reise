@@ -44,7 +44,7 @@ PHILEH = [(7.701, 98.768), (7.696, 98.776), (7.681, 98.774), (7.668, 98.769), (7
 
 STAYS = [
     dict(id="bkk", name="Bangkok", ll=BKK, n="3+1", dates="31.12.–03.01.", mapdates="31.12.–03.01. · 17.–18.01.", hotel="Amanta Hotel & Residence Ratchada, 77/88 Ratchadapisek Soi 5", st="ok", link="bangkok.html", part="Teil 1",
-         hl="Silvester im Culture Cafe, Wat Pho, Wat Arun, Großer Palast, Chatuchak", nights=3, fr="2026-12-31", to="2027-01-03"),
+         hl="Onsen, Silvester im Culture Cafe, Wat Pho, Wat Arun, Großer Palast, Chatuchak", nights=3, fr="2026-12-31", to="2027-01-03"),
     dict(id="hh", name="Hua Hin", ll=HH, n="2", dates="03.–05.01.", hotel="Maven Stylish Hotel, 120/99 Phet Kasem Rd", st="ok", link="hua-hin.html", part="Teil 2",
          hl="Ausflug nach Sam Roi Yot mit Phraya-Nakhon-Höhle", nights=2, fr="2027-01-03", to="2027-01-05"),
     dict(id="ks", name="Khao Sok", ll=CAL, n="1", dates="05.–06.01.", hotel="Caligo Resort, 299/7 Moo 5, Khao Phang", st="ok", link="khao-sok.html", part="Teil 3",
@@ -188,7 +188,7 @@ inset_svg = f'''<svg class="map" viewBox="0 0 {gi["W"]} {gi["H"]}" role="img" ar
 # ---------- Zeitleiste ----------
 order = ["bkk", "l1", "hh", "l2", "l3", "l4", "ks", "l5", "l6", "an", "kr", "l8", "lan", "l9", "l10", "bkk2"]
 S = {s["id"]: s for s in STAYS}; LG = {l["id"]: l for l in LEGS}
-tl = ""
+tl = '<li class="tl m-flight" data-leg="l0"><div class="when"><span>30.12.</span></div><div class="what"><b>Hinflug</b> nach Bangkok Suvarnabhumi<span class="km">Mit Etihad über Abu Dhabi, Landung am 31.12. morgens</span></div></li>'
 for k in order:
     if k in S:
         s = S[k]
@@ -208,7 +208,7 @@ bars = "".join(f'<div class="bar"><span class="bl">{lab}</span><span class="bt">
 
 data = dict(start="2026-12-31", end="2027-01-18", total=TOTAL,
             stays=[dict(id=s["id"], name=s["name"], fr=s["fr"], to=s["to"]) for s in STAYS],
-            legs=[dict(id=l["id"], date=l["date"], km=l["km"], name=l["name"]) for l in LEGS])
+            legs=[dict(id="l0", date="2026-12-30", km=0, name="Hinflug")] + [dict(id=l["id"], date=l["date"], km=l["km"], name=l["name"]) for l in LEGS])
 
 html_out = f'''<!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -322,7 +322,7 @@ D.stays.forEach(s=>{{const now=s.fr<=T&&T<s.to, done=s.to<=T;if(now)cur=s;
   document.querySelectorAll('.ts[data-stay="'+s.id+'"]').forEach(e=>{{e.classList.toggle('now',now);e.classList.toggle('done',done&&!now)}});
   const pinId=s.id==='bkk2'?'bkk':s.id;if(now)document.querySelectorAll('.stay[data-stay="'+pinId+'"]').forEach(e=>e.classList.add('now'))}});
 const st=document.getElementById('status');
-if(T<D.start){{const n=day(D.start)-day(T);st.textContent=n===1?'Morgen geht es los: Bangkok!':'Noch '+n+' Tage bis Bangkok.'}}
+if(T<D.start){{const n=day(D.start)-day(T);st.textContent=n===1?'Es geht los: heute im Flieger, morgen früh Bangkok!':'Noch '+n+' Tage bis Bangkok.'}}
 else if(T>D.end){{st.textContent='Die Reise ist vorbei. Willkommen zurück!'}}
 else{{const k=day(T)-day(D.start)+1;const today=D.legs.filter(l=>l.date===T).map(l=>l.name);st.textContent='Tag '+k+' von 19'+(cur?' · heute in '+cur.name:'')+(today.length?' · unterwegs: '+today.join(', '):'')}}
 document.getElementById('pbar').style.width=(km/D.total*100).toFixed(1)+'%';
