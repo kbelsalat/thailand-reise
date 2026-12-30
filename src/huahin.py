@@ -13,13 +13,13 @@ days=[
   ("18:00","Cicada Market","Kunst- und Essensmarkt am Wochenende, etwa 4 km südlich vom Zentrum.",[("info","Freitag bis Sonntag 16–23 Uhr")],P["cicada"]),
  ],route=([H,P["beach"],P["station"],P["cicada"],H],[])),
  dict(id="h04",tab="Mo 04.01.",date="2027-01-04",title="Mo 04.01. · Nationalpark Sam Roi Yot",intro="Ganzer Tag mit eigenem Fahrer: Höhle zum Lichtstrahl, Mittag am Strand, Aussichtspunkt und Bootstour. Feste Schuhe, Wasser, Sonnenschutz und Bargeld mitnehmen.",stations=[
-  ("08:45","Fahrer ab Hotel","Bis Bang Pu ist es etwa eine Stunde.",[("res","Fahrer buchen, am besten über das Maven"),("info","Preis und Wartezeit vorher absprechen")],H),
+  ("08:45","Fahrer ab Hotel","Bis Bang Pu ist es etwa eine Stunde. Ein Fahrer für den ganzen Tag kostet laut mehreren Anbietern ca. 2.000–2.600 Baht pro Auto (ca. 55–70 €), Benzin inklusive. Eintritt und Boot zahlt ihr selbst.",[("res","Fahrer buchen, am besten über das Maven"),("info","Richtwert ca. 2.400 Baht, Rückkehr ca. 17:45 vorher absprechen")],H),
   ("09:45","Bang Pu","Startpunkt zur Höhle: 15 Minuten zu Fuß um die Landzunge, dann 30–45 Minuten steile Treppen.",[("info","Feste Schuhe und viel Wasser")],P["bangpu"]),
   ("10:30","Phraya-Nakhon-Höhle","Riesige Höhle mit eingestürzter Decke und königlichem Pavillon, auf den der Lichtstrahl fällt.",[("info","Bestes Licht ca. 10:30–11:30"),("info","Eintritt 200 Baht, bar"),("info","Ab 08:00 geöffnet")],P["cave"]),
-  ("13:00","Mittagessen in Bang Pu","Yok Sod Seafood liegt an der Straße kurz vor Bang Pu, mit Fisch direkt von den Booten vor Ort. Geöffnet ca. 9:30–18 Uhr.",[],P["yoksod"]),
-  ("14:30","Aussichtspunkt Khao Daeng","Bekanntester Aussichtspunkt im Park, Rundumblick über Dörfer, Strand und Berge.",[("info","Letzter Einlass 15:30")],P["kd"]),
-  ("16:30","Bootstour Khlong Khao Daeng","Eine Stunde mit dem Boot durch die Mangroven ab Wat Khao Daeng, am schönsten 16:30–17:00.",[("info","Zuletzt ca. 500 Baht")],P["watkd"]),
-  ("18:30","Zurück in Hua Hin","Abendessen in der Stadt.",[],H),
+  ("12:30","Mittagessen in Bang Pu","Yok Sod Seafood liegt an der Straße kurz vor Bang Pu, mit Fisch direkt von den Booten vor Ort. Geöffnet ca. 9:30–18 Uhr.",[],P["yoksod"]),
+  ("14:00","Aussichtspunkt Khao Daeng","Bekanntester Aussichtspunkt im Park, Rundumblick über Dörfer, Strand und Berge. Steiler, steiniger Pfad, ca. 20–30 Minuten hoch.",[("info","Letzter Einlass ca. 15:00, spätestens dann los")],P["kd"]),
+  ("15:30","Bootstour Khlong Khao Daeng","Knapp eine Stunde mit dem Boot ab Wat Khao Daeng durch Mangroven und Kalkfelsen bis zur Mündung ins Meer.",[("info","Boote fahren ca. 8:00–16:30, daher spätestens 15:30 los"),("info","500 Baht pro Boot (bis 6 Personen), bar")],P["watkd"]),
+  ("ca. 17:45","Zurück in Hua Hin","Abendessen in der Stadt.",[],H),
  ],route=([H,P["cave"],P["kd"],P["watkd"],H],[])),
  dict(id="h05",tab="Di 05.01.",date="2027-01-05",title="Di 05.01. · Mit dem Zug nach Khao Sok",intro="Mit dem Tageszug in den Süden, abends ins Caligo Resort am Stausee.",stations=[
   ("09:30","Check-out Maven","Der Bahnhof liegt nur ein paar Hundert Meter entfernt, mit Gepäck geht auch ein Tuk-Tuk.",[],H),
@@ -75,7 +75,8 @@ LEGS = {
    [("Bolt oder Grab", "ca. 10 Min", "ca. 120–180 Baht"), ("Songthaew, falls eins kommt", "ca. 15 Min", "ca. 40 Baht zu zweit")]),
  ],
  "h04": [
-  ("Maven → Bang Pu", "Fahrer, ca. 1 Stunde", H, P["bangpu"], "d", "fahrer", DRV),
+  ("Maven → Bang Pu", "Fahrer, ca. 1 Stunde", H, P["bangpu"], "d", "fahrer", "Im Nationalpark gibt es keine Öffis und kaum Bolt oder Grab. Stückweise per Taxi ist nicht günstiger: Hin und zurück kostet etwa so viel wie der Fahrer, und im Park kommt ihr nicht von Ort zu Ort.",
+   [("Fahrer ganzer Tag", "ca. 1 Std. pro Strecke", "ca. 2.000–2.600 Baht pro Auto"), ("Taxi nur Hinfahrt", "ca. 1 Std.", "ca. 1.000 Baht, danach festsitzen")]),
   ("Bang Pu → Höhle", "zu Fuß", P["bangpu"], P["cave"], "w", "fuss", "15 Min am Strand entlang und über die Landzunge, dann 30–45 Min steile Treppen. Alternativ bringen Longtail-Boote von Bang Pu zum Strand Laem Sala, dann bleiben nur die Treppen."),
   ("Bang Pu → Yok Sod Seafood", "Fahrer", P["bangpu"], P["yoksod"], "d", "fahrer", DRV),
   ("Yok Sod → Khao Daeng", "Fahrer", P["yoksod"], P["kd"], "d", "fahrer", DRV),

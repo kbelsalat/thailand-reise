@@ -19,20 +19,20 @@ groups=[
  ("Bald reservieren: Bangkok & Hua Hin",[
   ("sala","Fr 01.01., ca. 17:30","Sala Rattanakosin Rooftop: Tisch zum Sonnenuntergang","Die Rooftop-Bar hat eine eigene Reservierung, getrennt vom Restaurant. Mit Anzahlung, die bei Storno unter 24 Std. verfällt; Tisch für 2 Std., 15 Min Kulanz. Sonst LINE „sala rattanakosin“ oder +66 2622 1388","open","https://www.tablecheck.com/salarattanakosin-rooftop-bar/reserve","Rooftop-Bar auf TableCheck"),
   ("gp","Sa 02.01.","Großer Palast: Tickets","Online bis zu einen Monat vorher, Ticketverkauf bis 15:30. Kurz vorher Schließtage prüfen","open","https://www.royalgrandpalace.th/en","Offizielle Seite"),
-  ("drv","Mo 04.01.","Fahrer für Sam Roi Yot (ganzer Tag)","Am einfachsten über das Maven. Preis und Wartezeit vorher absprechen","open",None,None),
+  ("drv","Mo 04.01.","Fahrer für Sam Roi Yot (ganzer Tag)","Richtwert ca. 2.000–2.600 Baht pro Auto (ca. 55–70 €), Benzin inklusive, ca. 8:45–17:45. Eintritt 200 Baht p. P. und Boot 500 Baht extra. Am einfachsten über das Maven","open",None,None),
  ]),
  ("Bald reservieren: Khao Sok",[
   ("taxi","Di 05.01., ca. 16:45","Taxi Bahnhof Surat Thani → Caligo Resort","Auf 12Go ab ca. 38 € pro Auto, ca. 55 Min. Zugnummer SP43 angeben","open",taxi,"12Go für den 05.01."),
-  ("boat","Mi 06.01., 07:30","Privates Longtail auf dem Cheow-Lan-See (ca. 4 Std.)","Über das Caligo oder online. Fahrt zum Pier und zurück gleich mit anfragen","open",None,None),
+  ("boat","Mi 06.01., 07:30","Privates Longtail auf dem Cheow-Lan-See (ca. 4 Std.)","Am Pier ca. 2.000 Baht für 2 Std., 2.800 für 3 Std. pro Boot, 4 Std. geschätzt ca. 3.500 (online ca. 160–185 USD). Dazu 300 Baht Nationalpark + 40 Baht Pier p. P. Über das Caligo, Fahrt zum Pier gleich mit anfragen","open",None,None),
   ("ksan","Mi 06.01., ca. 12:30","Transfer Caligo → Ao Nang","Taxi ab Hotel ab ca. 73 € pro Auto oder Minivan 12:15/13:00 ab ca. 19 € pro Person","open","https://12go.asia/en/travel/cheow-lan-lake-pier/ao-nang?date=2027-01-06&people=2","12Go für den 06.01."),
  ]),
  ("Später: Krabi, Inseln, Rückreise",[
   ("an","06.–14.01.","Unterkünfte Krabi-Region (8 Nächte)","Ao Nang, Railay, Koh Phi Phi: Aufteilung noch offen. Ca. 100 € pro Nacht","open",None,None),
   ("hong","Fr 08.01. oder So 10.01.","Tagestour Koh Hong oder Phang Nga","Eins von beiden reicht, beide sind Kalkfelsen und Lagunen","opt",None,None),
   ("maya","Auf Phi Phi, früh","Privates Longtail: Maya Bay & Pileh Lagoon zum Sonnenaufgang","Maya Bay ist von 1. Oktober bis 31. Juli offen, Baden dort verboten","open",None,None),
-  ("ferry2","Do 14.01.","Transfer nach Koh Lanta","Fähre oder Minivan, je nachdem wo ihr vorher seid","open",None,None),
+  ("ferry2","Do 14.01.","Transfer nach Koh Lanta","Ab Ao Nang (Schätzung): Privattaxi bis zum Hotel ca. 2.500 Baht pro Auto, ca. 2,5 Std.; Speedboot ca. 850 Baht p. P., ca. 2 Std., legt in Saladan an wie euer Hotel; Minivan ca. 300–550 Baht p. P., ca. 3 Std. Ab Phi Phi nur Fähre oder Speedboot","open",None,None),
   ("rok","14.–17.01.","Tagestour Koh Rok & Koh Haa","Optional, Schnorcheln","opt",None,None),
-  ("kbv","So 17.01., ca. 13:00","Transfer Koh Lanta → Flughafen Krabi","Ca. 2–2,5 Std. mit zwei kurzen Autofähren, Flug geht um 17:20","open",None,None),
+  ("kbv","So 17.01., ca. 13:00","Transfer Koh Lanta → Flughafen Krabi","Privattaxi ca. 2.400–2.800 Baht pro Auto inkl. Autofähren (ca. 65–75 €), ca. 2 Std. Sammel-Van ab ca. 350 Baht p. P., aber feste Zeiten: für den Flug um 17:20 lieber privat","open",None,None),
   ("bkk2","17.–18.01.","Hotel Bangkok (1 Nacht)","Am besten mit gutem Weg nach Suvarnabhumi, z. B. an der Airport Rail Link","open",None,None),
  ]),
 ]
