@@ -12,6 +12,7 @@ groups=[
   ("hh","03.–05.01.","Hotel Hua Hin: Maven Stylish Hotel","120/99 Petchkasem Rd","ok",None,None),
   ("zug","Di 05.01., 10:36","Zug SP43 Hua Hin → Surat Thani","Ankunft 16:20 am Bahnhof Surat Thani (Phun Phin)","ok",None,None),
   ("cal","05.–06.01.","Hotel Khao Sok: Caligo Resort (1 Nacht)","299/7 Moo 5, Khao Phang, Ban Ta Khun · nah am Bootspier","ok",None,None),
+  ("sor","06.–07.01.","Hotel Ao Nang: Aonang Silver Orchid Resort (1 Nacht)","672 Moo 2, Ao Nang · Check-in ab 14:00, Check-out bis 12:00","ok",None,None),
   ("lan","14.–17.01.","Hotel Koh Lanta: Oasis Yoga (3 Nächte)","215 Moo 3, Saladan, Koh Lanta","ok",None,None),
   ("fl1","So 17.01., 17:20","Flug Krabi → Bangkok Suvarnabhumi","Ankunft 18:50","ok",None,None),
   ("fl2","Mo 18.01., 20:50","Rückflug ab Bangkok Suvarnabhumi","Ca. 3 Stunden vorher am Flughafen sein","ok",None,None),
@@ -26,7 +27,7 @@ groups=[
   ("ksan","Mi 06.01., ca. 12:30","Transfer Caligo → Ao Nang","Taxi ab Hotel ab ca. 73 € pro Auto oder Minivan 12:15/13:00 ab ca. 19 € pro Person","open","https://12go.asia/en/travel/cheow-lan-lake-pier/ao-nang?date=2027-01-06&people=2","12Go für den 06.01."),
  ]),
  ("Später: Krabi, Inseln, Rückreise",[
-  ("an","06.–14.01.","Unterkünfte Krabi-Region (8 Nächte)","Ao Nang, Railay, Koh Phi Phi: Aufteilung noch offen. Ca. 100 € pro Nacht","open",None,None),
+  ("an","07.–14.01.","Unterkünfte Krabi-Region (7 Nächte)","Railay, Koh Phi Phi oder weiter in Ao Nang: Aufteilung noch offen. Ca. 100 € pro Nacht","open",None,None),
   ("hong","Fr 08.01. oder So 10.01.","Tagestour Koh Hong oder Phang Nga","Eins von beiden reicht, beide sind Kalkfelsen und Lagunen","opt",None,None),
   ("maya","Auf Phi Phi, früh","Privates Longtail: Maya Bay & Pileh Lagoon zum Sonnenaufgang","Maya Bay ist von 1. Oktober bis 31. Juli offen, Baden dort verboten","open",None,None),
   ("ferry2","Do 14.01.","Transfer nach Koh Lanta","Ab Ao Nang (Schätzung): Privattaxi bis zum Hotel ca. 2.500 Baht pro Auto, ca. 2,5 Std.; Speedboot ca. 850 Baht p. P., ca. 2 Std., legt in Saladan an wie euer Hotel; Minivan ca. 300–550 Baht p. P., ca. 3 Std. Ab Phi Phi nur Fähre oder Speedboot","open",None,None),

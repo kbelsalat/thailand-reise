@@ -43,14 +43,16 @@ PHIDON = [(7.786, 98.769), (7.779, 98.786), (7.762, 98.791), (7.747, 98.783), (7
 PHILEH = [(7.701, 98.768), (7.696, 98.776), (7.681, 98.774), (7.668, 98.769), (7.672, 98.760), (7.688, 98.761)]
 
 STAYS = [
-    dict(id="bkk", name="Bangkok", ll=BKK, n="3+1", dates="31.12.–03.01.", hotel="Amanta Hotel & Residence Ratchada", st="ok", link="bangkok.html", part="Teil 1",
+    dict(id="bkk", name="Bangkok", ll=BKK, n="3+1", dates="31.12.–03.01.", mapdates="31.12.–03.01. · 17.–18.01.", hotel="Amanta Hotel & Residence Ratchada", st="ok", link="bangkok.html", part="Teil 1",
          hl="Silvester im Culture Cafe, Wat Pho, Wat Arun, Großer Palast, Chatuchak", nights=3, fr="2026-12-31", to="2027-01-03"),
     dict(id="hh", name="Hua Hin", ll=HH, n="2", dates="03.–05.01.", hotel="Maven Stylish Hotel", st="ok", link="hua-hin.html", part="Teil 2",
          hl="Ausflug nach Sam Roi Yot mit Phraya-Nakhon-Höhle", nights=2, fr="2027-01-03", to="2027-01-05"),
     dict(id="ks", name="Khao Sok", ll=CAL, n="1", dates="05.–06.01.", hotel="Caligo Resort", st="ok", link="khao-sok.html", part="Teil 3",
          hl="Longtail-Tour auf dem Cheow-Lan-See", nights=1, fr="2027-01-05", to="2027-01-06"),
-    dict(id="an", name="Ao Nang & Inseln", map="Ao Nang", ll=AON, n="8", dates="06.–14.01.", hotel="Ao Nang, Railay, Koh Phi Phi: Aufteilung und Unterkünfte noch offen", st="open", link=None, part=None,
-         hl="Railay, Koh Phi Phi mit Maya Bay, Koh Hong oder Phang Nga", nights=8, fr="2027-01-06", to="2027-01-14"),
+    dict(id="an", name="Ao Nang", map="Ao Nang", ll=AON, n="1+7", dates="06.–07.01.", mapdates="06.–14.01.", hotel="Aonang Silver Orchid Resort, 672 Moo 2", st="ok", link=None, part=None,
+         hl="Ankommen, abends an die Strandpromenade", nights=1, fr="2027-01-06", to="2027-01-07"),
+    dict(id="kr", name="Krabi-Region & Inseln", ll=AON, n="7", dates="07.–14.01.", hotel="Railay, Koh Phi Phi oder weiter in Ao Nang: Aufteilung und Unterkünfte noch offen", st="open", link=None, part=None,
+         hl="Railay, Koh Phi Phi mit Maya Bay, Koh Hong oder Phang Nga", nights=7, fr="2027-01-07", to="2027-01-14"),
     dict(id="lan", name="Koh Lanta", ll=LAN, n="3", dates="14.–17.01.", hotel="Oasis Yoga, 215 Moo 3, Saladan", st="ok", link=None, part=None,
          hl="Yoga und Entspannen, optional Koh Rok", nights=3, fr="2027-01-14", to="2027-01-17"),
     dict(id="bkk2", name="Bangkok", ll=BKK, n="1", dates="17.–18.01.", hotel="Hotel noch offen", st="open", link=None, part=None,
@@ -78,6 +80,7 @@ LEGS = [
 MODES = [("flight", "Flug"), ("road", "Straße"), ("train", "Zug"), ("boat", "Boot"), ("open", "Offen")]
 km_mode = {m: sum(l["km"] for l in LEGS if (l["mode"] if l["mode"] != "trip" else "road") == m) for m, _ in MODES}
 TOTAL = sum(km_mode.values())
+ST = {s["id"]: s for s in STAYS}
 NIGHTS = sum(s["nights"] for s in STAYS)
 BOOKED = sum(1 for s in STAYS if s["st"] == "ok")
 
@@ -117,7 +120,7 @@ def stay_pin(s, P, side, dy=0, r=12, sub=True):
     anc = "start" if side == "r" else "end"
     num = s["n"]
     fs = 12 if len(num) < 3 else 10
-    subl = f'<text class="sl" x="{tx:.1f}" y="{y + dy + 14:.1f}" text-anchor="{anc}">{E(s["dates"] if s["id"] != "bkk" else "31.12.–03.01. · 17.–18.01.")}</text>' if sub else ""
+    subl = f'<text class="sl" x="{tx:.1f}" y="{y + dy + 14:.1f}" text-anchor="{anc}">{E(s.get("mapdates", s["dates"]))}</text>' if sub else ""
     return (f'<a href="#t-{s["id"]}" class="stay" data-stay="{s["id"]}"><circle class="pulse" cx="{x:.1f}" cy="{y:.1f}" r="{r}"/>'
             f'<circle class="pin st-{s["st"]}" cx="{x:.1f}" cy="{y:.1f}" r="{r}"/>'
             f'<text class="pn" x="{x:.1f}" y="{y + 4:.1f}" font-size="{fs}">{num}</text>'
@@ -156,8 +159,8 @@ main_svg = f'''<svg class="map" viewBox="0 0 {gm["W"]} {gm["H"]}" role="img" ari
 {"".join(leg_svg(l, PM, l["id"] not in ("l5", "l8", "l9")) for l in LEGS)}
 {place("Surat Thani", SST, PM)}<g class="town"><circle cx="{PM(*BKKAIR)[0]:.1f}" cy="{PM(*BKKAIR)[1]:.1f}" r="3"/></g>
 {hl("Sam Roi Yot · Ausflug", SRY, PM)}
-{stay_pin(STAYS[0], PM, "l", 2)}{stay_pin(STAYS[1], PM, "r", -2)}{stay_pin(STAYS[2], PM, "l", -6, sub=True)}
-{hl("Koh Phi Phi", PP, PM, "l")}{stay_pin(STAYS[3], PM, "l", -10, r=10)}{stay_pin(STAYS[4], PM, "r", 4, r=10)}
+{stay_pin(ST["bkk"], PM, "l", 2)}{stay_pin(ST["hh"], PM, "r", -2)}{stay_pin(ST["ks"], PM, "l", -6, sub=True)}
+{hl("Koh Phi Phi", PP, PM, "l")}{stay_pin(ST["an"], PM, "l", -10, r=11)}{stay_pin(ST["lan"], PM, "r", 4, r=10)}
 </svg>'''
 
 # ---------- Detailkarte Krabi & Inseln ----------
@@ -179,11 +182,11 @@ inset_svg = f'''<svg class="map" viewBox="0 0 {gi["W"]} {gi["H"]}" role="img" ar
 <text class="ll" x="{fx - 6:.1f}" y="{fy + 16:.1f}" text-anchor="end">Flug nach Bangkok</text>
 <g class="town"><circle cx="{kx:.1f}" cy="{ky:.1f}" r="3"/><text x="{kx + 7:.1f}" y="{ky + 4:.1f}">Flughafen Krabi</text></g>
 {hl("Railay", RAIL, PI, "r", dy=12)}{hl("Koh Hong", HONG, PI, "l", True)}{hl("Koh Phi Phi", PP, PI, "l", dy=0)}{hl("Maya Bay & Pileh", MAYA, PI, "l", dy=12)}{hl("Koh Rok", ROK, PI, "r", True)}
-{stay_pin(STAYS[3], PI, "l", -4, r=13)}{stay_pin(STAYS[4], PI, "r", 0, r=13)}
+{stay_pin(ST["an"], PI, "l", -4, r=13)}{stay_pin(ST["lan"], PI, "r", 0, r=13)}
 </svg>'''
 
 # ---------- Zeitleiste ----------
-order = ["bkk", "l1", "hh", "l2", "l3", "l4", "ks", "l5", "l6", "an", "l8", "lan", "l9", "l10", "bkk2"]
+order = ["bkk", "l1", "hh", "l2", "l3", "l4", "ks", "l5", "l6", "an", "kr", "l8", "lan", "l9", "l10", "bkk2"]
 S = {s["id"]: s for s in STAYS}; LG = {l["id"]: l for l in LEGS}
 tl = ""
 for k in order:

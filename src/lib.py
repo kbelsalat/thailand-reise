@@ -72,7 +72,7 @@ LABELS = {
     "Khao Daeng Viewpoint Sam Roi Yot": "Aussicht Khao Daeng", "Wat Khao Daeng Sam Roi Yot": "Bootstour Khao Daeng",
     "Surat Thani Railway Station Phun Phin": "Bahnhof Surat Thani", "Caligo Resort Ban Ta Khun Surat Thani": "Caligo Resort",
     "Cheow Lan Lake Pier Ratchaprapha Ban Ta Khun": "Cheow Lan Pier", "Khao Sam Kloe Cheow Lan Lake": "Khao Sam Kloe",
-    "Ao Nang Beach Krabi": "Ao Nang",
+    "Ao Nang Beach Krabi": "Ao Nang", "Aonang Silver Orchid Resort Krabi": "Silver Orchid",
 }
 
 

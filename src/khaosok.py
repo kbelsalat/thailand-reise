@@ -5,10 +5,10 @@ H = "Caligo Resort Ban Ta Khun Surat Thani"
 PIER = "Cheow Lan Lake Pier Ratchaprapha Ban Ta Khun"
 SAMKLOE = "Khao Sam Kloe Cheow Lan Lake"
 RAFT = "Cheow Lan Lake floating raft house"
-AONANG = "Ao Nang Beach Krabi"
+AONANG = "Aonang Silver Orchid Resort Krabi"
 SLL = "8.9767,98.8288"
 
-C = {H: (8.97667, 98.82879), PIER: (8.97304, 98.81214, "ca."), SAMKLOE: (8.99704, 98.70885, "ca."), AONANG: (8.03210, 98.82255, "ca.")}
+C = {H: (8.97667, 98.82879), PIER: (8.97304, 98.81214, "ca."), SAMKLOE: (8.99704, 98.70885, "ca."), AONANG: (8.03499, 98.83015)}
 
 days = [
  dict(id="k06", tab="Mi 06.01.", date="2027-01-06", title="Mi 06.01. · Cheow-Lan-See & weiter nach Ao Nang",
@@ -29,13 +29,13 @@ days = [
     [("info", "Late Check-out bis 12:30 fragen, dann bleibt Zeit zum Duschen")], H),
    ("12:30", "Abfahrt nach Ao Nang", "Mit dem Taxi ab Hotel ca. 1:45 bis 2 Stunden. Günstiger ist der Minivan um 12:15 oder 13:00 ab einem Büro nahe dem Pier, mit Stopps ca. 2,5 bis 3 Stunden.",
     [("res", "Taxi oder Minivan buchen"), ("info", "Ankunft mit Taxi ca. 14:30, mit Minivan ca. 15:30–16:00")], H),
-   ("ca. 14:30", "Ankunft Ao Nang", "Einchecken, abends an die Strandpromenade. Die Unterkunft tragen wir ein, sobald sie gebucht ist.",
-    [("res", "Unterkunft ab 06.01. buchen")], AONANG),
+   ("ca. 14:30", "Aonang Silver Orchid Resort", "Erste Nacht in Ao Nang. Bis zum Strand sind es ca. 1–1,3 km, gut 15 Minuten zu Fuß. Abends an die Strandpromenade.",
+    [("ok", "Gebucht 06.–07.01."), ("info", "Check-in ab 14:00, Check-out bis 12:00"), ("info", "672 Moo 2, Ao Nang")], AONANG),
   ],
   route=([H, PIER, H, AONANG],
    [("Caligo → Cheow Lan Pier", "Hotel-Shuttle oder Taxi", H, PIER, "d", "shuttle", "Öffis gibt es hier nicht. Ca. 2 km, 5–10 Minuten. Gäste berichten, dass das Caligo sie zum Pier fährt, sonst organisiert es ein Taxi."),
     ("Cheow Lan Pier → Caligo", "Hotel-Shuttle oder Taxi", PIER, H, "d", "shuttle", "Wie auf dem Hinweg. Abholzeit vorher mit dem Hotel ausmachen, z. B. 11:30."),
-    ("Caligo → Ao Nang", "Taxi oder Minivan", H, AONANG, "d", "van", "Bus mit Umsteigen lohnt sich nicht. Am bequemsten ist ein Privattaxi ab Hotel: auf 12Go ab ca. 73 € pro Auto, ca. 1:45 bis 2 Stunden, Abfahrt frei wählbar. Günstiger ist der Minivan um 12:15 oder 13:00 für ca. 19–22 € pro Person, er bringt euch bis zum Hotel in Ao Nang. Er startet am Pier bzw. an einem Büro in der Nähe und lässt laut Bewertungen manchmal in Krabi umsteigen.",
+    ("Caligo → Silver Orchid", "Taxi oder Minivan", H, AONANG, "d", "van", "Bus mit Umsteigen lohnt sich nicht. Am bequemsten ist ein Privattaxi ab Hotel bis vor die Tür des Silver Orchid: auf 12Go ab ca. 73 € pro Auto, ca. 1:45 bis 2 Stunden, Abfahrt frei wählbar. Günstiger ist der Minivan um 12:15 oder 13:00 für ca. 19–22 € pro Person, er bringt euch bis zum Hotel in Ao Nang. Er startet am Pier bzw. an einem Büro in der Nähe und lässt laut Bewertungen manchmal in Krabi umsteigen.",
      [("Privattaxi", "ca. 1:45–2 Std.", "ab ca. 73 € pro Auto"), ("Minivan 12:15 oder 13:00", "ca. 2,5–3 Std. mit Stopps", "ca. 38–44 € zu zweit")])],
    "Vom Caligo zum Pier und zurück, dann nach Ao Nang. Die Bootstour selbst ist nicht Teil der Route")),
 ]
@@ -52,7 +52,7 @@ for d in days:
 
 TIP = ('<p class="tip"><b>Gut zu wissen am Stausee</b>Bargeld schon in Surat Thani holen: Am Damm gibt es kaum Geldautomaten, und Nationalparkgebühr, Floßhaus und Extras im Caligo zahlt ihr bar. '
        'Für das Boot: Badesachen, Sonnencreme, Mückenschutz, Jacke für den Morgen und ein wasserdichter Beutel. Rund um Neujahr laufen Transfers oft verspätet, also mit Puffer planen.</p>'
-       '<p class="tip"><b>Was sich am Plan geändert hat</b>Khao Sok hat nur noch eine Nacht (05.–06.01. im Caligo). Ab 06.01. geht es in die Gegend um Krabi mit Ao Nang, Railay und Koh Phi Phi. Die Aufteilung folgt, ab 14.01. seid ihr im Oasis Yoga auf Koh Lanta.</p>')
+       '<p class="tip"><b>Was sich am Plan geändert hat</b>Khao Sok hat nur noch eine Nacht (05.–06.01. im Caligo). Am 06.01. geht es weiter nach Ao Nang, erste Nacht im Aonang Silver Orchid Resort. Ab 07.01. folgen Railay und Koh Phi Phi, die Aufteilung kommt noch. Ab 14.01. seid ihr im Oasis Yoga auf Koh Lanta.</p>')
 todosec = '<section id="todo" class="day"><h2>Reservierungen</h2><p class="intro">Was gebucht ist und was noch reserviert werden muss, für die ganze Reise.</p><p><a class="big" href="reservierungen.html">Zur Reservierungsliste →</a></p></section>'
 
 out = page(dict(title="Thailand Teil 3 – Khao Sok",
@@ -61,6 +61,6 @@ out = page(dict(title="Thailand Teil 3 – Khao Sok",
     nav="ks", part="Teil 3 von unserer Thailand-Reise", h1="Khao Sok & Cheow-Lan-See",
     sub="06.01.2027 · Jeder Ort und jede Etappe öffnet direkt in Google Maps oder Apple Maps.",
     sll=SLL, hotel=H, days=days, C=C, tip=TIP, extra=todosec, extra_tabs=[("todo", "Reservierungen")],
-    footer="Teil 4 (Ao Nang) folgt, sobald die Unterkunft feststeht."))
+    footer="Teil 4 (Krabi-Region) folgt, sobald die Unterkünfte ab 07.01. feststehen."))
 open("../khao-sok.html", "w").write(out)
 print("khao-sok.html", len(out))
