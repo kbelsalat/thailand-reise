@@ -132,6 +132,34 @@ const fb=()=>{const ta=document.createElement('textarea');ta.value=t;ta.setAttri
 try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,fb);else fb()}catch(_){fb()}});"""
 
 
+# Anstrengung pro Tag (1 = Ruhetag, 10 = sehr anstrengend) und Hintergrund zu Highlights
+def effort_box(eff):
+    if not eff:
+        return ""
+    n, txt = eff
+    lvl = "lo" if n <= 3 else ("mid" if n <= 6 else "hi")
+    seg = "".join(f'<i class="{"on" if i < n else ""}"></i>' for i in range(10))
+    return (f'<div class="eff {lvl}"><p class="eh"><b>Anstrengung {n}/10</b><span class="eb" aria-hidden="true">{seg}</span></p>'
+            f'<p class="et">{E(txt)}</p></div>')
+
+
+def bg_box(bg):
+    txt, links = bg
+    ln = " · ".join(f'<a href="{E(u)}" target="_blank" rel="noopener">{E(t)}</a>' for t, u in links)
+    return f'<details class="bg"><summary>Hintergrund</summary><p>{E(txt)}</p>{("<p class=bl>Mehr: " + ln + "</p>") if ln else ""}</details>'
+
+
+EFF_CSS = """.eff{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:var(--bg);border-left:4px solid var(--ok)}
+.eff.mid{border-left-color:#c98a00}.eff.hi{border-left-color:var(--acc)}
+.eff .eh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+.eff .eb{display:inline-flex;gap:3px}.eff .eb i{width:12px;height:12px;border-radius:3px;background:var(--line)}
+.eff.lo .eb i.on{background:var(--ok)}.eff.mid .eb i.on{background:#c98a00}.eff.hi .eb i.on{background:var(--acc)}
+.eff .et{margin:0;font-size:14px;color:var(--mute)}
+details.bg{margin:8px 0 2px 40px;font-size:14px}
+details.bg summary{cursor:pointer;font-weight:700;color:var(--acc);min-height:32px;display:flex;align-items:center}
+details.bg p{margin:4px 0 6px}details.bg .bl{color:var(--mute)}details.bg a{color:var(--ink)}"""
+
+
 def topnav(cur):
     items = [("ov", "index.html", "Übersicht"), ("bk", "bangkok.html", "Teil 1 · Bangkok"), ("hh", "hua-hin.html", "Teil 2 · Hua Hin"), ("ks", "khao-sok.html", "Teil 3 · Khao Sok"), ("kr", "krabi.html", "Teil 4 · Krabi"), ("res", "reservierungen.html", "Reservierungen")]
     return '<p class="top">' + "".join(f'<a href="{h}"{" aria-current=\"page\"" if k == cur else ""}>{t}</a>' for k, h, t in items) + THEME_BTN + "</p>"
@@ -141,6 +169,7 @@ def page(cfg):
     """cfg: title, search, desc, nav, part, h1, sub, sll, hotel, days, C, tip, extra (html), extra_tabs, footer"""
     C, sll, H = cfg["C"], cfg["sll"], cfg["hotel"]
     secs = []
+    BG, bgs = cfg.get("bg", {}), set()
     for d in cfg["days"]:
         pts, num = [], 0
         st_html, shown = "", set()
@@ -153,7 +182,9 @@ def page(cfg):
                 la, lo = C[q][:2]
                 pts.append(dict(t="h" if ish else "s", l=badge, n=n, b=LABELS.get(q) or short(n), la=la, lo=lo, g=g(q), a=a(q, sll), x=len(C[q]) > 2))
             st_html += (f'<li><div class="row"><span class="nr{" h" if ish else ""}" aria-hidden="true">{badge}</span><div class="tx"><b>{("<time>" + E(t) + "</time> ") if t else ""}{E(n)}</b><span>{E(s)}</span></div>'
-                        f'{btns(g(q), a(q, sll))}</div>{chips(nt)}{addr_box(q, not any("Check" in x for _, x in nt)) if q in ADDR and q not in shown else ""}</li>')
+                        f'{btns(g(q), a(q, sll))}</div>{chips(nt)}{bg_box(BG[q]) if q in BG and q not in bgs else ""}{addr_box(q, not any("Check" in x for _, x in nt)) if q in ADDR and q not in shown else ""}</li>')
+            if q in BG:
+                bgs.add(q)
             if q in ADDR:
                 shown.add(q)
         food_html = ""
@@ -197,7 +228,7 @@ def page(cfg):
                        f'{oh}{("<p class=how>" + E(how) + "</p>") if how else ""}</li>')
             rt = (f'<div class="route"><div class="row"><div class="tx"><b>Gesamtroute des Tages</b><span>{E(rlab)}</span></div>{btns(gdir(stops), adir(stops, "d"))}</div>'
                   f'<details><summary>Etappen: Zeit und Preis je Option ({len(legs)})</summary><ul>{lg}</ul></details></div>')
-        secs.append(f'<section id="{d["id"]}" class="day"><h2>{E(d["title"])}</h2><p class="intro">{E(d["intro"])}</p>{mp}{rt}<ul class="st">{st_html}</ul>{food_html}</section>')
+        secs.append(f'<section id="{d["id"]}" class="day"><h2>{E(d["title"])}</h2><p class="intro">{E(d["intro"])}</p>{effort_box(d.get("effort"))}{mp}{rt}<ul class="st">{st_html}</ul>{food_html}</section>')
     tabs = [("alle", "Alle")] + [(d["id"], d["tab"]) for d in cfg["days"]] + cfg.get("extra_tabs", [])
     dates = {d["id"]: d["date"] for d in cfg["days"] if d.get("date")}
     return f'''<!DOCTYPE html>
@@ -271,6 +302,7 @@ details li{{padding:10px 0;border-top:1px solid var(--line)}}
 :root[data-theme=dark] .leaflet-tile-pane{{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6)}}
 footer{{color:var(--mute);font-size:13px;margin-top:24px}}
 {ADDR_CSS}
+{EFF_CSS}
 a.big{{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:12px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700}}
 </style>
 {topnav(cfg["nav"])}<header><p class="part">{E(cfg["part"])}</p><h1>{E(cfg["h1"])}</h1><p class="sub">{E(cfg["sub"])}</p></header>

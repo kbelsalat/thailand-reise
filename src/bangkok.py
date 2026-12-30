@@ -12,7 +12,7 @@ days=[
   ("","Amanta Hotel & Residence Ratchada","Unser Hotel, 77/88 Ratchadaphisek Rd, Din Daeng. 5 Minuten zu Fuß zur MRT Thailand Cultural Centre.",[("info","Check-in ab 14 Uhr, Check-out bis 12 Uhr")],H),
   ("","MRT Thailand Cultural Centre","Unsere Station, Blue Line. Ausgang 3 führt zum Train Night Market, Ausgang 4 zu Jodd Fairs.",[],P["mrt"]),
  ],route=None),
- dict(id="d31",tab="Do 31.12.",date="2026-12-31",title="Do 31.12. · Onsen, Mall, Silvester",intro="Entspannt in den Tag, abends Silvester im Culture Cafe.",stations=[
+ dict(id="d31",effort=(3,"Ca. 3–4 km zu Fuß, viel Entspannung im Onsen. Anstrengend wird nur die lange Silvesternacht bis ca. 1 Uhr."),tab="Do 31.12.",date="2026-12-31",title="Do 31.12. · Onsen, Mall, Silvester",intro="Entspannt in den Tag, abends Silvester im Culture Cafe.",stations=[
   ("11:15","Abfahrt Hotel","Per Bolt direkt zum Yunomori, ca. 20–30 Minuten und ca. 100–150 Baht. Mit der Bahn: MRT bis Sukhumvit, BTS eine Station bis Phrom Phong, dann zu Fuß, ca. 40 Minuten und ca. 85 Baht zu zweit.",[],H),
   ("12:00","Yunomori Onsen & Spa","Japanisches Onsen mit Thai-Massage im A-Square, Sukhumvit Soi 26. Täglich 10–24 Uhr.",[("ok","Massage reserviert"),("info","Badesachen sind im Badebereich nicht erlaubt"),("info","Onsen vor Spa-Behandlungen, Thai-Massage ist die Ausnahme")],P["yun"]),
   ("15:30","EmQuartier / Emporium","Große Malls direkt an der BTS Phrom Phong, gut für SIM, Hüllen und Handy-Zubehör.",[],P["emq"]),
@@ -21,7 +21,7 @@ days=[
   ("22:00","Culture Cafe – Silvester","Club in der 249 Thanon Samsen, Phra Nakhon.",[("ok","Ticket geklärt")],P["cc"]),
   ("ca. 01:00","Heimweg","Von der MRT Sam Yot fährt die Blue Line direkt bis Thailand Cultural Centre, zur Station kurz per Tuk-Tuk. Oder direkt Bolt, in der Silvesternacht mit Aufpreis.",[("info","MRT und BTS fahren an Silvester bis 2 Uhr"),("info","Bolt und Grab sind um Mitternacht teuer und langsam")],P["samyot"]),
  ],route=([H,P["yun"],P["emq"],H,P["cc"],H],[])),
- dict(id="d01",tab="Fr 01.01.",date="2027-01-01",title="Fr 01.01. · Fluss & Tempel",intro="Der Große Palast ist heute zu. Dafür Lumpini, Bootsfahrt, Wat Pho, Wat Arun, Blumenmarkt und Sonnenuntergang auf dem Sky Park. Für Tempel Schultern und Knie bedecken und Bargeld dabeihaben.",stations=[
+ dict(id="d01",effort=(7,"Ca. 10–12 km zu Fuß: Runde im Lumpini, die Tempelanlagen, abends 2 km durch Little India nach Chinatown. Mittags heiß, am Prang des Wat Arun steile Stufen. Zum Durchatmen: Bootsfahrt und Sonnenuntergang auf dem Sky Park."),tab="Fr 01.01.",date="2027-01-01",title="Fr 01.01. · Fluss & Tempel",intro="Der Große Palast ist heute zu. Dafür Lumpini, Bootsfahrt, Wat Pho, Wat Arun, Blumenmarkt und Sonnenuntergang auf dem Sky Park. Für Tempel Schultern und Knie bedecken und Bargeld dabeihaben.",stations=[
   ("11:00","Lumpini Park","Großer Stadtpark mit See und Waranen. Gut zum Ausnüchtern nach Silvester.",[("info","Geöffnet ab 4:30 Uhr"),("info","MRT Lumphini oder Silom")],P["lum"]),
   ("13:00","Sathorn Pier","Bootsfahrt auf dem Chao Phraya flussaufwärts bis Tha Tien. Der Pier liegt direkt an der BTS Saphan Taksin.",[("info","Ticket am Pier, Bargeld")],P["sat"]),
   ("14:00","Wat Pho","Tempel des 46 Meter langen Liegenden Buddha und älteste Massageschule Thailands.",[("info","300 Baht, nur bar"),("info","Geöffnet 08:00–18:30"),("info","In der Halle Schuhe ausziehen"),("info","Thai-Massage vor Ort ohne Reservierung, 30 Min ab 260 Baht")],P["wp"]),
@@ -29,9 +29,9 @@ days=[
   ("16:00","Wat Arun","Tempel der Morgenröte am anderen Ufer. Am Nachmittag ist das Licht am schönsten.",[("info","200 Baht, nur bar"),("info","08:00–18:00, letzter Einlass ca. 17:30")],P["wa"]),
   ("17:15","Blumenmarkt Pak Khlong Talat","Bangkoks Großmarkt für Blumen, rund um die Uhr offen und mit wenig Touristen: Jasmin-Girlanden, Ringelblumen, Berge von Rosen und Orchideen. Am Fluss liegt der Yodpiman River Walk mit Cafés und Restaurants auf der Terrasse.",[("info","Rund um die Uhr, Eintritt frei"),("info","Von Tha Tien ca. 15 Min zu Fuß")],P["pkt"]),
   ("17:45","Chao Phraya Sky Park","Kostenloser Park auf einer nie fertig gebauten Bahnbrücke über den Fluss. Sonnenuntergang über Thonburi, flussaufwärts sieht man den Wat Arun. Die Aussichtsplattform Lan Tawan Ron liegt am Thonburi-Ende.",[("info","Geöffnet 5–20 Uhr, Eintritt frei, keine Reservierung"),("info","Sonnenuntergang ca. 18:00"),("info","Aufgang gleich beim Blumenmarkt, auch mit Aufzug")],P["sky"]),
-  ("19:00","Chinatown Yaowarat","Streetfood-Meile, abends am lebendigsten. Ab MRT Sanam Chai zwei Stationen bis Wat Mangkon, oder ca. 25 Minuten zu Fuß durch Little India (Phahurat).",[],P["yao"]),
+  ("19:00","Chinatown Yaowarat","Streetfood-Meile, abends am lebendigsten. Vom Sky Park ca. 25–30 Minuten zu Fuß durch Little India (Phahurat), sonst 2 Stationen MRT ab Sanam Chai.",[],P["yao"]),
  ],route=([H,P["lum"],P["sat"],P["wp"],P["wa"],P["pkt"],P["sky"],P["yao"],H],[])),
- dict(id="d02",tab="Sa 02.01.",date="2027-01-02",title="Sa 02.01. · Markt & Palast",intro="Morgens Chatuchak, mittags mit der Blue Line direkt zum Großen Palast, abends Khao San.",stations=[
+ dict(id="d02",effort=(9,"Härtester Tag: morgens 10 km joggen, dazu ca. 8 km zu Fuß über den Chatuchak im Gedränge, durch den Großen Palast in der Mittagssonne mit langer Kleidung und weiter zur Khao San. Wenn ihr müde seid: Joggen kürzen oder auslassen."),tab="Sa 02.01.",date="2027-01-02",title="Sa 02.01. · Markt & Palast",intro="Morgens Chatuchak, mittags mit der Blue Line direkt zum Großen Palast, abends Khao San.",stations=[
   ("06:30","Joggen zum Benjakitti Park","Optional. Vom Hotel zu Fuß 5,1 km, im Park eine 2-km-Runde um den See mit Kilometermarken und Trinkbrunnen.",[("info","Park 4:30–22:00 geöffnet"),("info","Vorher Feinstaub (PM2.5) checken")],B),
   ("09:00","Chatuchak Weekend Market","Riesiger Wochenendmarkt mit über 15.000 Ständen. Die MRT Kamphaeng Phet führt direkt hinein.",[("info","Samstag und Sonntag 9–18 Uhr"),("info","Früh hin, ab Mittag heiß und voll"),("info","Bar zahlen, handeln ist normal")],P["jj"]),
   ("12:30","Großer Palast & Wat Phra Kaew","Königspalast mit dem Smaragd-Buddha. Von Kamphaeng Phet fährt die Blue Line direkt bis Sanam Chai.",[("res","Tickets online kaufen, steht auf der Liste"),("info","500 Baht, Ticketverkauf 08:30–15:30, schließt ca. 16:30"),("info","2–3 Stunden einplanen"),("info","Strenge Kleiderordnung: Schultern und Knie bedeckt"),("info","Kurz vorher prüfen, ob wegen Zeremonien geschlossen ist")],P["gp"]),
@@ -41,7 +41,7 @@ days=[
   ("","Jodd Fairs Ratchada","Großer Nachtmarkt mit rund 800 Ständen, vor allem Essen.",[("info","Täglich ca. 17–1 Uhr"),("info","3 Minuten vom MRT-Ausgang 4")],P["jodd"]),
   ("","Train Night Market Ratchada","Nachtmarkt hinter der Esplanade, seit März 2026 wieder geöffnet.",[("info","5 Minuten vom MRT-Ausgang 3")],P["train"]),
  ],route=None),
- dict(id="d03",tab="So 03.01.",date="2027-01-03",title="So 03.01. · Weiter nach Hua Hin",intro="Mit dem Bus nach Hua Hin. Dort geht es mit Teil 2 weiter.",stations=[
+ dict(id="d03",effort=(4,"Reisetag: früh los, 3,5 Std. Bus. Nachmittags ca. 6 km zu Fuß in Hua Hin, u. a. am Strand entlang zum Cicada Market, siehe Teil 2."),tab="So 03.01.",date="2027-01-03",title="So 03.01. · Weiter nach Hua Hin",intro="Mit dem Bus nach Hua Hin. Dort geht es mit Teil 2 weiter.",stations=[
   ("07:45","Bolt zum Südterminal","Busbahnhof Sai Tai Mai im Westen der Stadt. 40–60 Minuten einplanen.",[],P["st"]),
   ("09:00","Bus nach Hua Hin","HPT, Klasse Bus mit Gepäckfach. Ankunft 12:00 am HPT-Büro, das liegt am Nachtmarkt.",[("ok","Gebucht"),("info","Etwa 30 Minuten vorher einchecken")],P["st"]),
   ("12:30","Maven Stylish Hotel Hua Hin","120/99 Petchkasem Rd. Gepäck abgeben, eingecheckt wird meist erst am Nachmittag.",[("ok","Gebucht 03.–05.01.")],P["mav"]),
@@ -82,13 +82,26 @@ food = {
   ("food", "Huai Khwang Nachtmarkt", "Echter Nachbarschaftsmarkt eine MRT-Station weiter. Thai-chinesische Garküchen, Obst, Massagen, bis spät in die Nacht. Lokaler als Jodd Fairs. In der Pracha Rat Bamphen Rd daneben liegt Bangkoks neues Chinatown mit Dumpling-Läden.", [("info", "MRT Huai Khwang")], "Huai Khwang Night Market Bangkok", (13.77765, 100.56849)),
  ],
 }
+# Hintergrund zu Highlights (Fakten aus Wikipedia und Reiseführern, abgeglichen)
+BG = {
+ P["lum"]: ("Bangkoks erster öffentlicher Park. 1925 stellte König Rama VI. dafür königliches Land zur Verfügung, ursprünglich für eine große Ausstellung. Benannt nach Lumbini, dem Geburtsort Buddhas in Nepal. Bekannt für die großen Bindenwarane, die am See unterwegs sind.", [("Wikipedia (en)", "https://en.wikipedia.org/wiki/Lumphini_Park")]),
+ P["wp"]: ("Einer der ältesten Tempel Bangkoks, älter als die Hauptstadt selbst. Rama I. ließ ihn neu und größer aufbauen, seine Asche liegt hier. Der liegende Buddha entstand 1832 unter Rama III.: 46 m lang, 15 m hoch, mit Blattgold überzogen, die Fußsohlen mit Perlmutt eingelegt. Wegen seiner vielen Steininschriften, etwa zu Medizin und Massage, gilt Wat Pho als erste öffentliche Universität Thailands und als Geburtsort der Thai-Massage.", [("Wikipedia (en)", "https://en.wikipedia.org/wiki/Wat_Pho")]),
+ P["wa"]: ("Der Tempel der Morgenröte ist nach Aruna benannt, dem indischen Gott der Morgenröte. Den Tempel gab es schon im 17. Jahrhundert. König Taksin soll hier nach dem Fall Ayutthayas im Morgengrauen angelegt haben und nannte ihn Wat Chaeng, Tempel der Morgenröte. Bis 1784/85 stand hier der Smaragd-Buddha, dann brachte Rama I. ihn über den Fluss in den Wat Phra Kaew. Den zentralen Prang begann Rama II., Rama III. vollendete ihn und ließ ihn mit Porzellanscherben verzieren.", [("Wikipedia (en)", "https://en.wikipedia.org/wiki/Wat_Arun")]),
+ P["sky"]: ("In der Mitte der Phra-Pokklao-Brücke liegt eine Trasse, die für die Lavalin-Hochbahn gebaut wurde. Das Projekt wurde 1992 gestoppt, die Trasse lag fast 30 Jahre brach. Im Juni 2020 öffnete hier ein Park: 280 m lang, 8,5 m breit, mit Aufzügen an beiden Enden.", [("Wikipedia (en)", "https://en.wikipedia.org/wiki/Chao_Phraya_Sky_Park")]),
+ P["yao"]: ("Als Rama I. 1782 den Königspalast baute, mussten die chinesischen Händler, die dort lebten, flussabwärts nach Sampheng ziehen: der Anfang von Chinatown. Die rund 1,5 km lange Yaowarat Road ordnete Rama V. 1891 nach mehreren Großbränden an, gebaut wurde sie 1892–1900. Ihr geschwungener Verlauf soll einem Drachen gleichen und gilt als gutes Zeichen fürs Geschäft.", [("Wikipedia (en)", "https://en.wikipedia.org/wiki/Yaowarat_Road")]),
+ P["pkt"]: ("Der Name heißt „Markt an der Kanalmündung“. Unter Rama I. lag hier ein schwimmender Markt, unter Rama V. ein Fischmarkt, später ein Obst- und Gemüsemarkt. Heute ist es Bangkoks wichtigster Blumenmarkt. Am meisten los ist vor Sonnenaufgang, wenn Boote und Lastwagen die Blumen aus den Provinzen bringen.", [("Wikipedia (en)", "https://en.wikipedia.org/wiki/Pak_Khlong_Talat")]),
+ P["jj"]: ("Der Markt begann 1942 auf dem Sanam Luang vor dem Königspalast. 1982 zog er hierher, weil der Platz für die 200-Jahr-Feier Bangkoks gebraucht wurde. Heute über 15.000 Stände in 27 Abschnitten und rund 200.000 Besucher an einem Wochenende.", [("Wikipedia (en)", "https://en.wikipedia.org/wiki/Chatuchak_Weekend_Market")]),
+ P["gp"]: ("Rama I. ließ den Palast ab 1782 bauen, als er die Hauptstadt von Thonburi auf die andere Flussseite verlegte. Bis 1925 lebten König und Hof hier, heute dient der Palast für Zeremonien. Im Wat Phra Kaew steht der Smaragd-Buddha, Thailands heiligste Buddhafigur. Trotz des Namens ist er aus grünem Jade-Stein geschnitzt.", [("Wikipedia (en)", "https://en.wikipedia.org/wiki/Grand_Palace")]),
+ P["ks"]: ("Khao San heißt geschälter Reis: Die nur gut 400 m lange Straße war früher ein Reismarkt. Ab den 1980ern vermieteten Familien Zimmer an Rucksackreisende, in den 1990ern wurde sie zum bekanntesten Backpacker-Viertel der Welt, verstärkt durch den Roman und Film The Beach.", [("Wikipedia (en)", "https://en.wikipedia.org/wiki/Khaosan_Road")]),
+}
+
 # Etappen: (name, kurz, von, nach, modus, empfehlung, so geht's, optionen[(wie, dauer, preis)])  Preise geschätzt, Bahn für zwei Personen
 Z2 = " zu zweit"
 LEGS = {
  "d31": [
   ("Hotel → Yunomori", "Bolt", H, P["yun"], "d", "bolt", "Mittags an Silvester (Feiertag) ist wenig Verkehr, und das Yunomori liegt tief in der Soi 26, wo keine Bahn hinkommt. Mit der Bahn: MRT 3 Stationen nach Süden bis Sukhumvit, über den Übergang zur BTS Asok, 1 Station bis Phrom Phong, dann 10–15 Min zu Fuß.",
    [("Bolt", "20–30 Min", "ca. 100–150 Baht"), ("MRT + BTS", "ca. 40 Min mit Fußweg", "ca. 85 Baht" + Z2)]),
-  ("Yunomori → EmQuartier", "zu Fuß oder Bolt", P["yun"], P["emq"], "w", "fussgrab", "Gut 1 km die Soi 26 hoch zur Sukhumvit Rd, AROON liegt auf dem Weg. Nach dem Onsen und bei Hitze lieber kurz Bolt.",
+  ("Yunomori → EmQuartier", "zu Fuß", P["yun"], P["emq"], "w", "fuss", "Gut 1 km die Soi 26 hoch zur Sukhumvit Rd, AROON liegt auf dem Weg. Bolt nur, wenn es nach dem Onsen zu heiß ist.",
    [("Zu Fuß", "ca. 15 Min", "kostenlos"), ("Bolt", "ca. 5 Min", "ca. 50–70 Baht")]),
   ("EmQuartier → Hotel", "BTS + MRT", P["emq"], H, "r", "oeffi", "Am späten Nachmittag ist Rushhour, dazu Silvesterverkehr. BTS Phrom Phong (Zugang direkt aus der Mall) 1 Station bis Asok, umsteigen in die MRT Sukhumvit, 3 Stationen nach Norden bis Thailand Cultural Centre.",
    [("BTS + MRT", "ca. 30 Min", "ca. 80 Baht" + Z2), ("Bolt", "40–60 Min im Stau", "ca. 150–250 Baht")]),
@@ -101,7 +114,7 @@ LEGS = {
   ("Hotel → Lumpini Park", "MRT", H, P["lum"], "r", "oeffi", "MRT Blue Line ohne Umsteigen 6 Stationen nach Süden bis Lumphini. Polo Fried Chicken liegt 5 Min vom Park in der Soi Polo.",
    [("MRT", "ca. 20 Min mit Fußweg", "ca. 60 Baht" + Z2), ("Bolt", "15–20 Min", "ca. 100–140 Baht")]),
   ("Lumpini → Sathorn Pier", "Bolt oder MRT + BTS", P["lum"], P["sat"], "d", "beides", "Am Neujahrstag ist wenig Verkehr, mit Bolt ohne Umsteigen. Mit der Bahn: MRT 1 Station bis Si Lom, BTS Sala Daeng 4 Stationen Richtung Bang Wa bis Saphan Taksin, Ausgang 2 zum Pier.",
-   [("Bolt", "ca. 15 Min", "ca. 80–120 Baht"), ("MRT + BTS", "ca. 25 Min", "ca. 95 Baht" + Z2)]),
+   [("Bolt", "ca. 15 Min", "ca. 80–120 Baht"), ("MRT + BTS", "ca. 25 Min", "ca. 95 Baht" + Z2), ("Zu Fuß über die Silom Rd", "ca. 50 Min, ca. 4 km", "kostenlos, mittags heiß")]),
   ("Sathorn Pier → Tha Tien", "Boot", P["sat"], P["tt"], "r", "boot", "Chao Phraya Express mit oranger Flagge flussaufwärts bis Tha Tien (N8), bar am Pier zahlen. Am Feiertag fährt sie evtl. seltener. Dann das Tourist-Boot mit blauer Flagge nehmen: teurer, hält aber auch direkt am Wat Arun.",
    [("Boot, orange Flagge", "20–25 Min", "36 Baht" + Z2)]),
   ("Tha Tien → Wat Pho", "zu Fuß", P["tt"], P["wp"], "w", "fuss", "Ca. 5 Min zu Fuß vom Pier zum Eingang."),
@@ -109,8 +122,8 @@ LEGS = {
   ("Wat Arun → Blumenmarkt", "Fähre + zu Fuß", P["wa"], P["pkt"], "w", "boot", "Querfähre zurück nach Tha Tien, spätestens gegen 17:30 (fährt laut vorsichtigster Quelle bis ca. 18 Uhr). Dann ca. 15 Min zu Fuß die Maha Rat Rd nach Süden.",
    [("Fähre + zu Fuß", "ca. 25 Min", "5 Baht pro Person"), ("Fähre + Tuk-Tuk", "ca. 15 Min", "5 Baht p. P. + ca. 60–100 Baht")]),
   ("Blumenmarkt → Sky Park", "zu Fuß", P["pkt"], P["sky"], "w", "fuss", "Wenige Minuten, Aufgang an der Phra-Pokklao-Brücke, auch mit Aufzug."),
-  ("Sky Park → Chinatown", "MRT Sanam Chai → Wat Mangkon", P["sky"], P["yao"], "r", "oeffi", "Ca. 10 Min zu Fuß zur MRT Sanam Chai, dann 2 Stationen (Sam Yot, Wat Mangkon). Vom Ausgang 3 Min zur Yaowarat Rd. Zu Fuß geht es auch, durch Little India.",
-   [("MRT", "ca. 20 Min mit Fußweg", "ca. 40 Baht zu zweit"), ("Zu Fuß", "ca. 25 Min", "kostenlos"), ("Tuk-Tuk oder Bolt", "ca. 10 Min", "ca. 70–120 Baht")]),
+  ("Sky Park → Chinatown", "zu Fuß durch Little India", P["sky"], P["yao"], "w", "fuss", "Ca. 2 km abends durch die Altstadt: vom Blumenmarkt die Chakphet Rd hinauf durch Little India (Phahurat) mit Stoffläden und indischen Imbissen, dann in die Yaowarat Rd. Wer müde ist: MRT ab Sanam Chai, 2 Stationen bis Wat Mangkon.",
+   [("Zu Fuß", "ca. 25–30 Min", "kostenlos"), ("MRT", "ca. 20 Min mit Fußweg", "ca. 40 Baht zu zweit"), ("Tuk-Tuk oder Bolt", "ca. 10 Min", "ca. 70–120 Baht")]),
   ("Chinatown → Hotel", "MRT oder Bolt", P["yao"], H, "r", "beides", "MRT Wat Mangkon, Blue Line ohne Umsteigen 10 Stationen bis Thailand Cultural Centre. Nach 22 Uhr geht auch Bolt gut. Zum Einsteigen eine Seitenstraße wählen, auf der Yaowarat selbst steht man im Stau.",
    [("MRT", "ca. 35 Min mit Fußweg", "ca. 75 Baht" + Z2), ("Bolt, nach 22 Uhr", "ca. 25 Min", "ca. 150–200 Baht")]),
  ],
@@ -148,7 +161,7 @@ run = f'''<section id="run" class="day"><h2>Joggen</h2><p class="intro">Vom Hote
 <li><span class="t">Vorher Luftqualität checken, z. B. in der App IQAir. Bei Orange oder Rot kürzer laufen oder ins Hotel-Gym.</span></li></ul></section>'''
 todosec = '<section id="todo" class="day"><h2>Reservierungen</h2><p class="intro">Was gebucht ist und was noch reserviert werden muss, für die ganze Reise.</p><p><a class="big" href="reservierungen.html">Zur Reservierungsliste →</a></p></section>'
 TIP = '<p class="tip"><b>Öffis in Bangkok</b>Bahn, wenn es direkt geht oder Rushhour ist (ca. 7–9:30 und 16:30–19:30 Uhr). Bolt, wenn keine Bahn in der Nähe ist, spät abends und an Feiertagen. Bolt ist meist günstiger als Grab, findet aber öfter keinen Fahrer: Dann Grab oder ein Taxi mit Taxameter („meter, please“). Uber gibt es in Thailand nicht. Preise auf der Seite sind Schätzungen, die Bahn für zwei Personen. Pro Person kostet die MRT 17–43 Baht, die BTS ab 17 Baht. MRT (blaue Linie): Visa oder Mastercard kontaktlos ans Drehkreuz halten, jede Person mit eigener Karte. BTS (Skytrain): Ticket am Automaten, Kleingeld bereithalten.</p>' + '<p class="tip"><b>Hafermilch auf Thai</b>„nom oat“ (นมโอ๊ต) sagen oder zeigen. In alten Kaffeehäusern gibt es nur Kondensmilch, dort Americano oder kafae dam (schwarz) bestellen. Thai-Tee und Thai-Eiskaffee kommen fast immer mit Milch.</p>'
-out = page(dict(title="Thailand Teil 1 – Bangkok",
+out = page(dict(bg=BG, title="Thailand Teil 1 – Bangkok",
     search="Tagesplan einer Bangkok-Reise mit Tabs pro Tag: Stationen mit Kurzinfos und Hinweisen, Karte mit nummerierten Orten, Cafés und Lokalen, Gesamtrouten und Etappen, jeweils mit Knöpfen für Google Maps und Apple Maps. Dazu eine Laufstrecke zum Park. Sieht aus wie ein Reise-Spickzettel fürs Handy.",
     desc="Tagesplan Bangkok 31.12.–03.01. mit Orten, Karten, Cafés, Restaurants, Routen und Hinweisen.",
     nav="bk", part="Teil 1 von unserer Thailand-Reise", h1="Bangkok",
