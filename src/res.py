@@ -23,6 +23,7 @@ groups=[
  ]),
  ("Bald reservieren: Bangkok & Hua Hin",[
   ("sig1","Do 31.12., ca. 16:00","Schneider Signature's Collection: Maß nehmen","573 Sukhumvit Rd, zwischen Soi 31 und 33, täglich 10–22 Uhr, ohne Termin. +66 89 453 4780. Anprobe für Sa 02.01. abends vereinbaren","open",None,None),
+  ("meth","Sa 02.01., 19:00","Abendessen Methavalai Sorndaeng","78/2 Ratchadamnoen Klang Rd, am Demokratiedenkmal. Täglich 10:30–22 Uhr. Samstagabend reservieren, über den Michelin Guide oder per Facebook Messenger","open","https://guide.michelin.com/en/bangkok-region/bangkok/restaurant/methavalai-sorndaeng","Michelin Guide"),
   ("gp","Sa 02.01.","Großer Palast: Tickets","Online bis zu einen Monat vorher, Ticketverkauf bis 15:30. Kurz vorher Schließtage prüfen","open","https://www.royalgrandpalace.th/en","Offizielle Seite"),
   ("drv","Mo 04.01.","Fahrer für Sam Roi Yot (ganzer Tag)","Richtwert ca. 2.000–2.600 Baht pro Auto (ca. 55–70 €), Benzin inklusive, ca. 8:45–17:45. Eintritt 200 Baht p. P. und Boot 500 Baht extra. Am einfachsten über das Maven","open",None,None),
  ]),
