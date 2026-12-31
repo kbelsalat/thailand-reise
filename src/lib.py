@@ -61,7 +61,7 @@ TOP_CSS = """.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin
 SYMBOL = {"Suvarnabhumi Airport Bangkok": "✈\ufe0e"}
 # Kurzname je Ort für die Beschriftung auf den Karten (ein Ort, ein Name, auf allen Seiten)
 LABELS = {
-    "Sarnies Cafe Sukhumvit 37 Bangkok": "Sarnies", "Benchasiri Park Bangkok": "Benchasiri Park",
+    "Sarnies Cafe Sukhumvit 37 Bangkok": "Sarnies", "Benchasiri Park Bangkok": "Benchasiri Park", "Signature's Collection Tailor 573 Sukhumvit Road Bangkok": "Signature's",
     "Amanta Hotel & Residence Ratchada Bangkok": "Amanta", "MRT Thailand Cultural Centre Bangkok": "MRT Cultural Centre",
     "Yunomori Onsen & Spa Sukhumvit 26 Bangkok": "Yunomori Onsen", "EmQuartier Bangkok": "EmQuartier",
     "Phra Athit Road Bangkok": "Phra Athit Rd", "Culture Cafe 249 Samsen Road Bangkok": "Culture Cafe",

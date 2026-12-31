@@ -56,7 +56,7 @@ STAYS = [
     dict(id="lan", name="Koh Lanta", ll=LAN, n="3", dates="14.–17.01.", hotel="Oasis Yoga Bungalows, 215 Moo 3, Saladan", st="ok", link=None, part=None,
          hl="Yoga und Entspannen, optional Koh Rok", nights=3, fr="2027-01-14", to="2027-01-17"),
     dict(id="bkk2", name="Bangkok", ll=BKK, n="1", dates="17.–18.01.", hotel="Hotel noch offen", st="open", link=None, part=None,
-         hl="Ankunft 18:50 in Suvarnabhumi, am 18.01. Rückflug um 20:50 vom selben Flughafen", nights=1, fr="2027-01-17", to="2027-01-18"),
+         hl="Ankunft 18:50 in Suvarnabhumi, am 18.01. vormittags zum Schneider, Rückflug um 20:50 vom selben Flughafen", nights=1, fr="2027-01-17", to="2027-01-18"),
 ]
 LEGS = [
     dict(id="l1", date="2027-01-03", mode="road", icon="Bus", name="Bangkok → Hua Hin", km=195, dur="ca. 3 Std.", st="ok", note="09:00 ab Südterminal",

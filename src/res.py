@@ -22,6 +22,7 @@ groups=[
   ("fl2","Mo 18.01., 20:50","Rückflug ab Bangkok Suvarnabhumi","Ca. 3 Stunden vorher am Flughafen sein","ok",None,None),
  ]),
  ("Bald reservieren: Bangkok & Hua Hin",[
+  ("sig1","Do 31.12., ca. 16:00","Schneider Signature's Collection: Maß nehmen","573 Sukhumvit Rd, zwischen Soi 31 und 33, täglich 10–22 Uhr, ohne Termin. +66 89 453 4780. Anprobe für Sa 02.01. abends vereinbaren","open",None,None),
   ("gp","Sa 02.01.","Großer Palast: Tickets","Online bis zu einen Monat vorher, Ticketverkauf bis 15:30. Kurz vorher Schließtage prüfen","open","https://www.royalgrandpalace.th/en","Offizielle Seite"),
   ("drv","Mo 04.01.","Fahrer für Sam Roi Yot (ganzer Tag)","Richtwert ca. 2.000–2.600 Baht pro Auto (ca. 55–70 €), Benzin inklusive, ca. 8:45–17:45. Eintritt 200 Baht p. P. und Boot 500 Baht extra. Am einfachsten über das Maven","open",None,None),
  ]),
@@ -37,6 +38,7 @@ groups=[
   ("ferry2","Do 14.01.","Transfer nach Koh Lanta","Ab Ao Nang (Schätzung): Privattaxi bis zum Hotel ca. 2.500 Baht pro Auto, ca. 2,5 Std.; Speedboot ca. 850 Baht p. P., ca. 2 Std., legt in Saladan an wie euer Hotel; Minivan ca. 300–550 Baht p. P., ca. 3 Std. Ab Phi Phi nur Fähre oder Speedboot","open",None,None),
   ("rok","14.–17.01.","Tagestour Koh Rok & Koh Haa","Optional, Schnorcheln","opt",None,None),
   ("kbv","So 17.01., ca. 13:00","Transfer Koh Lanta → Flughafen Krabi","Privattaxi ca. 2.400–2.800 Baht pro Auto inkl. Autofähren (ca. 65–75 €), ca. 2 Std. Sammel-Van ab ca. 350 Baht p. P., aber feste Zeiten: für den Flug um 17:20 lieber privat","open",None,None),
+  ("sig2","Mo 18.01., vormittags","Schneider Signature's Collection: anprobieren und abholen","Früh hin, damit Zeit für Änderungen bleibt. Spätestens ca. 16:45 weiter zum Flughafen","open",None,None),
   ("bkk2","17.–18.01.","Hotel Bangkok (1 Nacht)","Am besten mit gutem Weg nach Suvarnabhumi, z. B. an der Airport Rail Link","open",None,None),
  ]),
 ]

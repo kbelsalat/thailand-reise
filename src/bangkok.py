@@ -5,14 +5,14 @@ P=dict(yun="Yunomori Onsen & Spa Sukhumvit 26 Bangkok",emq="EmQuartier Bangkok",
   pkt="Pak Khlong Talat Bangkok",sky="Chao Phraya Sky Park Bangkok",ks="Khao San Road Bangkok",jj="Chatuchak Weekend Market Bangkok",lum="Lumpini Park Bangkok",
   yao="Yaowarat Road Bangkok",st="Southern Bus Terminal Sai Tai Mai Bangkok",hpt="Hua Hin Night Market",mav="Maven Stylish Hotel Hua Hin",
   mrt="MRT Thailand Cultural Centre Bangkok",samyot="MRT Sam Yot Bangkok",jodd="Jodd Fairs Ratchada Bangkok",train="Train Night Market Ratchada Bangkok",
-  ban="Phra Athit Road Bangkok",air="Suvarnabhumi Airport Bangkok",sar="Sarnies Cafe Sukhumvit 37 Bangkok",ben="Benchasiri Park Bangkok")
+  ban="Phra Athit Road Bangkok",air="Suvarnabhumi Airport Bangkok",sar="Sarnies Cafe Sukhumvit 37 Bangkok",ben="Benchasiri Park Bangkok",sig="Signature's Collection Tailor 573 Sukhumvit Road Bangkok")
 # station: (time,name,summary,[(kind,text)],query)   kind: ok/res/info
 days=[
  dict(id="basis",tab="Basis",title="Basis in Bangkok",intro="31.12. bis 03.01. wohnen wir im Amanta. Alles Wichtige ist mit der MRT Blue Line erreichbar.",stations=[
   ("","Amanta Hotel & Residence Ratchada","Unser Hotel, 77/88 Ratchadaphisek Rd, Din Daeng. 5 Minuten zu Fuß zur MRT Thailand Cultural Centre.",[("info","Check-in ab 14 Uhr, Check-out bis 12 Uhr")],H),
   ("","MRT Thailand Cultural Centre","Unsere Station, Blue Line. Ausgang 3 führt zum Train Night Market, Ausgang 4 zu Jodd Fairs.",[],P["mrt"]),
  ],route=None),
- dict(id="d31",effort=(5,"Ca. 5–6 km zu Fuß, dazu Langstreckenflug, Jetlag, 33 °C und die lange Silvesternacht. Zum Erholen: Onsen und Massage am Mittag, danach 3 Stunden Pause im Hotel."),tab="Do 31.12.",date="2026-12-31",title="Do 31.12. · Ankunft, Handys, Onsen, Silvester",intro="Morgens landen, Gepäck ins Hotel, dann Frühstück, Park und Handys rund um die BTS Phrom Phong. Um 12:30 ist das Yunomori reserviert, abends Silvester im Culture Cafe.",
+ dict(id="d31",effort=(5,"Ca. 6–7 km zu Fuß, dazu Langstreckenflug, Jetlag, 33 °C und die lange Silvesternacht. Zum Erholen: Onsen und Massage am Mittag, später 2 Stunden Pause im Hotel."),tab="Do 31.12.",date="2026-12-31",title="Do 31.12. · Ankunft, Handys, Onsen, Schneider, Silvester",intro="Morgens landen, Gepäck ins Hotel, dann Frühstück, Park und Handys rund um die BTS Phrom Phong. Um 12:30 ist das Yunomori reserviert, danach kurz zum Schneider, abends Silvester im Culture Cafe.",
   note=("Wenn es am Flughafen länger dauert",["Am Hotel bis ca. 09:45: Plan wie unten.","Am Hotel bis ca. 10:45: Kaffee zum Mitnehmen statt Frühstück, Park auslassen, direkt zu den Handys.","Noch später: per Bolt direkt vom Hotel zum Yunomori, die Handys kommen nach dem Onsen dran.","Erst nach ca. 11:15 aus dem Flughafen raus: mit Gepäck direkt zum Yunomori und dort kurz anrufen, +66 2 259 5778."]),stations=[
   ("06:45","Landung in Suvarnabhumi","Passkontrolle, Gepäck, Bargeld holen. Für alles zusammen 60–90 Minuten einplanen, in der Hochsaison auch mal mehr. Gegen 08:15 ins Taxi. Das offizielle Taxi steht auf Ebene 1 zwischen Tor 4 und 7: Nummer am Automaten ziehen, Thai-Adresse unten zeigen, Fahrt mit Taxameter.",[("res","TDAC-Einreisekarte vor der Landung ausfüllen"),("info","Frische Sachen fürs Onsen griffbereit packen")],P["air"]),
   ("ca. 09:00","Hotel: Gepäck abgeben","Die Rezeption ist rund um die Uhr besetzt. Gepäck dalassen und nach einem früheren Check-in fragen. Nur den Tagesrucksack mitnehmen: Pässe, frische Sachen, Ladekabel.",[("info","Check-in ab 14 Uhr"),("info","Um ca. 09:15 wieder los")],H),
@@ -20,11 +20,12 @@ days=[
   ("10:30","Benchasiri Park","Kleiner Park mit See und Skulpturen, direkt neben dem Emporium. Eine Runde dauert ca. 15–20 Minuten.",[("info","Eintritt frei")],P["ben"]),
   ("10:50","EmQuartier: Handys","Handys zuerst: Der AIS-Shop im EmQuartier macht SIM und eSIM, der Samsung-Store ist im 3. Stock (Gebäude A). Hüllen und Zubehör gibt es auch gegenüber im Emporium.",[("info","Shops ab 10 Uhr"),("info","Reisepass mitnehmen, für die SIM nötig"),("info","Spätestens 12:05 weiter")],P["emq"]),
   ("12:30","Yunomori Onsen & Spa","Japanisches Onsen mit Thai-Massage im A-Square, Sukhumvit Soi 26. Etwa 10 Minuten früher da sein.",[("ok","Reserviert um 12:30"),("info","Badesachen sind im Badebereich nicht erlaubt"),("info","Onsen vor Spa-Behandlungen, Thai-Massage ist die Ausnahme")],P["yun"]),
-  ("ca. 16:15","Hotel, einchecken und ausruhen","Zimmer beziehen, schlafen, frisch machen. Die Nacht wird lang.",[],H),
+  ("ca. 16:00","Schneider: Signature's Collection","Maß nehmen und Stoff aussuchen, ca. 30–40 Minuten. Zwischen Soi 31 und 33, nur ca. 5 Minuten zu Fuß vom EmQuartier. Sind die Handys schon bis 11:20 fertig, geht es auch vor dem Onsen. Abholung am Mo 18.01. vormittags.",[("info","Täglich 10–22 Uhr, ohne Termin"),("info","Silvester vorher kurz anfragen: +66 89 453 4780 (auch WhatsApp)"),("info","Leinenhemd ca. 2.100–2.800 Baht, Chino ab ca. 2.500 Baht"),("info","Anprobe für Sa 02.01. abends vereinbaren"),("info","Stoff, Preis, Anzahlung und Termin schriftlich geben lassen")],P["sig"]),
+  ("ca. 17:15","Hotel, einchecken und ausruhen","Zimmer beziehen, schlafen, frisch machen. Die Nacht wird lang.",[],H),
   ("20:00","Abendessen in Banglamphu","Rund um Phra Athit Rd und Samsen Rd gibt es viele Lokale, nah am Club. Gegen 19:15 am Hotel los.",[("info","An Silvester früh essen gehen, es wird voll")],P["ban"]),
   ("22:00","Culture Cafe – Silvester","Club in der 249 Thanon Samsen, Phra Nakhon.",[("ok","Ticket geklärt")],P["cc"]),
   ("ca. 01:00","Heimweg","Von der MRT Sam Yot fährt die Blue Line direkt bis Thailand Cultural Centre, zur Station kurz per Tuk-Tuk. Oder direkt Bolt, in der Silvesternacht mit Aufpreis.",[("info","MRT und BTS fahren an Silvester bis 2 Uhr"),("info","Bolt und Grab sind um Mitternacht teuer und langsam")],P["samyot"]),
- ],route=([P["air"],H,P["sar"],P["ben"],P["emq"],P["yun"],H,P["cc"],H],[],"Vom Flughafen über das Hotel und alle Stationen, abends zurück ins Hotel")),
+ ],route=([P["air"],H,P["sar"],P["ben"],P["emq"],P["yun"],P["sig"],H,P["cc"],H],[],"Vom Flughafen über das Hotel und alle Stationen, abends zurück ins Hotel")),
  dict(id="d01",effort=(7,"Ca. 10–12 km zu Fuß: Runde im Lumpini, die Tempelanlagen, abends 2 km durch Little India nach Chinatown. Mittags heiß, am Prang des Wat Arun steile Stufen. Zum Durchatmen: Bootsfahrt und Sonnenuntergang auf dem Sky Park."),tab="Fr 01.01.",date="2027-01-01",title="Fr 01.01. · Fluss & Tempel",intro="Der Große Palast ist heute zu. Dafür Lumpini, Bootsfahrt, Wat Pho, Wat Arun, Blumenmarkt und Sonnenuntergang auf dem Sky Park. Für Tempel Schultern und Knie bedecken und Bargeld dabeihaben.",stations=[
   ("11:00","Lumpini Park","Großer Stadtpark mit See und Waranen. Gut zum Ausnüchtern nach Silvester.",[("info","Geöffnet ab 4:30 Uhr"),("info","MRT Lumphini oder Silom")],P["lum"]),
   ("13:00","Sathorn Pier","Bootsfahrt auf dem Chao Phraya flussaufwärts bis Tha Tien. Der Pier liegt direkt an der BTS Saphan Taksin.",[("info","Ticket am Pier, Bargeld")],P["sat"]),
@@ -59,7 +60,7 @@ C = {H: (13.76550, 100.56771), P["mrt"]: (13.76600, 100.57000), P["yun"]: (13.72
      P["wp"]: (13.74635, 100.49274), P["wa"]: (13.74390, 100.48851), P["pkt"]: (13.74250, 100.49660, "ca."), P["sky"]: (13.73897, 100.49850), P["ks"]: (13.75891, 100.49727),
      P["jj"]: (13.80027, 100.55112), P["lum"]: (13.73060, 100.54154), P["yao"]: (13.73784, 100.51286), P["st"]: (13.78040, 100.42305),
      P["hpt"]: (12.57102, 99.95525), P["mav"]: (12.56641, 99.95811), P["samyot"]: (13.74709, 100.50190), P["jodd"]: (13.76817, 100.57092),
-     P["train"]: (13.76718, 100.56858), P["ban"]: (13.76223, 100.49401), P["sar"]: (13.73072, 100.57027), P["ben"]: (13.73068, 100.56750), B: (13.72908, 100.55476)}
+     P["train"]: (13.76718, 100.56858), P["ban"]: (13.76223, 100.49401), P["sar"]: (13.73072, 100.57027), P["ben"]: (13.73068, 100.56750), P["sig"]: (13.73255, 100.56696), B: (13.72908, 100.55476)}
 OAT = ("oat", "Hafermilch laut Bewertungen")
 ASK = ("info", "Hafermilch: vorher fragen")
 # (art, name, kurz, hinweise, google-query, koordinaten)   art: cafe / food
@@ -113,8 +114,10 @@ LEGS = {
   ("Benchasiri Park → EmQuartier", "zu Fuß", P["ben"], P["emq"], "w", "fuss", "Ca. 5 Min, am Emporium vorbei und über die BTS-Brücke."),
   ("EmQuartier → Yunomori", "Bolt oder zu Fuß", P["emq"], P["yun"], "d", "bolt", "Ca. 1,5 km die Soi 26 hinunter. Mittags bei 33 °C und mit fester Reservierung lieber Bolt, spätestens um 12:05 los.",
    [("Bolt", "5–15 Min", "ca. 50–70 Baht"), ("Zu Fuß", "ca. 20 Min", "kostenlos")]),
-  ("Yunomori → Hotel", "Bolt oder BTS + MRT", P["yun"], H, "d", "beides", "Bis ca. 16 Uhr per Bolt direkt. Später staut es sich, dann mit Bolt oder zu Fuß zur BTS Phrom Phong, 1 Station bis Asok, umsteigen in die MRT Sukhumvit, 3 Stationen bis Thailand Cultural Centre.",
-   [("Bolt", "25–40 Min", "ca. 120–180 Baht"), ("BTS + MRT", "ca. 50 Min mit Fußweg", "ca. 80 Baht" + Z2)]),
+  ("Yunomori → Signature's", "Bolt oder zu Fuß", P["yun"], P["sig"], "d", "bolt", "Ca. 1,6 km: die Soi 26 hoch zur Sukhumvit Rd, dann ein Stück nach Westen auf die andere Straßenseite.",
+   [("Bolt", "5–15 Min", "ca. 50–80 Baht"), ("Zu Fuß", "ca. 20–25 Min", "kostenlos")]),
+  ("Signature's → Hotel", "zu Fuß + MRT", P["sig"], H, "r", "oeffi", "Nachmittags ist Rushhour, dazu Silvesterverkehr. Ca. 12 Min zu Fuß die Sukhumvit Rd nach Westen bis Asok, dort direkt in die MRT Sukhumvit, 3 Stationen nach Norden bis Thailand Cultural Centre.",
+   [("Zu Fuß + MRT", "ca. 35 Min", "ca. 45 Baht" + Z2), ("Bolt", "30–60 Min im Stau", "ca. 120–200 Baht")]),
   ("Hotel → Culture Cafe", "MRT + Tuk-Tuk", H, P["cc"], "r", "oeffi", "MRT Blue Line ohne Umsteigen 11 Stationen nach Süden bis Sam Yot, von dort 10 Min Tuk-Tuk zur Samsen Rd. Mit dem Auto quer durch die Stadt ist es an Silvester langsam und teuer.",
    [("MRT + Tuk-Tuk", "ca. 45 Min", "ca. 180–230 Baht" + Z2), ("Bolt", "45–75 Min an Silvester", "ca. 250–400 Baht")]),
   ("Culture Cafe → Hotel", "Tuk-Tuk + MRT oder Bolt", P["cc"], H, "r", "beides", "Die MRT fährt an Silvester bis ca. 2 Uhr: Tuk-Tuk zur MRT Sam Yot, dann 11 Stationen bis Thailand Cultural Centre. Später oder zu müde: Bolt direkt, in der Silvesternacht mit Aufpreis und Wartezeit.",
