@@ -5,7 +5,7 @@ P=dict(yun="Yunomori Onsen & Spa Sukhumvit 26 Bangkok",emq="EmQuartier Bangkok",
   pkt="Pak Khlong Talat Bangkok",sky="Chao Phraya Sky Park Bangkok",ks="Khao San Road Bangkok",jj="Chatuchak Weekend Market Bangkok",lum="Lumpini Park Bangkok",
   yao="Yaowarat Road Bangkok",st="Southern Bus Terminal Sai Tai Mai Bangkok",hpt="Hua Hin Night Market",mav="Maven Stylish Hotel Hua Hin",
   mrt="MRT Thailand Cultural Centre Bangkok",samyot="MRT Sam Yot Bangkok",jodd="Jodd Fairs Ratchada Bangkok",train="Train Night Market Ratchada Bangkok",
-  ban="Phra Athit Road Bangkok",air="Suvarnabhumi Airport Bangkok",sar="Sarnies Cafe Sukhumvit 37 Bangkok",ben="Benchasiri Park Bangkok",sig="Signature's Collection Tailor 573 Sukhumvit Road Bangkok")
+  ban="Phra Athit Road Bangkok",air="Suvarnabhumi Airport Bangkok",sar="Sarnies Cafe Sukhumvit 37 Bangkok",ben="Benchasiri Park Bangkok",sig="Signature's Collection Tailor 573 Sukhumvit Road Bangkok",rr="Rung Rueang Pork Noodle Sukhumvit 26 Bangkok")
 # station: (time,name,summary,[(kind,text)],query)   kind: ok/res/info
 days=[
  dict(id="basis",tab="Basis",title="Basis in Bangkok",intro="31.12. bis 03.01. wohnen wir im Amanta. Alles Wichtige ist mit der MRT Blue Line erreichbar.",stations=[
@@ -36,12 +36,13 @@ days=[
   ("17:45","Chao Phraya Sky Park","Kostenloser Park auf einer nie fertig gebauten Bahnbrücke über den Fluss. Sonnenuntergang über Thonburi, flussaufwärts sieht man den Wat Arun. Die Aussichtsplattform Lan Tawan Ron liegt am Thonburi-Ende.",[("info","Geöffnet 5–20 Uhr, Eintritt frei, keine Reservierung"),("info","Sonnenuntergang ca. 18:00"),("info","Aufgang gleich beim Blumenmarkt, auch mit Aufzug")],P["sky"]),
   ("19:00","Chinatown Yaowarat","Streetfood-Meile, abends am lebendigsten. Vom Sky Park ca. 25–30 Minuten zu Fuß durch Little India (Phahurat), sonst 2 Stationen MRT ab Sanam Chai.",[],P["yao"]),
  ],route=([H,P["lum"],P["sat"],P["wp"],P["wa"],P["pkt"],P["sky"],P["yao"],H],[])),
- dict(id="d02",effort=(9,"Härtester Tag: morgens 10 km joggen, dazu ca. 8 km zu Fuß über den Chatuchak im Gedränge, durch den Großen Palast in der Mittagssonne mit langer Kleidung und weiter zur Khao San. Wenn ihr müde seid: Joggen kürzen oder auslassen."),tab="Sa 02.01.",date="2027-01-02",title="Sa 02.01. · Markt & Palast",intro="Morgens Chatuchak, mittags mit der Blue Line direkt zum Großen Palast, abends Khao San.",stations=[
-  ("06:30","Joggen zum Benjakitti Park","Optional. Vom Hotel zu Fuß 5,1 km, im Park eine 2-km-Runde um den See mit Kilometermarken und Trinkbrunnen.",[("info","Park 4:30–22:00 geöffnet"),("info","Vorher Feinstaub (PM2.5) checken")],B),
-  ("09:00","Chatuchak Weekend Market","Riesiger Wochenendmarkt mit über 15.000 Ständen. Die MRT Kamphaeng Phet führt direkt hinein.",[("info","Samstag und Sonntag 9–18 Uhr"),("info","Früh hin, ab Mittag heiß und voll"),("info","Bar zahlen, handeln ist normal")],P["jj"]),
+ dict(id="d02",effort=(9,"Härtester Tag: morgens ca. 7–9 km joggen bis zum Frühstück, dazu ca. 8 km zu Fuß über den Chatuchak im Gedränge, durch den Großen Palast in der Mittagssonne mit langer Kleidung und weiter zur Khao San. Wenn ihr müde seid: Joggen kürzen oder auslassen."),tab="Sa 02.01.",date="2027-01-02",title="Sa 02.01. · Markt & Palast",intro="Morgens Chatuchak, mittags mit der Blue Line direkt zum Großen Palast, abends Khao San.",stations=[
+  ("06:30","Joggen zum Benjakitti Park","Optional. Vom Hotel zu Fuß 5,1 km, im Park eine 2-km-Runde um den See mit Kilometermarken und Trinkbrunnen. Danach ca. 2 km weiter zum Frühstück an der Sukhumvit Soi 26.",[("info","Park 4:30–22:00 geöffnet"),("info","Vorher Feinstaub (PM2.5) checken"),("info","Bargeld und Karte für die Bahn zurück mitnehmen")],B),
+  ("08:00","Frühstück bei Rung Rueang","Nudelsuppe zum Frühstück wie die Einheimischen, Michelin Bib Gourmand, ca. 60–80 Baht pro Schale. Bestellen: Nudelsuppe mit Schwein, klar oder als Tom Yum. Danach mit BTS und MRT zurück ins Hotel zum Duschen.",[("info","Täglich 8–17 Uhr, nur bar"),("info","Morgens kaum Schlange, ab ca. 11:30 voll"),("info","Nur Schwein, nichts Vegetarisches")],P["rr"]),
+  ("ca. 09:45","Chatuchak Weekend Market","Riesiger Wochenendmarkt mit über 15.000 Ständen. Die MRT Kamphaeng Phet führt direkt hinein.",[("info","Samstag und Sonntag 9–18 Uhr"),("info","Früh hin, ab Mittag heiß und voll"),("info","Bar zahlen, handeln ist normal")],P["jj"]),
   ("12:30","Großer Palast & Wat Phra Kaew","Königspalast mit dem Smaragd-Buddha. Von Kamphaeng Phet fährt die Blue Line direkt bis Sanam Chai.",[("res","Tickets online kaufen, steht auf der Liste"),("info","500 Baht, Ticketverkauf 08:30–15:30, schließt ca. 16:30"),("info","2–3 Stunden einplanen"),("info","Strenge Kleiderordnung: Schultern und Knie bedeckt"),("info","Kurz vorher prüfen, ob wegen Zeremonien geschlossen ist")],P["gp"]),
   ("16:30","Khao San Road","Backpacker-Straße mit Bars und Streetfood. Etwa 20 Minuten zu Fuß vom Palast. Zurück am besten per Bolt.",[],P["ks"]),
- ],route=([H,B,H,P["jj"],P["gp"],P["ks"],H],[])),
+ ],route=([H,B,P["rr"],H,P["jj"],P["gp"],P["ks"],H],[])),
  dict(id="abends",tab="Abends",title="Abends am Hotel",intro="Für die Abende ohne Programm: zwei Nachtmärkte direkt an unserer MRT-Station.",stations=[
   ("","Jodd Fairs Ratchada","Großer Nachtmarkt mit rund 800 Ständen, vor allem Essen.",[("info","Täglich ca. 17–1 Uhr"),("info","3 Minuten vom MRT-Ausgang 4")],P["jodd"]),
   ("","Train Night Market Ratchada","Nachtmarkt hinter der Esplanade, seit März 2026 wieder geöffnet.",[("info","5 Minuten vom MRT-Ausgang 3")],P["train"]),
@@ -69,6 +70,7 @@ food = {
   ("cafe", "Halo Koffee", "Kleine Rösterei direkt unter der BTS Phrom Phong, ideal für einen schnellen Kaffee statt Frühstück. Zwei Bohnen zur Wahl: schokoladig oder fruchtig.", [("oat", "Hafermilch ohne Aufpreis laut Bewertungen"), ("info", "Mo–Fr 7:30–15:30 Uhr")], "Halo Koffee Phrom Phong Bangkok", (13.73017, 100.56980)),
   ("cafe", "AROON Café", "An der Ecke Sukhumvit Rd / Soi 26, auf dem Weg vom EmQuartier zum Yunomori. Kleines Café mit Bohnen aus aller Welt.", [OAT, ("info", "Vorher in Google prüfen, ob noch offen"), ("info", "Flat White ab ca. 120 Baht")], "AROON cafe 714/6 Sukhumvit Road Bangkok", (13.73000, 100.56820, "ca.")),
   ("cafe", "PAGA Microroastery", "Weißes Labor-Café in der Soi 31, der Röster war zweimal rumänischer Brewers-Cup-Champion. Freddo probieren, ganz ohne Milch geht Espresso Tonic.", [("info", "Täglich 8–17 Uhr"), ("info", "Nur bar"), ASK, ("info", "15 Min zu Fuß von der BTS Phrom Phong")], "PAGA Microroastery Sukhumvit 31 Bangkok", (13.73874, 100.56646)),
+  ("food", "Emporium Food Hall", "Food Court oben im Emporium, direkt an der BTS Phrom Phong. Ableger bekannter Garküchen, z. B. Khao Soi von Ong Tong, am Tisch sitzen vor allem Thais. Ein Essen kostet unter 200 Baht. Vegan: Stand Talalaks.", [("info", "Erst an der Kasse eine Food-Karte aufladen"), ("info", "Täglich ca. 10–22 Uhr")], "Emporium Food Hall Bangkok", (13.7300, 100.5695, "ca.")),
   ("food", "Karim Roti-Mataba", "Altes Thai-muslimisches Lokal am Santichaiprakan-Park, ein paar Minuten vom Culture Cafe. Mataba, Massaman-Curry, Roti mit Banane. Oben mit Klimaanlage.", [("info", "Donnerstags bis ca. 21 Uhr"), ("info", "An Silvester evtl. früher zu, vorher in Google prüfen"), ("info", "Halal")], "Karim Roti Mataba 136 Phra Athit Road Bangkok", (13.76365, 100.49574)),
  ],
  "d01": [
@@ -88,6 +90,8 @@ food = {
   ("food", "Huai Khwang Nachtmarkt", "Echter Nachbarschaftsmarkt eine MRT-Station weiter. Thai-chinesische Garküchen, Obst, Massagen, bis spät in die Nacht. Lokaler als Jodd Fairs. In der Pracha Rat Bamphen Rd daneben liegt Bangkoks neues Chinatown mit Dumpling-Läden.", [("info", "MRT Huai Khwang")], "Huai Khwang Night Market Bangkok", (13.77765, 100.56849)),
  ],
 }
+C[P["rr"]] = (13.72845, 100.57067)  # Michelin Guide
+
 # Hintergrund zu Highlights (Fakten aus Wikipedia und Reiseführern, abgeglichen)
 BG = {
  P["ben"]: ("Der Park entstand 1992 zum 60. Geburtstag von Königin Sirikit. Vorher stand hier das Wetteramt. Mit knapp 5 Hektar ist er einer der kleineren Stadtparks.", [("Wikipedia (en)", "https://en.wikipedia.org/wiki/Benchasiri_Park")]),
@@ -97,6 +101,7 @@ BG = {
  P["sky"]: ("In der Mitte der Phra-Pokklao-Brücke liegt eine Trasse, die für die Lavalin-Hochbahn gebaut wurde. Das Projekt wurde 1992 gestoppt, die Trasse lag fast 30 Jahre brach. Im Juni 2020 öffnete hier ein Park: 280 m lang, 8,5 m breit, mit Aufzügen an beiden Enden.", [("Wikipedia (en)", "https://en.wikipedia.org/wiki/Chao_Phraya_Sky_Park")]),
  P["yao"]: ("Als Rama I. 1782 den Königspalast baute, mussten die chinesischen Händler, die dort lebten, flussabwärts nach Sampheng ziehen: der Anfang von Chinatown. Die rund 1,5 km lange Yaowarat Road ordnete Rama V. 1891 nach mehreren Großbränden an, gebaut wurde sie 1892–1900. Ihr geschwungener Verlauf soll einem Drachen gleichen und gilt als gutes Zeichen fürs Geschäft.", [("Wikipedia (en)", "https://en.wikipedia.org/wiki/Yaowarat_Road")]),
  P["pkt"]: ("Der Name heißt „Markt an der Kanalmündung“. Unter Rama I. lag hier ein schwimmender Markt, unter Rama V. ein Fischmarkt, später ein Obst- und Gemüsemarkt. Heute ist es Bangkoks wichtigster Blumenmarkt. Am meisten los ist vor Sonnenaufgang, wenn Boote und Lastwagen die Blumen aus den Provinzen bringen.", [("Wikipedia (en)", "https://en.wikipedia.org/wiki/Pak_Khlong_Talat")]),
+ P["rr"]: ("Seit Jahrzehnten eine feste Größe in Phrom Phong und regelmäßig mit dem Michelin Bib Gourmand ausgezeichnet. Die zwei Läden nebeneinander waren einmal ein Familienbetrieb, den ein alter Streit geteilt hat. Beide werden weiter von der Familie geführt.", [("Michelin Guide", "https://guide.michelin.com/en/bangkok-region/bangkok/restaurant/guay-tiew-mu-rung-rueang")]),
  P["jj"]: ("Der Markt begann 1942 auf dem Sanam Luang vor dem Königspalast. 1982 zog er hierher, weil der Platz für die 200-Jahr-Feier Bangkoks gebraucht wurde. Heute über 15.000 Stände in 27 Abschnitten und rund 200.000 Besucher an einem Wochenende.", [("Wikipedia (en)", "https://en.wikipedia.org/wiki/Chatuchak_Weekend_Market")]),
  P["gp"]: ("Rama I. ließ den Palast ab 1782 bauen, als er die Hauptstadt von Thonburi auf die andere Flussseite verlegte. Bis 1925 lebten König und Hof hier, heute dient der Palast für Zeremonien. Im Wat Phra Kaew steht der Smaragd-Buddha, Thailands heiligste Buddhafigur. Trotz des Namens ist er aus grünem Jade-Stein geschnitzt.", [("Wikipedia (en)", "https://en.wikipedia.org/wiki/Grand_Palace")]),
  P["ks"]: ("Khao San heißt geschälter Reis: Die nur gut 400 m lange Straße war früher ein Reismarkt. Ab den 1980ern vermieteten Familien Zimmer an Rucksackreisende, in den 1990ern wurde sie zum bekanntesten Backpacker-Viertel der Welt, verstärkt durch den Roman und Film The Beach.", [("Wikipedia (en)", "https://en.wikipedia.org/wiki/Khaosan_Road")]),
@@ -142,7 +147,9 @@ LEGS = {
  ],
  "d02": [
   ("Hotel → Benjakitti", "Laufen", H, B, "w", "fuss", "Laufen, 5,1 km über Ratchadaphisek Rd und Asok Montri. Details im Tab Joggen."),
-  ("Benjakitti → Hotel", "Laufen", B, H, "w", "fuss", "Auf derselben Strecke zurück."),
+  ("Benjakitti → Rung Rueang", "Laufen oder gehen", B, P["rr"], "w", "fuss", "Ca. 2–2,5 km nach Osten bis zur Sukhumvit Soi 26, der Laden liegt im vorderen Teil der Soi. Rung Rueang öffnet um 8 Uhr: Wer früh dran ist, dreht vorher noch eine Seerunde."),
+  ("Rung Rueang → Hotel", "BTS + MRT", P["rr"], H, "r", "oeffi", "Ca. 7 Min zu Fuß zur BTS Phrom Phong, eine Station bis Asok, dort zur MRT Sukhumvit und 3 Stationen bis Thailand Cultural Centre. Samstags früh ist es ruhig.",
+   [("BTS + MRT", "ca. 30 Min mit Fußwegen", "ca. 95 Baht" + Z2), ("Bolt", "ca. 20 Min", "ca. 100–150 Baht")]),
   ("Hotel → Chatuchak", "MRT", H, P["jj"], "r", "oeffi", "MRT Blue Line ohne Umsteigen 7 Stationen nach Norden bis Kamphaeng Phet. Ausgang 2 führt in den Markt, Ausgang 3 zum Or Tor Kor. Rund um den Markt staut es samstags.",
    [("MRT", "ca. 20 Min", "ca. 60 Baht" + Z2), ("Bolt", "20–40 Min, samstags Stau", "ca. 100–150 Baht")]),
   ("Chatuchak → Großer Palast", "MRT direkt bis Sanam Chai", P["jj"], P["gp"], "r", "oeffi", "Ab Kamphaeng Phet ohne Umsteigen bis Sanam Chai, Bahnsteig Richtung Bang Sue nehmen (13 Stationen). In die andere Richtung kommt man auch an, aber erst nach 19 Stationen. Ab Sanam Chai 15 Min zu Fuß am Wat Pho entlang, bei Mittagshitze lieber kurz Tuk-Tuk.",
@@ -169,7 +176,8 @@ for d in days:
 jg = gdir([H, B], "walking"); ja = adir([H, B], "w")
 run = f'''<section id="run" class="day"><h2>Joggen</h2><p class="intro">Vom Hotel zu Fuß in den Benjakitti Park, ganz ohne MRT.</p>
 <div class="route"><div class="row"><div class="tx"><b>Hotel → Benjakitti Park, 5,1 km</b><span>Über Ratchadaphisek Rd und Asok Montri (Soi Sukhumvit 21)</span></div>{btns(jg, ja)}</div></div>
-<ul class="st"><li><span class="t">Hin, eine Seerunde (2 km) und zurück sind rund 12 km. Länger geht es über den Verbindungsweg am Nordende bis in den Lumpini Park.</span></li>
+<ul class="st"><li><span class="t">Am 02.01. mit Frühstück: vom Park ca. 2 km weiter zu Rung Rueang (Sukhumvit Soi 26, ab 8 Uhr), zusammen ca. 7–9 km. Zurück mit BTS und MRT.</span></li>
+<li><span class="t">Hin, eine Seerunde (2 km) und zurück sind rund 12 km. Länger geht es über den Verbindungsweg am Nordende bis in den Lumpini Park.</span></li>
 <li><span class="t">Echte Nebenstraßen gibt es kaum. Die Strecke läuft an einer großen Achse mit breiten Gehwegen, drei große Kreuzungen (Rama 9, Phetchaburi, Asok). Früh um 6 Uhr ist es ruhig.</span></li>
 <li><span class="t">Vorher Luftqualität checken, z. B. in der App IQAir. Bei Orange oder Rot kürzer laufen oder ins Hotel-Gym.</span></li></ul></section>'''
 todosec = '<section id="todo" class="day"><h2>Reservierungen</h2><p class="intro">Was gebucht ist und was noch reserviert werden muss, für die ganze Reise.</p><p><a class="big" href="reservierungen.html">Zur Reservierungsliste →</a></p></section>'
