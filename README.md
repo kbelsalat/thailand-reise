@@ -19,4 +19,6 @@ Jeder Tag hat eine Karte (OpenStreetMap über Leaflet) mit nummerierten Statione
 - `src/lib.py`: gemeinsamer Seitenrahmen, Karten, Links, Hell/Dunkel
 - `src/bangkok.py`, `src/huahin.py`, `src/khaosok.py`, `src/krabi.py`: Daten der Tage (Stationen, Koordinaten, Essen & Kaffee, Etappen)
 - `src/res.py`: Reservierungsliste
+- `src/offline.py`: Offline-Modus. Erzeugt `sw.js`, `manifest.webmanifest` und `version.json` und hängt das Skript an jede Seite. Mit Netz immer die neueste Version, ohne Netz (oder nach 4 Sekunden ohne Antwort) die gespeicherte
+- `vendor/`: Leaflet 1.9.4, liegt im Repo, damit die Karten offline gehen
 - `src/version.py`: hängt `?v=…` an interne Links, damit nach Updates keine alte Seite aus dem Browser-Cache kommt

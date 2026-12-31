@@ -248,7 +248,7 @@ def page(cfg):
 <meta name="description" content="{E(cfg["desc"])}">
 {THEME_HEAD}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="vendor/leaflet.css">
 <style>
 {TOKENS}
 *{{box-sizing:border-box;min-width:0}}
@@ -322,7 +322,7 @@ a.big{{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;bor
 {cfg.get("extra", "")}
 <footer>{cfg["footer"]}</footer>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="vendor/leaflet.js"></script>
 <script>
 {THEME_JS}
 {ADDR_JS}

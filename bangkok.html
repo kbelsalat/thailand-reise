@@ -5,7 +5,7 @@
 <meta name="description" content="Tagesplan Bangkok 31.12.–03.01. mit Orten, Karten, Cafés, Restaurants, Routen und Hinweisen.">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;else document.documentElement.dataset.theme='light'}catch(e){document.documentElement.dataset.theme='light'}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="vendor/leaflet.css">
 <style>
 :root{color-scheme:light;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#23201d);--ink:light-dark(#141210,#f1ede7);--mute:light-dark(#5d5750,#b3aca3);--acc:#c8371e;--ok:light-dark(#2e7d32,#7bc47f);--line:light-dark(#d6d1ca,#3a3531);--cafe:#7a4a24;--food:#1d6a86}
 :root[data-theme=dark]{color-scheme:dark}
@@ -13,7 +13,9 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
 main{max-width:760px;margin:0 auto;padding:16px 16px 56px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body><main>
+</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Thailand"><meta name="theme-color" content="#e7e4df">
+</head><body><main>
 <style>
 .top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:0 0 8px;font-size:14px}.top a{color:var(--mute);text-decoration:none;font-weight:700}.top a[aria-current]{color:var(--ink)}
 .theme{margin-left:auto;font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer}
@@ -90,7 +92,7 @@ details.bg summary{cursor:pointer;font-weight:700;color:var(--acc);min-height:32
 details.bg p{margin:4px 0 6px}details.bg .bl{color:var(--mute)}details.bg a{color:var(--ink)}
 a.big{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:12px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700}
 </style>
-<p class="top"><a href="index.html?v=7780f7c">Übersicht</a><a href="bangkok.html?v=7780f7c" aria-current="page">Teil 1 · Bangkok</a><a href="hua-hin.html?v=7780f7c">Teil 2 · Hua Hin</a><a href="khao-sok.html?v=7780f7c">Teil 3 · Khao Sok</a><a href="krabi.html?v=7780f7c">Teil 4 · Krabi</a><a href="reservierungen.html?v=7780f7c">Reservierungen</a><button type="button" id="theme" class="theme">Dunkel</button></p><header><p class="part">Teil 1 von unserer Thailand-Reise</p><h1>Bangkok</h1><p class="sub">31.12.2026 bis 03.01.2027 · Jeder Ort und jede Etappe öffnet direkt in Google Maps oder Apple Maps.</p></header>
+<p class="top"><a href="index.html?v=0d331cf">Übersicht</a><a href="bangkok.html?v=0d331cf" aria-current="page">Teil 1 · Bangkok</a><a href="hua-hin.html?v=0d331cf">Teil 2 · Hua Hin</a><a href="khao-sok.html?v=0d331cf">Teil 3 · Khao Sok</a><a href="krabi.html?v=0d331cf">Teil 4 · Krabi</a><a href="reservierungen.html?v=0d331cf">Reservierungen</a><button type="button" id="theme" class="theme">Dunkel</button></p><header><p class="part">Teil 1 von unserer Thailand-Reise</p><h1>Bangkok</h1><p class="sub">31.12.2026 bis 03.01.2027 · Jeder Ort und jede Etappe öffnet direkt in Google Maps oder Apple Maps.</p></header>
 <p class="tip"><b>Öffis in Bangkok</b>Bahn, wenn es direkt geht oder Rushhour ist (ca. 7–9:30 und 16:30–19:30 Uhr). Bolt, wenn keine Bahn in der Nähe ist, spät abends und an Feiertagen. Bolt ist meist günstiger als Grab, findet aber öfter keinen Fahrer: Dann Grab oder ein Taxi mit Taxameter („meter, please“). Uber gibt es in Thailand nicht. Preise auf der Seite sind Schätzungen, die Bahn für zwei Personen. Pro Person kostet die MRT 17–43 Baht, die BTS ab 17 Baht. MRT (blaue Linie): Visa oder Mastercard kontaktlos ans Drehkreuz halten, jede Person mit eigener Karte. BTS (Skytrain): Ticket am Automaten, Kleingeld bereithalten.</p><p class="tip"><b>Hafermilch auf Thai</b>„nom oat“ (นมโอ๊ต) sagen oder zeigen. In alten Kaffeehäusern gibt es nur Kondensmilch, dort Americano oder kafae dam (schwarz) bestellen. Thai-Tee und Thai-Eiskaffee kommen fast immer mit Milch.</p>
 <div class="tabs" role="navigation"><a href="#alle" data-tab="alle">Alle</a><a href="#basis" data-tab="basis">Basis</a><a href="#d31" data-tab="d31">Do 31.12.</a><a href="#d01" data-tab="d01">Fr 01.01.</a><a href="#d02" data-tab="d02">Sa 02.01.</a><a href="#abends" data-tab="abends">Abends</a><a href="#d03" data-tab="d03">So 03.01.</a><a href="#run" data-tab="run">Joggen</a><a href="#todo" data-tab="todo">Reservierungen</a></div>
 <section id="basis" class="day"><h2>Basis in Bangkok</h2><p class="intro">31.12. bis 03.01. wohnen wir im Amanta. Alles Wichtige ist mit der MRT Blue Line erreichbar.</p><div class="map" data-pts="[{&quot;t&quot;: &quot;h&quot;, &quot;l&quot;: &quot;H&quot;, &quot;n&quot;: &quot;Amanta Hotel &amp; Residence Ratchada&quot;, &quot;b&quot;: &quot;Amanta&quot;, &quot;la&quot;: 13.7655, &quot;lo&quot;: 100.56771, &quot;g&quot;: &quot;https://www.google.com/maps/search/?api=1&amp;query=Amanta+Hotel+%26+Residence+Ratchada+Bangkok&quot;, &quot;a&quot;: &quot;https://maps.apple.com/?q=Amanta+Hotel+%26+Residence+Ratchada+Bangkok&amp;sll=13.7563%2C100.5018&quot;, &quot;x&quot;: false}, {&quot;t&quot;: &quot;s&quot;, &quot;l&quot;: &quot;1&quot;, &quot;n&quot;: &quot;MRT Thailand Cultural Centre&quot;, &quot;b&quot;: &quot;MRT Cultural Centre&quot;, &quot;la&quot;: 13.766, &quot;lo&quot;: 100.57, &quot;g&quot;: &quot;https://www.google.com/maps/search/?api=1&amp;query=MRT+Thailand+Cultural+Centre+Bangkok&quot;, &quot;a&quot;: &quot;https://maps.apple.com/?q=MRT+Thailand+Cultural+Centre+Bangkok&amp;sll=13.7563%2C100.5018&quot;, &quot;x&quot;: false}]" role="img" aria-label="Karte mit den Orten dieses Tages"></div><p class="maphint">Rot: Stationen · H: Hotel · braun: Café · blau: Essen. Gestrichelt heißt Lage ungefähr. Wird es eng, blenden sich Namen aus: reinzoomen oder Punkt antippen.</p><ul class="st"><li><div class="row"><span class="nr h" aria-hidden="true">H</span><div class="tx"><b>Amanta Hotel &amp; Residence Ratchada</b><span>Unser Hotel, 77/88 Ratchadaphisek Rd, Din Daeng. 5 Minuten zu Fuß zur MRT Thailand Cultural Centre.</span></div><nav><a href="https://www.google.com/maps/search/?api=1&amp;query=Amanta+Hotel+%26+Residence+Ratchada+Bangkok">Google</a><a href="https://maps.apple.com/?q=Amanta+Hotel+%26+Residence+Ratchada+Bangkok&amp;sll=13.7563%2C100.5018">Apple</a></nav></div><p class="chips"><span class="c info">Check-in ab 14 Uhr, Check-out bis 12 Uhr</span></p><div class="addr"><p class="al">Adresse fürs Taxi</p><p class="ae">Amanta Hotel &amp; Residence Ratchada, 77/88 Ratchadapisek Soi 5, Ratchadapisek Rd, Din Daeng, Bangkok 10407</p><p class="at" lang="th">อมันตา โฮเทล แอนด์ เรสซิเดนซ์ รัชดา<br>77/88 ซอยรัชดาภิเษก 5 ถนนรัชดาภิเษก แขวงดินแดง เขตดินแดง กรุงเทพมหานคร 10407<br><span>ใกล้ MRT ศูนย์วัฒนธรรมแห่งประเทศไทย</span></p><div class="ab"><a href="tel:+6626606300">Anrufen +66 2 660 6300</a><button type="button" class="cp" data-t="อมันตา โฮเทล แอนด์ เรสซิเดนซ์ รัชดา
@@ -101,10 +103,10 @@ a.big{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;bord
 <div class="route"><div class="row"><div class="tx"><b>Hotel → Benjakitti Park, 5,1 km</b><span>Über Ratchadaphisek Rd und Asok Montri (Soi Sukhumvit 21)</span></div><nav><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Amanta+Hotel+%26+Residence+Ratchada+Bangkok&amp;destination=Benjakitti+Forest+Park+Bangkok&amp;travelmode=walking">Google</a><a href="https://maps.apple.com/?saddr=Amanta+Hotel+%26+Residence+Ratchada+Bangkok&amp;daddr=Benjakitti+Forest+Park+Bangkok&amp;dirflg=w">Apple</a></nav></div></div>
 <ul class="st"><li><span class="t">Hin, eine Seerunde (2 km) und zurück sind rund 12 km. Länger geht es über den Verbindungsweg am Nordende bis in den Lumpini Park.</span></li>
 <li><span class="t">Echte Nebenstraßen gibt es kaum. Die Strecke läuft an einer großen Achse mit breiten Gehwegen, drei große Kreuzungen (Rama 9, Phetchaburi, Asok). Früh um 6 Uhr ist es ruhig.</span></li>
-<li><span class="t">Vorher Luftqualität checken, z. B. in der App IQAir. Bei Orange oder Rot kürzer laufen oder ins Hotel-Gym.</span></li></ul></section><section id="todo" class="day"><h2>Reservierungen</h2><p class="intro">Was gebucht ist und was noch reserviert werden muss, für die ganze Reise.</p><p><a class="big" href="reservierungen.html?v=7780f7c">Zur Reservierungsliste →</a></p></section>
-<footer><a class="big" href="hua-hin.html?v=7780f7c">Weiter mit Teil 2: Hua Hin →</a></footer>
+<li><span class="t">Vorher Luftqualität checken, z. B. in der App IQAir. Bei Orange oder Rot kürzer laufen oder ins Hotel-Gym.</span></li></ul></section><section id="todo" class="day"><h2>Reservierungen</h2><p class="intro">Was gebucht ist und was noch reserviert werden muss, für die ganze Reise.</p><p><a class="big" href="reservierungen.html?v=0d331cf">Zur Reservierungsliste →</a></p></section>
+<footer><a class="big" href="hua-hin.html?v=0d331cf">Weiter mit Teil 2: Hua Hin →</a></footer>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="vendor/leaflet.js"></script>
 <script>
 {
 const b=document.getElementById('theme');
@@ -179,5 +181,39 @@ function today(){const d=new Date();const k=d.getFullYear()+'-'+String(d.getMont
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 show(location.hash.slice(1)||today()||'alle');
 }
+</script>
+<style>.offbar{background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:14px;font-weight:700}.offst{color:var(--mute);font-size:13px;margin:16px 0 0}.offhow{background:var(--panel);border-radius:14px;padding:6px 16px;margin:16px 0 0;font-size:15px}.offhow summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}.offhow ol{margin:0 0 10px;padding-left:20px}.offhow li{margin:4px 0}.offbar[hidden],.offhow[hidden]{display:none}</style>
+<script>
+(()=>{
+// Offline-Modus, nur auf der echten Webseite (nicht in der Artifact-Ansicht)
+if(!('serviceWorker' in navigator)||!/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname))return;
+const V='0d331cf',P=location.pathname.split('/').pop()||'index.html',sw=navigator.serviceWorker,main=document.querySelector('main');
+const el=(t,c,h)=>{const e=document.createElement(t);e.className=c;e.innerHTML=h;return e};
+const bar=el('p','offbar','');bar.hidden=true;bar.setAttribute('role','status');main.prepend(bar);
+const st=el('p','offst','Wird für offline gespeichert …');main.append(st);
+if(P==='index.html'&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches){
+  main.insertBefore(el('details','offhow','<summary>Als App aufs Handy, auch ohne Netz</summary><ol><li><b>iPhone:</b> in Safari auf Teilen, dann „Zum Home-Bildschirm“.</li><li><b>Android:</b> in Chrome auf ⋮, dann „Zum Startbildschirm hinzufügen“.</li><li>Einmal über das neue Symbol öffnen, solange ihr Netz habt, und warten, bis ganz unten „✓ Offline gespeichert“ steht.</li></ol>'),st);
+}
+let reg=null,busy=false;
+sw.register('sw.js',{updateViaCache:'none'}).then(r=>{reg=r}).catch(()=>{if(!sw.controller)st.textContent='Offline-Speichern hat nicht geklappt. Mit gutem Netz neu laden.'});
+sw.ready.then(()=>{st.textContent='✓ Offline gespeichert';if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})});
+// Kam diese Seite aus dem Speicher? Dann oben anzeigen, von wann sie ist.
+const ask=()=>new Promise(res=>{if(!sw.controller)return res(null);const m=new MessageChannel();m.port1.onmessage=e=>res(e.data.saved);sw.controller.postMessage({q:'quelle',p:P},[m.port2]);setTimeout(()=>res(null),2000)});
+ask().then(t=>{if(!t)return;const d=new Date(t);bar.textContent='Gespeicherte Version vom '+d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})+', '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr (kein oder langsames Netz)';bar.hidden=false;check()});
+// Wieder Netz oder App wieder geöffnet: Gibt es eine neuere Version, einmal neu laden
+async function check(){
+  if(busy||document.hidden)return;busy=true;
+  try{
+    const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+    const v=(await r.json()).v;
+    if(v===V){bar.hidden=true;return}
+    let g=null;try{g=sessionStorage.getItem('neu');sessionStorage.setItem('neu',v)}catch(_){return}
+    if(g!==v){if(reg)reg.update().catch(()=>{});location.reload()}
+  }catch(_){}finally{busy=false}
+}
+addEventListener('online',check);
+addEventListener('pageshow',e=>{if(e.persisted)check()});
+document.addEventListener('visibilitychange',check);
+})();
 </script>
 </body></html>

@@ -15,3 +15,6 @@ for p in pages:
     s, n = pat.subn(lambda m: f'href="{m.group(1)}.html?v={ver}{m.group(2) or ""}"', s)
     open(fn, "w", encoding="utf-8").write(s)
     print(p, n, "Links, v=" + ver)
+
+import offline
+offline.build(ver, pages)
