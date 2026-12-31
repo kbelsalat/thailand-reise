@@ -46,7 +46,7 @@ ASK = ("info", "Hafermilch: vorher fragen")
 JEKPIA = ("food", "Jek Pia Kaffeehaus", "Über 70 Jahre altes Kaffeehaus in einem Holzhaus, Ecke Soi 57. Reissuppe, frittierte Pa Tong Ko, Thai-Kaffee aus dem Stofffilter. Abends gibt es Seafood und Thai-Hotpot.",
           [("veg", "Pa Tong Ko und Kaffee vegetarisch, die Reissuppe meist mit Fleisch oder Fisch"), ("info", "Täglich 6:30–12:30 und 17–19:30"), ("info", "Thai-Kaffee mit Kondensmilch, schwarz heißt kafae dam"), ("info", "Gegenüber frittiert Somchai Pa Tong Ko, 5:30–9:30")],
           "Jek Pia Coffee Shop Hua Hin Soi 57", (12.57166, 99.95724))
-VELO = ("cafe", "Velo Café", "Kleines Fahrrad-Café an der Naebkehardt Rd, zwei Brüder rösten selbst. Piccolo Latte oder Pour-over mit Thai-Bohnen. Öffnet früh.", [ASK],
+VELO = ("cafe", "Velo Café", "Kleines Fahrrad-Café an der Naebkehardt Rd, zwei Brüder rösten selbst. Piccolo Latte oder Pour-over mit Thai-Bohnen. Öffnet früh.", [ASK, ("info", "Laut Portal täglich ca. 7–14 Uhr, am 03.01. also gleich nach dem Ankommen")],
         "Velo Cafe Naebkehardt Road Hua Hin", (12.57640, 99.95661))
 CHATCHAI = ("food", "Chatchai-Markt", "Alter Markt im Zentrum, 3 Minuten vom HPT-Büro. Muscheln in süß-scharfer Chilisauce mit Klebreis, Obst, Garküchen. Weiter drinnen ist es günstiger.",
             [("veg", "Obst und Klebreis vegetarisch, die Garküchen gemischt"), ("info", "Täglich ca. 5–16 Uhr")], "Chatchai Market Hua Hin", (12.57186, 99.95585))

@@ -60,12 +60,12 @@ days = [
 ASK = ("info", "Hafermilch: vorher fragen")
 food = {
  "a06": [
-  ("cafe", "Well Craft Cafe", "Kleines Café in lokaler Hand an der Hauptstraße. Fantasievolle Kaffeegetränke, gute Desserts, Klimaanlage. Süße lässt sich anpassen.", [("info", "Hafermilch und Mandelmilch")], "Well Craft Cafe Ao Nang Krabi", None),
+  ("cafe", "Well Craft Cafe", "Kleines Café in lokaler Hand an der Hauptstraße. Fantasievolle Kaffeegetränke, gute Desserts, Klimaanlage. Süße lässt sich anpassen.", [("info", "Hafermilch und Mandelmilch"), ("info", "Öffnungszeiten nicht gefunden, vorher in Google prüfen")], "Well Craft Cafe Ao Nang Krabi", None),
   ("food", "Boat Noodle Ao Nang", "Nudelsuppen und Thai-Klassiker zu kleinen Preisen, eine Minute vom Hotel. Gut für einen schnellen Happen nach der Ankunft.", [("meat", "Brühe meist mit Fleisch, vegetarisch nachfragen"), ("info", "Täglich ca. 10–21 Uhr")], "Boat Noodle Ao Nang Thai Food Krabi", None),
-  ("food", "Amp & Aing", "Familienbetrieb abseits der Strandmeile: einfache, frisch gekochte Thai-Küche, günstig, oft alle Tische voll. Wenig Englisch, Zeigen hilft.", [("veg", "Einfache Thai-Küche, Vegetarisches auf Nachfrage"), ("info", "Abends oft kurz warten")], "Amp and Aing Restaurant Ao Nang Krabi", None),
+  ("food", "Amp & Aing", "Familienbetrieb abseits der Strandmeile: einfache, frisch gekochte Thai-Küche, günstig, oft alle Tische voll. Wenig Englisch, Zeigen hilft.", [("veg", "Einfache Thai-Küche, Vegetarisches auf Nachfrage"), ("info", "Abends oft kurz warten"), ("info", "Täglich ca. 10–22:30 Uhr")], "Amp and Aing Restaurant Ao Nang Krabi", None),
  ],
  "a07": [
-  ("cafe", "Café 8.98", "Beliebtes Café an der Ecke der Hauptstraße, falls das Hotelfrühstück nicht reizt. Bekannt, aber verlässlich.", [("info", "Hafermilch und Mandelmilch")], "Cafe 8.98 Ao Nang Krabi", None),
+  ("cafe", "Café 8.98", "Beliebtes Café an der Ecke der Hauptstraße, falls das Hotelfrühstück nicht reizt. Bekannt, aber verlässlich.", [("info", "Hafermilch und Mandelmilch"), ("info", "Täglich ca. 7–22 Uhr")], "Cafe 8.98 Ao Nang Krabi", None),
  ],
 }
 for d in days:
