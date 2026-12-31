@@ -195,7 +195,7 @@ def page(cfg):
             badge = "H" if ish else SYMBOL.get(q) or str(num)
             if q in C:
                 la, lo = C[q][:2]
-                pts.append(dict(t="h" if ish else "s", l=badge, n=n, b=LABELS.get(q) or short(n), la=la, lo=lo, g=g(q), a=a(q, sll), x=len(C[q]) > 2))
+                pts.append(dict(t="h" if ish else "s", l=badge, n=n, b=LABELS.get(q) or short(n), la=la, lo=lo, g=g(q), a=a(q, sll), x=len(C[q]) > 2, m=any(k == "mich" for k, _ in nt)))
             st_html += (f'<li><div class="row"><span class="nr{" h" if ish else ""}" aria-hidden="true">{badge}</span><div class="tx"><b>{("<time>" + E(t) + "</time> ") if t else ""}{E(n)}</b><span>{E(s)}</span></div>'
                         f'{btns(g(q), a(q, sll))}</div>{chips(nt)}{bg_box(BG[q]) if q in BG and q not in bgs else ""}{addr_box(q, not any("Check" in x for _, x in nt)) if q in ADDR and q not in shown else ""}</li>')
             if q in BG:
@@ -208,7 +208,7 @@ def page(cfg):
             for k, n, s, nt, q, co in d["food"]:
                 cls, ico, lab = KIND[k]
                 if co:
-                    pts.append(dict(t=cls, l=ico, n=n, b=short(n), la=co[0], lo=co[1], g=g(q), a=a(q, sll), x=len(co) > 2))
+                    pts.append(dict(t=cls, l=ico, n=n, b=short(n), la=co[0], lo=co[1], g=g(q), a=a(q, sll), x=len(co) > 2, m=any(k == "mich" for k, _ in nt)))
                 li += (f'<li><div class="row"><span class="nr {cls}" title="{lab}">{ico}</span><div class="tx"><b>{E(n)}</b><span>{E(s)}</span></div>'
                        f'{btns(g(q), a(q, sll))}</div>{chips(nt)}</li>')
             food_html = f'<h3>Essen &amp; Kaffee</h3><ul class="st food">{li}</ul>'
@@ -311,7 +311,7 @@ details li{{padding:10px 0;border-top:1px solid var(--line)}}
 .pin{{border-radius:50%;display:grid;place-items:center;font:700 13px/1 "Schibsted Grotesk",system-ui,sans-serif;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}}
 .pin .lb{{position:absolute;left:calc(100% + 5px);top:50%;transform:translateY(-50%);white-space:nowrap;font:700 12px/1.25 "Schibsted Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--panel);padding:2px 6px;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.28);pointer-events:none}}
 .pin .lb.l{{left:auto;right:calc(100% + 5px)}}.pin .lb.off{{visibility:hidden}}.pin-c .lb,.pin-f .lb{{font-weight:400}}
-.pin-s{{background:#c8371e}}.pin-h{{background:#141210}}.pin-c{{background:#7a4a24}}.pin-f{{background:#1d6a86}}.pin.approx{{border-style:dashed}}
+.pin-s{{background:#c8371e}}.pin-h{{background:#141210}}.pin-c{{background:#7a4a24}}.pin-f{{background:#1d6a86}}.pin.approx{{border-style:dashed}}.pin.mi{{box-shadow:0 0 0 3px #b5121b}}
 .leaflet-popup-content{{font:14px/1.4 "Schibsted Grotesk",system-ui,sans-serif}}.leaflet-popup-content a{{font-weight:700;color:#c8371e}}
 .leaflet-tile-pane{{filter:saturate(.55) contrast(.82) brightness(1.06)}}
 :root[data-theme=dark] .leaflet-tile-pane{{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6)}}
@@ -345,7 +345,7 @@ function initMap(el){{
   tl.on('tileerror',()=>el.classList.add('notiles'));
   el._mk=[];
   const ll=pts.map((p,i)=>{{
-    const ic=L.divIcon({{className:'pin pin-'+p.t+(p.x?' approx':''),html:p.l+'<span class="lb">'+esc(p.b||p.n)+'</span>',iconSize:[28,28],iconAnchor:[14,14],popupAnchor:[0,-14]}});
+    const ic=L.divIcon({{className:'pin pin-'+p.t+(p.x?' approx':'')+(p.m?' mi':''),html:p.l+'<span class="lb">'+esc(p.b||p.n)+'</span>',iconSize:[28,28],iconAnchor:[14,14],popupAnchor:[0,-14]}});
     const mk=L.marker([p.la,p.lo],{{icon:ic,title:p.n,zIndexOffset:p.t==='s'||p.t==='h'?500:0}}).addTo(m)
      .bindPopup('<b>'+esc(p.n)+'</b>'+(p.x?'<br><small>Lage ungefähr</small>':'')+'<br><a href="'+esc(p.g)+'">Google</a> · <a href="'+esc(p.a)+'">Apple</a>');
     el._mk.push({{mk,pr:(p.t==='h'?0:p.t==='s'?1:2)*1000+i}});
