@@ -32,6 +32,11 @@ def chips(notes):
         f'<span class="c {k}">{"✓ " if k == "ok" else ("! " if k == "res" else "")}{E(t)}</span>' for k, t in notes) + "</p>"
 
 
+VEG_TIP = ('<p class="tip"><b>Vegetarisch bestellen</b>„Jay“ (เจ) heißt vegan, erkennbar an gelben Fahnen mit roter Schrift. '
+           '„Mangsawirat“ (มังสวิรัติ) heißt vegetarisch. Fischsauce steckt in fast allem, dann „mai sai nam pla“ (ไม่ใส่น้ำปลา) dazusagen. '
+           'Die Hinweise bei den Essens-Tipps: grün = gute vegetarische Auswahl, grau = fast nur Fleisch oder Fisch.</p>')
+
+
 def btns(gl, al):
     return f'<nav><a href="{E(gl)}">Google</a><a href="{E(al)}">Apple</a></nav>'
 
@@ -283,7 +288,7 @@ nav a+a{{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}}
 a:focus-visible,input:focus-visible,summary:focus-visible,button:focus-visible{{outline:3px solid var(--acc);outline-offset:2px}}
 .chips{{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}}
 .c{{font-size:13px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}}
-.c.ok{{color:var(--ok);border-color:var(--ok)}}.c.res{{color:var(--acc);border-color:var(--acc);font-weight:700}}
+.c.veg{{color:var(--ok);border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}}.c.meat{{color:var(--mute)}}.c.mich{{color:#b5121b;border-color:#b5121b;font-weight:700}}.c.ok{{color:var(--ok);border-color:var(--ok)}}.c.res{{color:var(--acc);border-color:var(--acc);font-weight:700}}
 .c.oat{{color:var(--cafe);border-color:var(--cafe);font-weight:700}}
 :root[data-theme=dark] .c.oat{{color:#d9a679;border-color:#d9a679}}
 .route{{border:1.5px solid var(--acc);border-radius:12px;padding:10px 12px;margin:8px 0 6px}}

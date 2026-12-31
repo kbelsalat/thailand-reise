@@ -52,7 +52,7 @@ ASK = ("info", "Hafermilch: vorher fragen")
 food = {
  "k06": [
   ("cafe", "Kaffee im Caligo", "Das Resort hat eine eigene Rösterei, die Caligo Coffee Factory, eine halbe Stunde entfernt im Tal. Im Restaurant gibt es diesen Kaffee mit Blick über die Berge.", [ASK], H, (8.97667, 98.82879)),
-  ("food", "Mittag auf dem Floßhaus", "Viele Floßhäuser kochen für Tagesgäste: Curry, gebratener Reis, Fisch aus dem See. Gut, wenn ihr erst gegen 13 Uhr losfahrt.", [("info", "Bei privaten Touren meist nicht inklusive, bar zahlen")], RAFT, None),
+  ("food", "Mittag auf dem Floßhaus", "Viele Floßhäuser kochen für Tagesgäste: Curry, gebratener Reis, Fisch aus dem See. Gut, wenn ihr erst gegen 13 Uhr losfahrt.", [("veg", "Gebratener Reis mit Gemüse geht fast immer: khao pad pak"), ("info", "Bei privaten Touren meist nicht inklusive, bar zahlen")], RAFT, None),
  ],
 }
 for d in days:
@@ -68,7 +68,7 @@ out = page(dict(bg=BG, title="Thailand Teil 3 – Khao Sok",
     desc="Tagesplan 06.01.: Bootstour auf dem Cheow-Lan-See ab dem Caligo Resort und Weiterfahrt nach Ao Nang.",
     nav="ks", part="Teil 3 von unserer Thailand-Reise", h1="Khao Sok & Cheow-Lan-See",
     sub="06.01.2027 · Jeder Ort und jede Etappe öffnet direkt in Google Maps oder Apple Maps.",
-    sll=SLL, hotel=H, days=days, C=C, tip=TIP, extra=todosec, extra_tabs=[("todo", "Reservierungen")],
+    sll=SLL, hotel=H, days=days, C=C, tip=TIP + VEG_TIP, extra=todosec, extra_tabs=[("todo", "Reservierungen")],
     footer='<a class="big" href="krabi.html">Weiter mit Teil 4: Krabi →</a>'))
 open("../khao-sok.html", "w").write(out)
 print("khao-sok.html", len(out))

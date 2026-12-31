@@ -61,8 +61,8 @@ ASK = ("info", "Hafermilch: vorher fragen")
 food = {
  "a06": [
   ("cafe", "Well Craft Cafe", "Kleines Café in lokaler Hand an der Hauptstraße. Fantasievolle Kaffeegetränke, gute Desserts, Klimaanlage. Süße lässt sich anpassen.", [("info", "Hafermilch und Mandelmilch")], "Well Craft Cafe Ao Nang Krabi", None),
-  ("food", "Boat Noodle Ao Nang", "Nudelsuppen und Thai-Klassiker zu kleinen Preisen, eine Minute vom Hotel. Gut für einen schnellen Happen nach der Ankunft.", [("info", "Täglich ca. 10–21 Uhr")], "Boat Noodle Ao Nang Thai Food Krabi", None),
-  ("food", "Amp & Aing", "Familienbetrieb abseits der Strandmeile: einfache, frisch gekochte Thai-Küche, günstig, oft alle Tische voll. Wenig Englisch, Zeigen hilft.", [("info", "Abends oft kurz warten")], "Amp and Aing Restaurant Ao Nang Krabi", None),
+  ("food", "Boat Noodle Ao Nang", "Nudelsuppen und Thai-Klassiker zu kleinen Preisen, eine Minute vom Hotel. Gut für einen schnellen Happen nach der Ankunft.", [("meat", "Brühe meist mit Fleisch, vegetarisch nachfragen"), ("info", "Täglich ca. 10–21 Uhr")], "Boat Noodle Ao Nang Thai Food Krabi", None),
+  ("food", "Amp & Aing", "Familienbetrieb abseits der Strandmeile: einfache, frisch gekochte Thai-Küche, günstig, oft alle Tische voll. Wenig Englisch, Zeigen hilft.", [("veg", "Einfache Thai-Küche, Vegetarisches auf Nachfrage"), ("info", "Abends oft kurz warten")], "Amp and Aing Restaurant Ao Nang Krabi", None),
  ],
  "a07": [
   ("cafe", "Café 8.98", "Beliebtes Café an der Ecke der Hauptstraße, falls das Hotelfrühstück nicht reizt. Bekannt, aber verlässlich.", [("info", "Hafermilch und Mandelmilch")], "Cafe 8.98 Ao Nang Krabi", None),
@@ -81,7 +81,7 @@ out = page(dict(bg=BG, title="Thailand Teil 4 – Krabi",
     desc="Tagesplan 06.–07.01.: Ankunft in Ao Nang, Sonnenuntergang am Nopparat Thara Beach, Nachtmarkt und Check-out.",
     nav="kr", part="Teil 4 von unserer Thailand-Reise", h1="Krabi-Region · Ao Nang",
     sub="06.–07.01.2027 · Wird Schritt für Schritt ergänzt. Jeder Ort und jede Etappe öffnet direkt in Google Maps oder Apple Maps.",
-    sll=SLL, hotel=H, days=days, C=C, tip=TIP, extra=todosec, extra_tabs=[("todo", "Reservierungen")],
+    sll=SLL, hotel=H, days=days, C=C, tip=TIP + VEG_TIP, extra=todosec, extra_tabs=[("todo", "Reservierungen")],
     footer="Die Tage ab 07.01. folgen, sobald Railay, Koh Phi Phi und die Unterkünfte feststehen."))
 open("../krabi.html", "w").write(out)
 print("krabi.html", len(out))

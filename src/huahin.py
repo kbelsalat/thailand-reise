@@ -44,27 +44,27 @@ C = {H: (12.56641, 99.95811), P["hpt"]: (12.57102, 99.95525), P["beach"]: (12.56
      P["kd"]: (12.13308, 99.96043), P["watkd"]: (12.13531, 99.96013), P["sst"]: (9.10397, 99.23058), P["dam"]: (8.97213, 98.80578, "ca."), CALIGO: (8.97667, 98.82879)}
 ASK = ("info", "Hafermilch: vorher fragen")
 JEKPIA = ("food", "Jek Pia Kaffeehaus", "Über 70 Jahre altes Kaffeehaus in einem Holzhaus, Ecke Soi 57. Reissuppe, frittierte Pa Tong Ko, Thai-Kaffee aus dem Stofffilter. Abends gibt es Seafood und Thai-Hotpot.",
-          [("info", "Täglich 6:30–12:30 und 17–19:30"), ("info", "Thai-Kaffee mit Kondensmilch, schwarz heißt kafae dam"), ("info", "Gegenüber frittiert Somchai Pa Tong Ko, 5:30–9:30")],
+          [("veg", "Pa Tong Ko und Kaffee vegetarisch, die Reissuppe meist mit Fleisch oder Fisch"), ("info", "Täglich 6:30–12:30 und 17–19:30"), ("info", "Thai-Kaffee mit Kondensmilch, schwarz heißt kafae dam"), ("info", "Gegenüber frittiert Somchai Pa Tong Ko, 5:30–9:30")],
           "Jek Pia Coffee Shop Hua Hin Soi 57", (12.57166, 99.95724))
 VELO = ("cafe", "Velo Café", "Kleines Fahrrad-Café an der Naebkehardt Rd, zwei Brüder rösten selbst. Piccolo Latte oder Pour-over mit Thai-Bohnen. Öffnet früh.", [ASK],
         "Velo Cafe Naebkehardt Road Hua Hin", (12.57640, 99.95661))
 CHATCHAI = ("food", "Chatchai-Markt", "Alter Markt im Zentrum, 3 Minuten vom HPT-Büro. Muscheln in süß-scharfer Chilisauce mit Klebreis, Obst, Garküchen. Weiter drinnen ist es günstiger.",
-            [("info", "Täglich ca. 5–16 Uhr")], "Chatchai Market Hua Hin", (12.57186, 99.95585))
+            [("veg", "Obst und Klebreis vegetarisch, die Garküchen gemischt"), ("info", "Täglich ca. 5–16 Uhr")], "Chatchai Market Hua Hin", (12.57186, 99.95585))
 food = {
  "h03": [
   CHATCHAI,
-  ("food", "Kluay Thod Pa Jay", "Zwei Omas frittieren Banane, Süßkartoffel, Kürbis und Taro, die Tüte für ein paar Baht. Snack für den Nachmittag.", [("info", "Täglich ca. 7–15 Uhr"), ("info", "Soi 55")], "Kluay Thod Pa Jay Hua Hin Soi 55", (12.57361, 99.95734, "ca.")),
+  ("food", "Kluay Thod Pa Jay", "Zwei Omas frittieren Banane, Süßkartoffel, Kürbis und Taro, die Tüte für ein paar Baht. Snack für den Nachmittag.", [("veg", "Vegetarisch"), ("info", "Täglich ca. 7–15 Uhr"), ("info", "Soi 55")], "Kluay Thod Pa Jay Hua Hin Soi 55", (12.57361, 99.95734, "ca.")),
   VELO,
   ("cafe", "Wake/Up Café, Khao Takiab", "Das einzige Café in der Gegend mit bestätigter Pflanzenmilch. Liegt in Khao Takiab, ca. 15 Minuten mit Bolt oder Grab, nah am Strand und am Affenberg.", [("oat", "Hafer- und Mandelmilch laut HappyCow"), ("info", "Täglich ca. 7–16 Uhr")], "Wake Up Cafe and Bar Khao Takiab Hua Hin", (12.51200, 99.97900, "ca.")),
  ],
  "h04": [
   JEKPIA[:2] + ("Frühstück um 7:30, bevor der Fahrer kommt. " + JEKPIA[2],) + JEKPIA[3:],
-  ("food", "Baan Itsara", "Seafood-Lokal an der Naebkehardt Rd. Jakobsmuscheln mit Thai-Basilikum, Tintenfisch mit Salzei, ganzer Fisch nach Gewicht. Portionen eher klein.", [("info", "Täglich 11–22 Uhr")], "Baan Itsara Naebkehardt Road Hua Hin", (12.58242, 99.95570)),
+  ("food", "Baan Itsara", "Seafood-Lokal an der Naebkehardt Rd. Jakobsmuscheln mit Thai-Basilikum, Tintenfisch mit Salzei, ganzer Fisch nach Gewicht. Portionen eher klein.", [("meat", "Fast nur Seafood"), ("info", "Täglich 11–22 Uhr")], "Baan Itsara Naebkehardt Road Hua Hin", (12.58242, 99.95570)),
  ],
  "h05": [
   VELO[:2] + ("Frühstück und Kaffee für unterwegs, bevor es zum Zug geht.",) + VELO[3:],
   CHATCHAI[:2] + ("Proviant für 6 Stunden Zug: Klebreis, Grillhähnchen, geschnittenes Obst.",) + CHATCHAI[3:],
-  ("food", "Abendessen im Caligo", "Restaurant mit Blick ins Tal: Thai-Gerichte, Pizza, Lachs. Oder Shabu-Hotpot auf der eigenen Terrasse. Ringsum gibt es kaum Lokale.", [("info", "Extras vor Ort laut Portalen nur bar")], CALIGO, (8.97667, 98.82879)),
+  ("food", "Abendessen im Caligo", "Restaurant mit Blick ins Tal: Thai-Gerichte, Pizza, Lachs. Oder Shabu-Hotpot auf der eigenen Terrasse. Ringsum gibt es kaum Lokale.", [("veg", "Pizza und Thai-Gerichte auch ohne Fleisch, nachfragen"), ("info", "Extras vor Ort laut Portalen nur bar")], CALIGO, (8.97667, 98.82879)),
  ],
 }
 # Etappen: (name, kurz, von, nach, modus, empfehlung, so geht's)
@@ -110,7 +110,7 @@ out = page(dict(bg=BG, title="Thailand Teil 2 – Hua Hin",
     desc="Tagesplan Hua Hin und Sam Roi Yot 03.–05.01. mit Orten, Karten, Cafés, Restaurants, Routen und Hinweisen.",
     nav="hh", part="Teil 2 von unserer Thailand-Reise", h1="Hua Hin & Sam Roi Yot",
     sub="03.01. bis 05.01.2027 · Jeder Ort und jede Etappe öffnet direkt in Google Maps oder Apple Maps.",
-    sll=SLL, hotel=H, days=days, C=C, tip=TIP, extra=todosec, extra_tabs=[("todo", "Reservierungen")],
+    sll=SLL, hotel=H, days=days, C=C, tip=TIP + VEG_TIP, extra=todosec, extra_tabs=[("todo", "Reservierungen")],
     footer='<a class="big" href="khao-sok.html">Weiter mit Teil 3: Khao Sok →</a>'))
 open("../hua-hin.html", "w").write(out)
 print("hua-hin.html", len(out))
