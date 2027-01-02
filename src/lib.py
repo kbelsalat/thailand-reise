@@ -70,7 +70,7 @@ LABELS = {
     "Amanta Hotel & Residence Ratchada Bangkok": "Amanta", "MRT Thailand Cultural Centre Bangkok": "MRT Cultural Centre",
     "Yunomori Onsen & Spa Sukhumvit 26 Bangkok": "Yunomori Onsen", "EmQuartier Bangkok": "EmQuartier",
     "Phra Athit Road Bangkok": "Phra Athit Rd", "Culture Cafe 249 Samsen Road Bangkok": "Culture Cafe",
-    "MRT Sam Yot Bangkok": "MRT Sam Yot", "Pak Khlong Talat Bangkok": "Blumenmarkt", "Golden Mount Wat Saket Bangkok": "Golden Mount", "Methavalai Sorndaeng Bangkok": "Methavalai", "Chao Phraya Sky Park Bangkok": "Sky Park", "Yaowarat Road Bangkok": "Chinatown", "Supanniga Eating Room Sathorn 10 Bangkok": "Supanniga", "Saras Sukhumvit Soi 20 Bangkok": "Saras", "Mercy Republic Sukhumvit 23 Bangkok": "Mercy Republic", "Museum Siam Bangkok": "Museum Siam",
+    "MRT Sam Yot Bangkok": "MRT Sam Yot", "Pak Khlong Talat Bangkok": "Blumenmarkt", "Golden Mount Wat Saket Bangkok": "Golden Mount", "Methavalai Sorndaeng Bangkok": "Methavalai", "Chao Phraya Sky Park Bangkok": "Sky Park", "Yaowarat Road Bangkok": "Chinatown", "Supanniga Eating Room Sathorn 10 Bangkok": "Supanniga", "Saras Sukhumvit Soi 20 Bangkok": "Saras", "Mercy Republic Sukhumvit 23 Bangkok": "Mercy Republic", "Museum Siam Bangkok": "Museum Siam", "Baan Koh Kwang Pool Villa Krabi 159 Moo 3 Nong Thale": "Baan Koh Kwang", "View Point Klong Muang Beach Krabi": "Insel vor Klong Muang", "Seedling vegan Klong Mung Road Koh Kwang Krabi": "Seedling", "Royal Tandoor Klong Muang Krabi": "Royal Tandoor", "Khao Ngon Nak Nature Trail Dragon Crest Krabi": "Dragon Crest", "Tubkaek Beach Krabi": "Tubkaek Beach", "Klong Muang Beach Krabi": "Klong Muang Beach", "Koh Kwang Beach Krabi": "Koh Kwang Beach",
     "Benjakitti Forest Park Bangkok": "Benjakitti Park", "Chatuchak Weekend Market Bangkok": "Chatuchak",
     "Grand Palace Bangkok": "Großer Palast", "Khao San Road Bangkok": "Khao San Rd", "Jodd Fairs Ratchada Bangkok": "Jodd Fairs",
     "Train Night Market Ratchada Bangkok": "Train Night Market", "Southern Bus Terminal Sai Tai Mai Bangkok": "Südterminal",
@@ -93,6 +93,10 @@ def short(n):
 
 # Adressen der Unterkünfte fürs Taxi: Englisch, Thai, Orientierungspunkt, Telefon. Quellen: Buchungsseiten (Booking, Hotels.com, Trip.com u. a.)
 ADDR = {
+    "Baan Koh Kwang Pool Villa Krabi 159 Moo 3 Nong Thale": dict(
+        en="Baan Koh Kwang Pool Villa Krabi, 159 Moo 3, Nong Thale, Mueang Krabi, Krabi 81180",
+        name="Baan Koh Kwang Pool Villa Krabi", th="159 หมู่ 3 ตำบลหนองทะเล อำเภอเมืองกระบี่ จังหวัดกระบี่ 81180",
+        near="บ้านเกาะกวาง ใกล้หาดคลองม่วง", times="Check-in 14–22 Uhr, Check-out bis 11 Uhr"),
     "Amanta Hotel & Residence Ratchada Bangkok": dict(
         en="Amanta Hotel & Residence Ratchada, 77/88 Ratchadapisek Soi 5, Ratchadapisek Rd, Din Daeng, Bangkok 10407",
         name="อมันตา โฮเทล แอนด์ เรสซิเดนซ์ รัชดา", th="77/88 ซอยรัชดาภิเษก 5 ถนนรัชดาภิเษก แขวงดินแดง เขตดินแดง กรุงเทพมหานคร 10407",
@@ -199,8 +203,9 @@ def page(cfg):
     for d in cfg["days"]:
         pts, num = [], 0
         st_html, shown = "", set()
+        Hs = d.get("hotels") or [d.get("hotel", H)]
         for t, n, s, nt, q in d["stations"]:
-            ish = q == H
+            ish = q in Hs
             if not ish and q not in SYMBOL:
                 num += 1
             badge = "H" if ish else SYMBOL.get(q) or str(num)

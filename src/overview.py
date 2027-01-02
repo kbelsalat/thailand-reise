@@ -35,7 +35,7 @@ def arc(a, b, bend):
 
 # Orte (lat, lon)
 BKK = (13.765, 100.568); HH = (12.566, 99.958); SST = (9.104, 99.231); CAL = (8.977, 98.829); PIER = (8.973, 98.812)
-SAMK = (8.997, 98.709); AON = (8.032, 98.823); PP = (7.7275, 98.7765); LAN = (7.632, 99.031); KBV = (8.0986, 98.9862)
+SAMK = (8.997, 98.709); AON = (8.032, 98.823); PP = (7.7275, 98.7765); LAN = (7.632, 99.031); KBV = (8.0986, 98.9862); KMU = (8.056, 98.756)
 SRY = (12.198, 100.011); BKKAIR = (13.69, 100.75); MAYA = (7.6775, 98.766); RAIL = (8.0115, 98.8375); HONG = (8.077, 98.680); ROK = (7.21, 99.07)
 
 # Phi Phi fehlt in den Kartendaten, daher grob von Hand
@@ -49,10 +49,12 @@ STAYS = [
          hl="Ausflug nach Sam Roi Yot mit Phraya-Nakhon-Höhle", nights=2, fr="2027-01-03", to="2027-01-05"),
     dict(id="ks", name="Khao Sok", ll=CAL, n="1", dates="05.–06.01.", hotel="Caligo Resort, 299/7 Moo 5, Khao Phang", st="ok", link="khao-sok.html", part="Teil 3",
          hl="Longtail-Tour auf dem Cheow-Lan-See", nights=1, fr="2027-01-05", to="2027-01-06"),
-    dict(id="an", name="Ao Nang", map="Ao Nang", ll=AON, n="1+7", dates="06.–07.01.", mapdates="06.–14.01.", hotel="Aonang Silver Orchid Resort, 672 Moo 2", st="ok", link="krabi.html", part="Teil 4",
+    dict(id="an", name="Ao Nang", map="Ao Nang", ll=AON, n="1", dates="06.–07.01.", hotel="Aonang Silver Orchid Resort, 672 Moo 2", st="ok", link="krabi.html", part="Teil 4",
          hl="Ankommen, abends an die Strandpromenade", nights=1, fr="2027-01-06", to="2027-01-07"),
-    dict(id="kr", name="Krabi-Region & Inseln", ll=AON, n="7", dates="07.–14.01.", hotel="Railay, Koh Phi Phi oder weiter in Ao Nang: Aufteilung und Unterkünfte noch offen", st="open", link=None, part=None,
-         hl="Railay, Koh Phi Phi mit Maya Bay, Koh Hong oder Phang Nga", nights=7, fr="2027-01-07", to="2027-01-14"),
+    dict(id="km", name="Klong Muang", ll=KMU, n="2", dates="07.–09.01.", hotel="Baan Koh Kwang Pool Villa, 159 Moo 3, Nong Thale", st="ok", link="krabi.html", part="Teil 4",
+         hl="Dragon Crest, Tubkaek Beach, bei Ebbe zu Fuß zur Insel vor Klong Muang", nights=2, fr="2027-01-07", to="2027-01-09"),
+    dict(id="kr", name="Krabi-Region & Inseln", ll=AON, n="5", dates="09.–14.01.", hotel="Railay, Koh Phi Phi oder weiter in Ao Nang: Aufteilung und Unterkünfte noch offen", st="open", link=None, part=None,
+         hl="Railay, Koh Phi Phi mit Maya Bay, Koh Hong oder Phang Nga", nights=5, fr="2027-01-09", to="2027-01-14"),
     dict(id="lan", name="Koh Lanta", ll=LAN, n="3", dates="14.–17.01.", hotel="Oasis Yoga Bungalows, 215 Moo 3, Saladan", st="ok", link="koh-lanta.html", part="Teil 5",
          hl="Yoga und Entspannen, optional Koh Rok", nights=3, fr="2027-01-14", to="2027-01-17"),
     dict(id="bkk2", name="Bangkok", ll=BKK, n="1", dates="17.–18.01.", hotel="Hotel noch offen", st="open", link="koh-lanta.html#l17", part="Teil 5",
@@ -71,6 +73,8 @@ LEGS = [
          pts=[PIER, (8.985, 98.76), SAMK], lab=("Boot", (9.06, 98.74), "middle")),
     dict(id="l6", date="2027-01-06", mode="road", icon="Taxi", name="Khao Sok → Ao Nang", km=165, dur="ca. 2 Std.", st="open", note="Taxi ab ca. 73 € pro Auto oder Minivan, ca. 12:30",
          pts=[CAL, (8.857, 98.815), (8.62, 98.83), (8.51, 98.82), (8.38, 98.73), (8.20, 98.80), (8.08, 98.86), AON], lab=("Taxi · 165 km", (8.55, 98.88), "start")),
+    dict(id="l7", date="2027-01-07", mode="road", icon="Auto", name="Ao Nang → Klong Muang", km=15, dur="ca. 20–25 Min.", st="open", note="Bolt oder Grab nach dem Check-out, Preis in der App",
+         pts=[AON, (8.045, 98.80), KMU], lab=None),
     dict(id="l8", date="2027-01-14", mode="open", icon="Weiter", name="nach Koh Lanta", km=70, dur="ca. 2–3 Std.", st="open", note="Ab Ao Nang: Taxi ca. 2.500 Baht pro Auto, Speedboot oder Minivan; hängt davon ab, wo ihr vorher seid",
          pts=[AON, (7.88, 98.90), (7.72, 98.99), LAN], lab=None),
     dict(id="l9", date="2027-01-17", mode="road", icon="Auto", name="Koh Lanta → Flughafen Krabi", km=85, dur="ca. 2 Std.", st="open", note="Privattaxi ca. 2.400–2.800 Baht inkl. kurzer Autofähre, gegen 12 Uhr los: im Januar Schlangen an der Fähre",
@@ -169,7 +173,7 @@ kx, ky = PI(*KBV)
 fx, fy = PI(8.20, 99.25)
 legs_i = ""
 for l in LEGS:
-    if l["id"] in ("l6", "l8", "l9"):
+    if l["id"] in ("l6", "l7", "l8", "l9"):
         legs_i += leg_svg(l, PI, False)
 ilab = [("Taxi aus Khao Sok", (8.17, 98.79), "end"), ("14.01. nach Lanta, Weg offen", (7.86, 98.86), "end"), ("Auto · 85 km", (7.86, 99.11), "start")]
 inset_svg = f'''<svg class="map" viewBox="0 0 {gi["W"]} {gi["H"]}" role="img" aria-label="Detailkarte Krabi mit Ao Nang, Koh Phi Phi und Koh Lanta">
@@ -182,11 +186,11 @@ inset_svg = f'''<svg class="map" viewBox="0 0 {gi["W"]} {gi["H"]}" role="img" ar
 <text class="ll" x="{fx - 6:.1f}" y="{fy + 16:.1f}" text-anchor="end">Flug nach Bangkok</text>
 <g class="town"><circle cx="{kx:.1f}" cy="{ky:.1f}" r="3"/><text x="{kx + 7:.1f}" y="{ky + 4:.1f}">Flughafen Krabi</text></g>
 {hl("Railay", RAIL, PI, "r", dy=12)}{hl("Koh Hong", HONG, PI, "l", True)}{hl("Koh Phi Phi", PP, PI, "l", dy=0)}{hl("Maya Bay & Pileh", MAYA, PI, "l", dy=12)}{hl("Koh Rok", ROK, PI, "r", True)}
-{stay_pin(ST["an"], PI, "l", -4, r=13)}{stay_pin(ST["lan"], PI, "r", 0, r=13)}
+{stay_pin(ST["an"], PI, "r", -6, r=12)}{stay_pin(ST["km"], PI, "l", -22, r=12, sub=False)}{stay_pin(ST["lan"], PI, "r", 0, r=13)}
 </svg>'''
 
 # ---------- Zeitleiste ----------
-order = ["bkk", "l1", "hh", "l2", "l3", "l4", "ks", "l5", "l6", "an", "kr", "l8", "lan", "l9", "l10", "bkk2"]
+order = ["bkk", "l1", "hh", "l2", "l3", "l4", "ks", "l5", "l6", "an", "l7", "km", "kr", "l8", "lan", "l9", "l10", "bkk2"]
 S = {s["id"]: s for s in STAYS}; LG = {l["id"]: l for l in LEGS}
 tl = '<li class="tl m-flight" data-leg="l0"><div class="when"><span>30.12.</span></div><div class="what"><b>Hinflug</b> nach Bangkok Suvarnabhumi<span class="km">Mit Etihad über Abu Dhabi, Landung am 31.12. um 06:45</span></div></li>'
 for k in order:
