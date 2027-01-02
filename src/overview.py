@@ -53,9 +53,9 @@ STAYS = [
          hl="Ankommen, abends an die Strandpromenade", nights=1, fr="2027-01-06", to="2027-01-07"),
     dict(id="kr", name="Krabi-Region & Inseln", ll=AON, n="7", dates="07.–14.01.", hotel="Railay, Koh Phi Phi oder weiter in Ao Nang: Aufteilung und Unterkünfte noch offen", st="open", link=None, part=None,
          hl="Railay, Koh Phi Phi mit Maya Bay, Koh Hong oder Phang Nga", nights=7, fr="2027-01-07", to="2027-01-14"),
-    dict(id="lan", name="Koh Lanta", ll=LAN, n="3", dates="14.–17.01.", hotel="Oasis Yoga Bungalows, 215 Moo 3, Saladan", st="ok", link=None, part=None,
+    dict(id="lan", name="Koh Lanta", ll=LAN, n="3", dates="14.–17.01.", hotel="Oasis Yoga Bungalows, 215 Moo 3, Saladan", st="ok", link="koh-lanta.html", part="Teil 5",
          hl="Yoga und Entspannen, optional Koh Rok", nights=3, fr="2027-01-14", to="2027-01-17"),
-    dict(id="bkk2", name="Bangkok", ll=BKK, n="1", dates="17.–18.01.", hotel="Hotel noch offen", st="open", link=None, part=None,
+    dict(id="bkk2", name="Bangkok", ll=BKK, n="1", dates="17.–18.01.", hotel="Hotel noch offen", st="open", link="koh-lanta.html#l17", part="Teil 5",
          hl="Ankunft 18:50 in Suvarnabhumi, am 18.01. vormittags zum Schneider, Rückflug um 20:50 vom selben Flughafen", nights=1, fr="2027-01-17", to="2027-01-18"),
 ]
 LEGS = [
@@ -73,7 +73,7 @@ LEGS = [
          pts=[CAL, (8.857, 98.815), (8.62, 98.83), (8.51, 98.82), (8.38, 98.73), (8.20, 98.80), (8.08, 98.86), AON], lab=("Taxi · 165 km", (8.55, 98.88), "start")),
     dict(id="l8", date="2027-01-14", mode="open", icon="Weiter", name="nach Koh Lanta", km=70, dur="ca. 2–3 Std.", st="open", note="Ab Ao Nang: Taxi ca. 2.500 Baht pro Auto, Speedboot oder Minivan; hängt davon ab, wo ihr vorher seid",
          pts=[AON, (7.88, 98.90), (7.72, 98.99), LAN], lab=None),
-    dict(id="l9", date="2027-01-17", mode="road", icon="Auto", name="Koh Lanta → Flughafen Krabi", km=85, dur="ca. 2 Std.", st="open", note="Privattaxi ca. 2.400–2.800 Baht inkl. zwei kurzer Autofähren, spätestens ca. 13 Uhr los",
+    dict(id="l9", date="2027-01-17", mode="road", icon="Auto", name="Koh Lanta → Flughafen Krabi", km=85, dur="ca. 2 Std.", st="open", note="Privattaxi ca. 2.400–2.800 Baht inkl. kurzer Autofähre, gegen 12 Uhr los: im Januar Schlangen an der Fähre",
          pts=[LAN, (7.648, 99.045), (7.67, 99.08), (7.73, 99.10), (7.90, 99.07), (8.05, 99.00), KBV], lab=None),
     dict(id="l10", date="2027-01-17", mode="flight", icon="Flug", name="Krabi → Bangkok Suvarnabhumi", km=650, dur="17:20–18:50", st="ok", note="gebucht", arc=(KBV, BKKAIR), lab=("Flug · 650 km", None, "start")),
 ]

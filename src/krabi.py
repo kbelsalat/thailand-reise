@@ -82,6 +82,6 @@ out = page(dict(bg=BG, title="Thailand Teil 4 – Krabi",
     nav="kr", part="Teil 4 von unserer Thailand-Reise", h1="Krabi-Region · Ao Nang",
     sub="06.–07.01.2027 · Wird Schritt für Schritt ergänzt. Jeder Ort und jede Etappe öffnet direkt in Google Maps oder Apple Maps.",
     sll=SLL, hotel=H, days=days, C=C, tip=TIP + VEG_TIP, extra=todosec, extra_tabs=[("todo", "Reservierungen")],
-    footer="Die Tage ab 07.01. folgen, sobald Railay, Koh Phi Phi und die Unterkünfte feststehen."))
+    footer='<p>Die Tage vom 07. bis 14.01. folgen, sobald Railay, Koh Phi Phi und die Unterkünfte feststehen.</p><a class="big" href="koh-lanta.html">Weiter mit Teil 5: Koh Lanta →</a>'))
 open("../krabi.html", "w").write(out)
 print("krabi.html", len(out))

@@ -63,7 +63,7 @@ TOP_CSS = """.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin
 
 
 # Orte mit Symbol statt Nummer (ohne Koordinate, damit die Tageskarte in der Stadt bleibt)
-SYMBOL = {"Suvarnabhumi Airport Bangkok": "✈\ufe0e"}
+SYMBOL = {"Suvarnabhumi Airport Bangkok": "✈\ufe0e", "Suvarnabhumi Airport Departures Bangkok": "✈\ufe0e", "Krabi International Airport KBV": "✈\ufe0e"}
 # Kurzname je Ort für die Beschriftung auf den Karten (ein Ort, ein Name, auf allen Seiten)
 LABELS = {
     "Sarnies Cafe Sukhumvit 37 Bangkok": "Sarnies", "Benchasiri Park Bangkok": "Benchasiri Park", "Signature's Collection Tailor 573 Sukhumvit Road Bangkok": "Signature's",
@@ -81,6 +81,7 @@ LABELS = {
     "Surat Thani Railway Station Phun Phin": "Bahnhof Surat Thani", "Caligo Resort Ban Ta Khun Surat Thani": "Caligo Resort",
     "Cheow Lan Lake Pier Ratchaprapha Ban Ta Khun": "Cheow Lan Pier", "Khao Sam Kloe Cheow Lan Lake": "Khao Sam Kloe",
     "Ao Nang Beach Krabi": "Ao Nang Beach", "Aonang Silver Orchid Resort Krabi": "Silver Orchid", "Nopparat Thara Beach Krabi": "Nopparat Thara", "Ao Nang Landmark Night Market Krabi": "Nachtmarkt",
+    "Oasis Yoga Bungalows Koh Lanta": "Oasis", "Klong Dao Beach Koh Lanta": "Klong Dao Beach", "Krabi International Airport KBV": "Flughafen Krabi",
 }
 
 
@@ -112,16 +113,26 @@ ADDR = {
         en="Oasis Yoga Bungalows, 215 Moo 3, Saladan, Ko Lanta, Krabi 81150",
         name="Oasis Yoga Bungalows", th="215 หมู่ 3 ตำบลศาลาด่าน อำเภอเกาะลันตา จังหวัดกระบี่ 81150",
         near="ใกล้หาดคลองดาว", tel="+66 85 115 4067", times="Check-in ab 14:00, Check-out bis 11:00"),
+    # Flughäfen: Krabi ohne Telefon, die Quellen nennen verschiedene Nummern
+    "Krabi International Airport KBV": dict(
+        en="Krabi International Airport (KBV), 133 Phet Kasem Rd, Nuea Khlong, Krabi 81130",
+        name="ท่าอากาศยานนานาชาติกระบี่", th="133 ถนนเพชรเกษม ตำบลเหนือคลอง อำเภอเหนือคลอง จังหวัดกระบี่ 81130",
+        near="ผู้โดยสารขาออกภายในประเทศ", times="Abflug So 17.01. um 17:20"),
+    "Suvarnabhumi Airport Departures Bangkok": dict(
+        en="Suvarnabhumi Airport (BKK), 999 Moo 1, Nong Prue, Bang Phli, Samut Prakan 10540",
+        name="ท่าอากาศยานสุวรรณภูมิ", th="999 หมู่ 1 ตำบลหนองปรือ อำเภอบางพลี จังหวัดสมุทรปราการ 10540",
+        near="ผู้โดยสารขาออก ชั้น 4", tel="+66 2 132 1888", times="Rückflug Mo 18.01. um 20:50"),
 }
 
 
 def addr_box(q, times=True):
     a = ADDR[q]
     copy = f'{a["name"]}\n{a["th"]}'
-    tel = a["tel"].replace(" ", "")
+    tel = a.get("tel")
+    call = f'<a href="tel:{tel.replace(" ", "")}">Anrufen {E(tel)}</a>' if tel else ""
     return (f'<div class="addr"><p class="al">Adresse fürs Taxi</p><p class="ae">{E(a["en"])}</p>'
             f'<p class="at" lang="th">{E(a["name"])}<br>{E(a["th"])}<br><span>{E(a["near"])}</span></p>'
-            f'<div class="ab"><a href="tel:{tel}">Anrufen {E(a["tel"])}</a><button type="button" class="cp" data-t="{E(copy)}">Thai-Adresse kopieren</button></div>'
+            f'<div class="ab">{call}<button type="button" class="cp" data-t="{E(copy)}">Thai-Adresse kopieren</button></div>'
             f'{(chr(60) + "p class=am>" + E(a["times"]) + chr(60) + "/p>") if times else ""}</div>')
 
 
@@ -176,7 +187,7 @@ details.bg p{margin:4px 0 6px}details.bg .bl{color:var(--mute)}details.bg a{colo
 
 
 def topnav(cur):
-    items = [("ov", "index.html", "Übersicht"), ("bk", "bangkok.html", "Teil 1 · Bangkok"), ("hh", "hua-hin.html", "Teil 2 · Hua Hin"), ("ks", "khao-sok.html", "Teil 3 · Khao Sok"), ("kr", "krabi.html", "Teil 4 · Krabi"), ("res", "reservierungen.html", "Reservierungen")]
+    items = [("ov", "index.html", "Übersicht"), ("bk", "bangkok.html", "Teil 1 · Bangkok"), ("hh", "hua-hin.html", "Teil 2 · Hua Hin"), ("ks", "khao-sok.html", "Teil 3 · Khao Sok"), ("kr", "krabi.html", "Teil 4 · Krabi"), ("la", "koh-lanta.html", "Teil 5 · Koh Lanta"), ("res", "reservierungen.html", "Reservierungen")]
     return '<p class="top">' + "".join(f'<a href="{h}"{" aria-current=\"page\"" if k == cur else ""}>{t}</a>' for k, h, t in items) + THEME_BTN + "</p>"
 
 
