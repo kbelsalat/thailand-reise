@@ -1,6 +1,6 @@
 // Erzeugt von src/offline.py, nicht von Hand ändern.
 // Alle Caches heißen "reise-…", weil sich die Projekte unter derselben github.io-Adresse den Speicher teilen.
-const V = 'b4a4f9f', CACHE = 'reise-' + V, FONTS = 'reise-schrift-1', TILES = 'reise-karten-1';
+const V = 'b5f3245', CACHE = 'reise-' + V, FONTS = 'reise-schrift-1', TILES = 'reise-karten-1';
 const PAGES = ["index.html", "bangkok.html", "hua-hin.html", "khao-sok.html", "krabi.html", "koh-lanta.html", "reservierungen.html"], ASSETS = ["vendor/leaflet.js", "vendor/leaflet.css", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"], FONTCSS = ["https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap", "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700;900&display=swap"];
 const SCOPE = self.registration.scope, WAIT = 4000, WEEK = 6048e5, MAXTILES = 1200;
 const key = p => new URL(p, SCOPE).href;
